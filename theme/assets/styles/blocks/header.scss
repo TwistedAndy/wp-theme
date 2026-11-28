@@ -170,7 +170,7 @@
 
 		.submenu {
 
-			&:focus-within > ul {
+			&:focus-within > ul, &.opened > ul {
 				transform: scale(1);
 				visibility: visible;
 				opacity: 1;

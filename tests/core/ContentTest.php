@@ -385,6 +385,33 @@ class ContentTest extends WP_UnitTestCase {
 		}
 
 		$this->assertStringContainsString('poster="https://example.com/resolved-poster-777.jpg"', $poster_html);
+		$this->assertStringContainsString('preload="none"', $poster_html);
+	}
+
+	/**
+	 * Test that the params argument adds and replaces the player URL parameters.
+	 */
+	public function test_video_params(): void
+	{
+		$params = ['enablejsapi' => 1, 'origin' => 'https://example.com', 'rel' => 1];
+
+		$youtube_html = tw_content_video('https://www.youtube.com/watch?v=dQw4w9WgXcQ', ['params' => $params]);
+
+		$this->assertStringContainsString('enablejsapi=1', $youtube_html);
+		$this->assertStringContainsString('origin=https%3A%2F%2Fexample.com', $youtube_html);
+		$this->assertStringContainsString('rel=1', $youtube_html);
+		$this->assertStringNotContainsString('rel=0', $youtube_html);
+
+		$vimeo_html = tw_content_video('https://vimeo.com/123456789', ['params' => ['dnt' => 1, 'title' => 1]]);
+
+		$this->assertStringContainsString('dnt=1', $vimeo_html);
+		$this->assertStringContainsString('title=1', $vimeo_html);
+		$this->assertStringNotContainsString('title=0', $vimeo_html);
+
+		// Native videos have no player URL, so the params have no effect
+		$native_html = tw_content_video('https://example.com/movie.mp4', ['params' => $params]);
+
+		$this->assertStringNotContainsString('enablejsapi', $native_html);
 	}
 
 }

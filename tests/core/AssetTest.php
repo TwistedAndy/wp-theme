@@ -351,10 +351,12 @@ class AssetTest extends WP_UnitTestCase {
 		tw_asset_enqueue(['asset-1', 'asset-2']);
 		tw_asset_enqueue('non-existent');
 
+		// The assets are registered on wp_head, so an unknown name stays in the list, and tw_asset_print() skips it
 		$enqueued = tw_app_get('enqueued', 'assets', []);
 		$this->assertContains('asset-1', $enqueued);
 		$this->assertContains('asset-2', $enqueued);
-		$this->assertCount(2, $enqueued);
+		$this->assertContains('non-existent', $enqueued);
+		$this->assertCount(3, $enqueued);
 	}
 
 	/**

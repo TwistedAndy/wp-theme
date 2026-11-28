@@ -1,10 +1,14 @@
 Twee.addModule('content', '.content.content_compact', function($, content) {
 
+	var update = Twee.debounce(function() {
+		updateContent(content);
+	}, 100);
+
 	updateContent(content);
 
-	$(window).on('resize', function() {
-		updateContent(content);
-	});
+	document.fonts.addEventListener('loadingdone', update);
+
+	$(window).on('resize', update);
 
 	function updateContent(content) {
 

@@ -73,6 +73,8 @@ function tw_loader_handle(): void
 		}
 	}
 
+	$start = (int) ($_REQUEST['start'] ?? 0);
+
 	$args = [
 		'post_status'    => 'publish',
 		'offset'         => $params['offset'],
@@ -259,13 +261,20 @@ function tw_loader_handle(): void
 			$result['more'] = true;
 		}
 
+		// The position of the item in the list, as in the first render of the template
+		$index = $params['offset'] - $start;
+
 		while ($query->have_posts()) {
 			$query->the_post();
-			$result['result'] .= tw_app_template($template, array_merge($data, ['item' => $query->post]));
+			$result['result'] .= tw_app_template($template, array_merge($data, ['item' => $query->post, 'index' => $index++]));
 		}
 
 	} else {
-		$result['result'] = '<div class="message">' . __('Nothing had been found', 'twee') . '</div>';
+		$result['result'] = tw_app_template('empty');
+	}
+
+	if (!empty($_REQUEST['pages'])) {
+		$result['pages'] = tw_loader_pages($query->found_posts, $start, $params['number'], $params['offset']);
 	}
 
 	wp_send_json($result);
@@ -277,18 +286,17 @@ add_action('wp_ajax_loader', 'tw_loader_handle');
 
 
 /**
- * Show the load more button
+ * Get the loader parameters for a query
  *
  * @param string         $wrapper
  * @param string         $template
  * @param WP_Query|false $query
- * @param int            $number
- * @param bool           $is_hidden
- * @param array          $data      Variables for the template: snake_case names with string, integer or boolean values
+ * @param int|false      $number
+ * @param array          $data     Variables for the template: snake_case names with string, integer or boolean values
  *
- * @return void
+ * @return array
  */
-function tw_loader_button($wrapper, $template = 'post', $query = false, $number = false, $is_hidden = false, array $data = []): void
+function tw_loader_args($wrapper, $template = 'post', $query = false, $number = false, array $data = []): array
 {
 	global $wp_query;
 
@@ -314,15 +322,9 @@ function tw_loader_button($wrapper, $template = 'post', $query = false, $number 
 		$offset = 0;
 	}
 
-	if (!empty($query->query_vars['offset'])) {
-		$offset += $query->query_vars['offset'];
-	}
+	$start = (int) ($query->query_vars['offset'] ?? 0);
 
-	$hidden = true;
-
-	if ($offset < $query->found_posts and $posts_per_page > 0) {
-		$hidden = false;
-	}
+	$offset += $start;
 
 	$type = $query->query_vars['post_type'];
 	$object = $query->get_queried_object();
@@ -379,9 +381,11 @@ function tw_loader_button($wrapper, $template = 'post', $query = false, $number 
 		$post_not = [];
 	}
 
-	$args = [
+	return [
 		'number'          => $number,
 		'offset'          => $offset,
+		'start'           => $start,
+		'total'           => $query->found_posts,
 		'type'            => $type,
 		'terms'           => [],
 		'search'          => $search,
@@ -397,6 +401,26 @@ function tw_loader_button($wrapper, $template = 'post', $query = false, $number 
 		'query_order'     => $query->get('orderby'),
 		'query_direction' => $query->get('order')
 	];
+}
+
+
+/**
+ * Show the load more button
+ *
+ * @param string         $wrapper
+ * @param string         $template
+ * @param WP_Query|false $query
+ * @param int            $number
+ * @param bool           $is_hidden
+ * @param array          $data      Variables for the template: snake_case names with string, integer or boolean values
+ *
+ * @return void
+ */
+function tw_loader_button($wrapper, $template = 'post', $query = false, $number = false, $is_hidden = false, array $data = []): void
+{
+	$args = tw_loader_args($wrapper, $template, $query, $number, $data);
+
+	$hidden = ($args['number'] < 1 or $args['offset'] >= $args['total']);
 
 	$args['signature'] = tw_loader_signature($args);
 
@@ -407,6 +431,39 @@ function tw_loader_button($wrapper, $template = 'post', $query = false, $number 
 		<div class="button<?php echo($hidden ? ' hidden' : ''); ?>" data-loader="<?php echo esc_attr(wp_json_encode($args)); ?>"><?php _e('Show More', 'twee'); ?></div>
 	</div>
 	<?php
+}
+
+
+/**
+ * Show the pages in the pagination_box styles. The loader replaces
+ * the items with the chosen page and redraws the pages
+ *
+ * @param string         $wrapper
+ * @param string         $template
+ * @param WP_Query|false $query
+ * @param array          $args Loader parameters to override
+ *
+ * @return void
+ */
+function tw_loader_pagination($wrapper, $template = 'post', $query = false, $args = []): void
+{
+	global $wp_query;
+
+	if (empty($query) or !($query instanceof WP_Query)) {
+		$query = $wp_query;
+	}
+
+	$args = array_merge(tw_loader_args($wrapper, $template, $query), $args);
+
+	$paged = max(1, (int) $query->get('paged'));
+
+	$args['offset'] = $args['start'] + ($paged - 1) * max(0, $args['number']);
+	$args['pages'] = 1;
+	$args['signature'] = tw_loader_signature($args);
+
+	tw_asset_enqueue('loader');
+
+	echo '<div class="pagination_box is_numbered" data-loader="' . esc_attr(wp_json_encode($args)) . '" data-pages>' . tw_loader_pages($args['total'], $args['start'], $args['number'], $args['offset']) . '</div>';
 }
 
 
@@ -466,4 +523,76 @@ function tw_loader_normalize($value): array|string
 	}
 
 	return (string) $value;
+}
+
+
+/**
+ * Get the pages for the found posts in the tw_pagination() markup:
+ * the first and last pages, and the current one with its neighbours,
+ * with dots for two or more pages between them
+ *
+ * @param int $total  Found posts
+ * @param int $start  Posts skipped before the first page
+ * @param int $number Posts per page
+ * @param int $offset Offset of the current page
+ *
+ * @return string
+ */
+function tw_loader_pages(int $total, int $start, int $number, int $offset): string
+{
+	if ($number < 1) {
+		return '';
+	}
+
+	$count = (int) ceil(max(0, $total - $start) / $number);
+
+	if ($count < 2) {
+		return '';
+	}
+
+	$current = min($count - 1, max(0, intdiv($offset - $start, $number)));
+
+	$pages = array_unique([0, $current - 1, $current, $current + 1, $count - 1]);
+	$pages = array_filter($pages, fn($page) => $page >= 0 and $page < $count);
+
+	sort($pages);
+
+	$html = '<nav aria-label="' . esc_attr__('Pages', 'twee') . '" class="pagination">';
+
+	if ($current > 0) {
+		$html .= '<button type="button" class="prev" data-page="' . ($current - 1) . '" aria-label="' . esc_attr__('Previous Page', 'twee') . '"></button>';
+	} else {
+		$html .= '<span class="prev"></span>';
+	}
+
+	$previous = -1;
+
+	foreach ($pages as $page) {
+
+		// Show a single missing page instead of the dots
+		if ($page - $previous === 2) {
+			$html .= '<button type="button" data-page="' . ($page - 1) . '" aria-label="' . esc_attr(sprintf(__('Page %d', 'twee'), $page)) . '">' . $page . '</button>';
+		} elseif ($page - $previous > 2) {
+			$html .= '<span class="extend">...</span>';
+		}
+
+		if ($page === $current) {
+			$html .= '<span aria-current="page" class="current">' . ($page + 1) . '</span>';
+		} else {
+			$html .= '<button type="button" data-page="' . $page . '" aria-label="' . esc_attr(sprintf(__('Page %d', 'twee'), $page + 1)) . '">' . ($page + 1) . '</button>';
+		}
+
+		$previous = $page;
+
+	}
+
+	if ($current < $count - 1) {
+		$html .= '<button type="button" class="next" data-page="' . ($current + 1) . '" aria-label="' . esc_attr__('Next Page', 'twee') . '"></button>';
+	} else {
+		$html .= '<span class="next"></span>';
+	}
+
+	$html .= '</nav>';
+
+	return $html;
 }

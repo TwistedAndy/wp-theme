@@ -10,7 +10,9 @@ Twee.addModule('loader', '[data-loader]', function($, button) {
 	var terms = $('[data-term]', section),
 		search = $('[name="s"]', section),
 		wrapper = section.find('.items'),
-		animate = !wrapper.hasClass('carousel');
+		animate = !wrapper.hasClass('carousel'),
+		pages = button.is('[data-pages]'),
+		request = null;
 
 	var refreshItems = Twee.debounce(function() {
 		section.trigger('reset');
@@ -22,7 +24,7 @@ Twee.addModule('loader', '[data-loader]', function($, button) {
 	section.on('reset', function() {
 
 		data = button.data('loader');
-		data.offset = 0;
+		data.offset = pages ? data.start : 0;
 
 		button.data('loader', data);
 		button.trigger('click');
@@ -54,9 +56,21 @@ Twee.addModule('loader', '[data-loader]', function($, button) {
 
 	search.on('input', refreshItems);
 
-	button.on('click', function() {
+	button.on('click', function(e) {
 
 		data = button.data('loader');
+
+		if (pages && e.target !== this) {
+
+			var page = $(e.target).closest('[data-page]', this);
+
+			if (page.length === 0) {
+				return;
+			}
+
+			data.offset = data.start + page.data('page') * data.number;
+
+		}
 
 		data.terms = [];
 
@@ -73,7 +87,9 @@ Twee.addModule('loader', '[data-loader]', function($, button) {
 			data.search = '';
 		}
 
-		$.ajax(tw_template.ajaxurl, {
+		var previous = request;
+
+		var current = request = $.ajax(tw_template.ajaxurl, {
 			type: 'post',
 			dataType: 'json',
 			data: data,
@@ -81,12 +97,6 @@ Twee.addModule('loader', '[data-loader]', function($, button) {
 				button.addClass('loading');
 				wrapper.addClass('loading');
 			}
-		}).always(function() {
-
-			button.removeClass('loading');
-			wrapper.removeClass('loading');
-			section.trigger('loaded');
-
 		}).done(function(response) {
 
 			var heightOld = wrapper.height(),
@@ -96,8 +106,14 @@ Twee.addModule('loader', '[data-loader]', function($, button) {
 				wrapper.removeAttr('style');
 			}
 
-			if (data.offset === 0) {
+			if (data.offset === 0 || pages) {
 				wrapper.children().remove();
+			}
+
+			if (pages) {
+				drawPages(response['pages']);
+			} else {
+				button.addClass('hidden');
 			}
 
 			if (response['result']) {
@@ -110,18 +126,9 @@ Twee.addModule('loader', '[data-loader]', function($, button) {
 					wrapper.css('height', heightOld);
 				}
 
-				button.addClass('hidden');
-
-				if (data.number > 0) {
-
+				if (!pages && data.number > 0) {
 					data.offset = data.offset + data.number;
-
-					button.data('loader', data);
-
-					if (response['more']) {
-						button.removeClass('hidden');
-					}
-
+					button.data('loader', data).toggleClass('hidden', !response['more']);
 				}
 
 				Twee.runModules(section);
@@ -132,18 +139,59 @@ Twee.addModule('loader', '[data-loader]', function($, button) {
 					});
 				}
 
-			} else {
-
-				button.addClass('hidden');
-
-				if (animate) {
-					wrapper.removeAttr('style');
-				}
-
+			} else if (animate) {
+				wrapper.removeAttr('style');
 			}
+
+		}).always(function() {
+
+			if (current !== request) {
+				return;
+			}
+
+			button.removeClass('loading');
+			wrapper.removeClass('loading');
+			section.trigger('loaded');
 
 		});
 
+		if (previous) {
+			previous.abort();
+		}
+
 	});
+
+	/**
+	 * Redraw the page numbers. When one of them had the focus, give it to the
+	 * same control in the new numbers, so a keyboard user stays in place
+	 */
+	function drawPages(html) {
+
+		var control = $(document.activeElement).closest('[data-page]', button[0]),
+			focus = $();
+
+		button.html(html || '');
+
+		if (control.length > 0) {
+
+			if (control.hasClass('next') || control.hasClass('prev')) {
+				focus = button.find(control.hasClass('next') ? 'button.next' : 'button.prev');
+			}
+
+			if (focus.length === 0) {
+				focus = button.find('[aria-current]').attr('tabindex', '-1');
+			}
+
+			if (focus.length > 0) {
+				focus[0].focus({ preventScroll: true });
+			}
+
+		}
+
+		if (wrapper.offset().top < $(window).scrollTop()) {
+			section[0].scrollIntoView({ behavior: 'smooth' });
+		}
+
+	}
 
 });

@@ -204,7 +204,7 @@ function tw_comment_list($type = 'post')
 	echo '</div>';
 
 	if ($pages > 1) {
-		echo '<div class="buttons"><button type="button" aria-label="' . esc_attr__('Load More', 'twee') . '" class="button outline" data-comments="' . $loader . '">' . __('Load More', 'twee') . '</button></div>';
+		echo '<div class="buttons"><button type="button" aria-label="' . esc_attr__('Load More', 'twee') . '" class="button button_outline" data-comments="' . $loader . '">' . __('Load More', 'twee') . '</button></div>';
 	}
 
 }

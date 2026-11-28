@@ -296,6 +296,12 @@
 		margin-bottom: 0;
 	}
 
+	.gform-field-label--type-sub:not(.screen-reader-text):has(+ [aria-required="true"])::after, [aria-required="true"] + .gform-field-label--type-sub:not(.screen-reader-text)::after {
+		content: '*';
+		margin-left: 2px;
+		color: var(--color-error);
+	}
+
 	.validation_error, .gform_validation_errors {
 		display: none;
 	}
@@ -550,6 +556,17 @@
 			font-size: 20px;
 			font-weight: 600;
 			line-height: 24px;
+		}
+
+	}
+
+
+	/* Vertical Choices */
+
+	.gfield--choice-align-vertical {
+
+		.gfield_checkbox, .gfield_radio {
+			grid-template-columns: 1fr;
 		}
 
 	}

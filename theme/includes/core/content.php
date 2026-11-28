@@ -342,7 +342,8 @@ function tw_content_time(WP_Post $post, string $label = ' mins read'): string
  * Generate an embed code for YouTube, Vimeo, or native HTML5 video
  *
  * @param int|string|array $video Video URL, Attachment ID, or ACF File Array.
- * @param array            $args  Configuration options for the video playback.
+ * @param array            $args  Configuration options for the video playback. The 'params' array adds
+ *                                query parameters to the YouTube or Vimeo player URL, and replaces the defaults.
  *
  * @return string                 The generated iframe or video HTML.
  */
@@ -399,6 +400,7 @@ function tw_content_video(int|string|array $video, array $args = []): string
 		'width'       => '',
 		'height'      => '',
 		'poster'      => '',
+		'params'      => [],
 	];
 
 	$args = array_merge($defaults, $args);
@@ -424,6 +426,8 @@ function tw_content_video(int|string|array $video, array $args = []): string
 			$params['playlist'] = $video_id;
 		}
 
+		$params = array_merge($params, (array) $args['params']);
+
 		$iframe_url = 'https://www.youtube-nocookie.com/embed/' . $video_id . '?' . http_build_query($params);
 		$args['class'] .= ' video_youtube';
 
@@ -443,6 +447,8 @@ function tw_content_video(int|string|array $video, array $args = []): string
 		if (!$args['controls']) {
 			$params['background'] = 1;
 		}
+
+		$params = array_merge($params, (array) $args['params']);
 
 		$iframe_url = "https://player.vimeo.com/video/{$video_id}?" . http_build_query($params);
 		$args['class'] .= ' video_vimeo';
@@ -496,7 +502,7 @@ function tw_content_video(int|string|array $video, array $args = []): string
 			$mime = $mime_map[$ext] ?? 'video/mp4';
 		}
 
-		return sprintf('<video class="%s"%s%s%s %s><source src="%s" type="%s"></video>', esc_attr($args['class']), $width, $height, $poster, implode(' ', $attrs), esc_url($url), esc_attr($mime));
+		return sprintf('<video class="%s"%s%s%s %s preload="none"><source src="%s" type="%s"></video>', esc_attr($args['class']), $width, $height, $poster, implode(' ', $attrs), esc_url($url), esc_attr($mime));
 	}
 
 	$iframe_style = !$args['controls'] ? ' style="pointer-events: none;"' : '';

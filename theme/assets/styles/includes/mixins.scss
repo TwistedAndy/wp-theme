@@ -54,7 +54,7 @@ $phone_small: 400;
 }
 
 @mixin media_min($width) {
-	@media (min-width: rem($width)) {
+	@media (min-width: rem($width + 1)) {
 		@content;
 	}
 }

@@ -1,6 +1,19 @@
 Twee.addModule('header', '.header_box', function($, wrapper) {
 
-	var submenus = $('.submenu', wrapper);
+	var submenus = $('.submenu', wrapper),
+		menu = $('.menu', wrapper),
+		mobile = window.matchMedia('(max-width: 64rem)'),
+		touch = window.matchMedia('(hover: none)');
+
+	mobile.addEventListener('change', function() {
+		submenus.removeClass('opened parent');
+	});
+
+	$(document).on('pointerdown', function(e) {
+		if (!mobile.matches && menu.has(e.target).length === 0) {
+			submenus.removeClass('opened');
+		}
+	});
 
 	$(window).on('beforeunload pagehide', function() {
 		togglePanel(false);
@@ -32,7 +45,7 @@ Twee.addModule('header', '.header_box', function($, wrapper) {
 			back = $('> .back', list);
 
 		link.click(function(e) {
-			if (window.innerWidth <= 1024) {
+			if (mobile.matches) {
 				e.preventDefault();
 			}
 		});
@@ -44,11 +57,16 @@ Twee.addModule('header', '.header_box', function($, wrapper) {
 
 		submenu.click(function(e) {
 
+			var opened = submenu.hasClass('opened');
+
 			submenus.removeClass('opened parent');
 
-			if (window.innerWidth <= 1024) {
+			if (mobile.matches) {
 				submenu.addClass('opened').parents('.submenu').addClass('opened parent');
 				submenus.find('.sub-menu').scrollTop(0);
+			} else if (touch.matches && !opened && $(e.target).closest('a').is(link)) {
+				submenu.addClass('opened').parents('.submenu').addClass('opened');
+				e.preventDefault();
 			}
 
 			e.stopPropagation();
