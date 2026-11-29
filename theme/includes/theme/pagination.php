@@ -42,9 +42,9 @@ function tw_pagination(array $args = [], $query = false): string
 
 	$args = wp_parse_args($args, $defaults);
 
-	$paged = tw_page_number($args, $query);
+	$paged = tw_pagination_number($args, $query);
 
-	$max_page = tw_page_total($args, $query);
+	$max_page = tw_pagination_total($args, $query);
 
 	if ($max_page < 2) {
 		return '';
@@ -137,7 +137,7 @@ function tw_pagination(array $args = [], $query = false): string
 	}
 
 	if ($args['first'] !== false and $start_page >= 2 and ($number + 1) < $max_page) {
-		$result .= '<a aria-label="' . esc_attr__('First Page', 'twee') . '" class="prev first" href="' . tw_page_link(1, $args) . '">' . (($args['first'] != 'first') ? $args['first'] : 1) . '</a>';
+		$result .= '<a aria-label="' . esc_attr__('First Page', 'twee') . '" class="prev first" href="' . tw_pagination_link(1, $args) . '">' . (($args['first'] != 'first') ? $args['first'] : 1) . '</a>';
 		if ($args['dots_left'] and $start_page != 2) {
 			$result .= '<span class="extend">' . $args['dots_left'] . '</span>';
 		}
@@ -145,7 +145,7 @@ function tw_pagination(array $args = [], $query = false): string
 
 	if ($args['prev'] !== false) {
 		if ($paged != 1) {
-			$result .= '<a aria-label="' . esc_attr__('Previous Page', 'twee') . '" class="prev" href="' . tw_page_link(($paged - 1), $args) . '">' . $args['prev'] . '</a>';
+			$result .= '<a aria-label="' . esc_attr__('Previous Page', 'twee') . '" class="prev" href="' . tw_pagination_link(($paged - 1), $args) . '">' . $args['prev'] . '</a>';
 		} elseif ($args['inactive']) {
 			$result .= '<span class="prev">' . $args['prev'] . '</span>';
 		}
@@ -155,7 +155,7 @@ function tw_pagination(array $args = [], $query = false): string
 		if ($i == $paged) {
 			$result .= '<span aria-current="page" class="current">' . $i . '</span>';
 		} else {
-			$result .= '<a aria-label="' . esc_attr(sprintf(__('Page %d', 'twee'), $i)) . '" href="' . tw_page_link($i, $args) . '">' . $i . '</a>';
+			$result .= '<a aria-label="' . esc_attr(sprintf(__('Page %d', 'twee'), $i)) . '" href="' . tw_pagination_link($i, $args) . '">' . $i . '</a>';
 		}
 	}
 
@@ -166,14 +166,14 @@ function tw_pagination(array $args = [], $query = false): string
 				if (++$dd == 1) {
 					$result .= '<span class="extend">' . $args['dots_right'] . '</span>';
 				}
-				$result .= '<a href="' . tw_page_link($i, $args) . '">' . $i . '</a>';
+				$result .= '<a href="' . tw_pagination_link($i, $args) . '">' . $i . '</a>';
 			}
 		}
 	}
 
 	if ($args['next'] !== false) {
 		if ($paged != $end_page) {
-			$result .= '<a aria-label="' . esc_attr__('Next Page', 'twee') . '" class="next" href="' . tw_page_link(($paged + 1), $args) . '">' . $args['next'] . '</a>';
+			$result .= '<a aria-label="' . esc_attr__('Next Page', 'twee') . '" class="next" href="' . tw_pagination_link(($paged + 1), $args) . '">' . $args['next'] . '</a>';
 		} elseif ($args['inactive']) {
 			$result .= '<span class="next">' . $args['next'] . '</span>';
 		}
@@ -183,7 +183,7 @@ function tw_pagination(array $args = [], $query = false): string
 		if ($args['dots_right'] and $end_page != ($max_page - 1)) {
 			$result .= '<span class="extend">' . $args['dots_right'] . '</span>';
 		}
-		$result .= '<a aria-label="' . esc_attr__('Last Page', 'twee') . '" class="next last" href="' . tw_page_link($max_page, $args) . '">' . (($args['last'] != 'last') ? $args['last'] : $max_page) . '</a>';
+		$result .= '<a aria-label="' . esc_attr__('Last Page', 'twee') . '" class="next last" href="' . tw_pagination_link($max_page, $args) . '">' . (($args['last'] != 'last') ? $args['last'] : $max_page) . '</a>';
 	}
 
 	$result .= $args['after'];
@@ -200,7 +200,7 @@ function tw_pagination(array $args = [], $query = false): string
  *
  * @return string
  */
-function tw_page_link($page_number, $args = []): string
+function tw_pagination_link($page_number, $args = []): string
 {
 	if (is_array($args) and isset($args['type'])) {
 		$type = $args['type'];
@@ -238,7 +238,7 @@ function tw_page_link($page_number, $args = []): string
  *
  * @return int
  */
-function tw_page_number($args = [], $query = false): int
+function tw_pagination_number($args = [], $query = false): int
 {
 	if (!empty($args['page'])) {
 		$page_number = $args['page'];
@@ -274,7 +274,7 @@ function tw_page_number($args = [], $query = false): int
  *
  * @return int
  */
-function tw_page_total($args = [], $query = false): int
+function tw_pagination_total($args = [], $query = false): int
 {
 	if (!empty($args['max_page'])) {
 		$max_page = $args['max_page'];

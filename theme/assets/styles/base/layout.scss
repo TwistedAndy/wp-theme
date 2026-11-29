@@ -11,7 +11,7 @@ html {
 body {
 	--width-fixed-large: calc(100vw - var(--width-scrollbar));
 
-	&.locked {
+	&.is_locked {
 		overflow: hidden;
 		padding-right: var(--width-scrollbar);
 		touch-action: none;

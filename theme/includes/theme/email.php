@@ -8,10 +8,10 @@
  */
 
 /*
-add_action('wp_ajax_nopriv_email_handler', 'tw_ajax_email_handler');
-add_action('wp_ajax_email_handler', 'tw_ajax_email_handler');
+add_action('wp_ajax_nopriv_email_handler', 'tw_email_handler');
+add_action('wp_ajax_email_handler', 'tw_email_handler');
 */
-function tw_ajax_email_handler() {
+function tw_email_handler() {
 
 	$result = [
 		'text' => '',
@@ -150,10 +150,10 @@ function tw_ajax_email_handler() {
 
 
 /*
-add_action('wp_ajax_nopriv_email_attachment', 'tw_ajax_email_attachment');
-add_action('wp_ajax_email_attachment', 'tw_ajax_email_attachment');
+add_action('wp_ajax_nopriv_email_attachment', 'tw_email_attachment');
+add_action('wp_ajax_email_attachment', 'tw_email_attachment');
 */
-function tw_ajax_email_attachment() {
+function tw_email_attachment() {
 
 	$errors = [];
 
@@ -256,10 +256,10 @@ function tw_ajax_email_attachment() {
 
 
 /*
-add_action('wp_ajax_nopriv_email_remove', 'tw_ajax_email_remove');
-add_action('wp_ajax_email_remove', 'tw_ajax_email_remove');
+add_action('wp_ajax_nopriv_email_remove', 'tw_email_remove');
+add_action('wp_ajax_email_remove', 'tw_email_remove');
 */
-function tw_ajax_email_remove() {
+function tw_email_remove() {
 
 	$result = [
 		'text' => '',

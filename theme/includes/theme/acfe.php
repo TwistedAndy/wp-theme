@@ -678,7 +678,7 @@ if (class_exists('WooCommerce')) {
 
 		tw_app_set('tw_acf_index', $loop);
 
-		add_filter('acf/prepare_field', 'tw_acf_variation_field_name');
+		add_filter('acf/prepare_field', 'tw_acfe_variation_field_name');
 
 		$acf_field_groups = acf_get_field_groups();
 
@@ -695,7 +695,7 @@ if (class_exists('WooCommerce')) {
 			}
 		}
 
-		remove_filter('acf/prepare_field', 'tw_acf_variation_field_name');
+		remove_filter('acf/prepare_field', 'tw_acfe_variation_field_name');
 	}
 
 	add_action('woocommerce_variation_options', 'tw_acfe_variation_options', 5, 3);
@@ -721,7 +721,7 @@ if (class_exists('WooCommerce')) {
 	 *
 	 * @return array
 	 */
-	function tw_acf_variation_field_name(array $field): array
+	function tw_acfe_variation_field_name(array $field): array
 	{
 		$field['name'] = str_replace('acf[field_', 'acf_variations[' . tw_app_get('tw_acf_index') . '][field_', $field['name']);
 
@@ -753,7 +753,7 @@ if (defined('ACF_VERSION') and version_compare(ACF_VERSION, '6.4.2', '<') and cl
 	{
 		acf_enqueue_scripts(['uploader' => true]);
 		add_action('add_meta_boxes', 'tw_acfe_hpos_add_meta_boxes', 10, 2);
-		add_action('woocommerce_update_order', 'tw_acf_hpos_save_order', 10, 1);
+		add_action('woocommerce_update_order', 'tw_acfe_hpos_save_order', 10, 1);
 	}
 
 	add_action('load-woocommerce_page_wc-orders', 'tw_acfe_hpos_init');
@@ -807,7 +807,7 @@ if (defined('ACF_VERSION') and version_compare(ACF_VERSION, '6.4.2', '<') and cl
 				add_meta_box(
 					$id,
 					$field_group['title'],
-					'tw_acf_hpos_render_meta_box',
+					'tw_acfe_hpos_render_meta_box',
 					$screen,
 					$context,
 					$priority,
@@ -841,7 +841,7 @@ if (defined('ACF_VERSION') and version_compare(ACF_VERSION, '6.4.2', '<') and cl
 	/**
 	 * Renders the actual fields inside the metabox.
 	 */
-	function tw_acf_hpos_render_meta_box($post, $metabox): void
+	function tw_acfe_hpos_render_meta_box($post, $metabox): void
 	{
 		if ($post instanceof WP_Post) {
 			$order_id = $post->ID;
@@ -861,13 +861,13 @@ if (defined('ACF_VERSION') and version_compare(ACF_VERSION, '6.4.2', '<') and cl
 	/**
 	 * Intercepts the HPOS order save and routes it to ACF.
 	 */
-	function tw_acf_hpos_save_order(int $order_id): void
+	function tw_acfe_hpos_save_order(int $order_id): void
 	{
 		if (empty($_POST['acf'])) {
 			return;
 		}
 
-		remove_action('woocommerce_update_order', 'tw_acf_hpos_save_order', 10);
+		remove_action('woocommerce_update_order', 'tw_acfe_hpos_save_order', 10);
 
 		acf_save_post('woo_order_' . $order_id);
 	}

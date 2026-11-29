@@ -14,11 +14,11 @@ Twee.addModule('content', '.content.content_compact', function($, content) {
 
 		var toggle = content.next('.toggle'),
 			element = content.get(0),
-			isExpanded = content.hasClass('content_expanded');
+			isExpanded = content.hasClass('expanded');
 
 		// Temporarily remove the expanded state to accurately check for natural overflow
 		if (isExpanded) {
-			content.removeClass('content_expanded');
+			content.removeClass('expanded');
 		}
 
 		// Check if there's an overflow
@@ -30,11 +30,11 @@ Twee.addModule('content', '.content.content_compact', function($, content) {
 				content.after(toggle);
 
 				toggle.on('click', function() {
-					if (content.hasClass('content_expanded')) {
-						content.removeClass('content_expanded').addClass('content_collapsed');
+					if (content.hasClass('expanded')) {
+						content.removeClass('expanded').addClass('collapsed');
 						toggle.text(tw_template.lang_more).removeClass('active');
 					} else {
-						content.addClass('content_expanded').removeClass('content_collapsed');
+						content.addClass('expanded').removeClass('collapsed');
 						toggle.text(tw_template.lang_less).addClass('active');
 					}
 				});
@@ -42,15 +42,15 @@ Twee.addModule('content', '.content.content_compact', function($, content) {
 
 			// Restore the correct classes and button state based on the previous state
 			if (isExpanded) {
-				content.addClass('content_expanded').removeClass('content_collapsed');
+				content.addClass('expanded').removeClass('collapsed');
 				toggle.text(tw_template.lang_less).addClass('active');
 			} else {
-				content.addClass('content_collapsed').removeClass('content_expanded');
+				content.addClass('collapsed').removeClass('expanded');
 				toggle.text(tw_template.lang_more).removeClass('active');
 			}
 		} else {
 			// If no overflow (e.g., window widened), remove classes and the toggle button
-			content.removeClass('content_collapsed content_expanded');
+			content.removeClass('collapsed expanded');
 
 			if (toggle.length > 0) {
 				toggle.remove();

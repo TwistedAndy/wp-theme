@@ -8,13 +8,8 @@ if (empty($block['tag'])) {
 	$block['tag'] = 'h2';
 }
 
-if (!empty($wrapper)) {
-	$class = $wrapper;
-	if (!empty($block['layout']) and $block['layout'] !== 'default') {
-		$wrapper .= ' ' . $class . '_' . $block['layout'];
-	} elseif (!empty($split) and !empty($block['buttons'])) {
-		$wrapper .= ' ' . $class . '_split';
-	}
+if (!empty($wrapper) and !empty($block['layout']) and $block['layout'] !== 'default') {
+	$wrapper .= ' ' . $wrapper . '_' . $block['layout'];
 }
 
 if (!empty($block['title']) or !empty($block['caption']) or !empty($block['text']) or !empty($block['buttons']) or !empty($block['before']) or !empty($block['after'])) { ?>

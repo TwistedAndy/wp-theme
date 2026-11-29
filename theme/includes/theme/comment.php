@@ -14,7 +14,7 @@
 /**
  * Load additional comments using AJAX
  */
-function tw_ajax_comment_list(): void
+function tw_comment_load(): void
 {
 	if (empty($_POST['noncer']) or !wp_verify_nonce($_POST['noncer'], 'ajax-nonce')) {
 		return;
@@ -52,14 +52,14 @@ function tw_ajax_comment_list(): void
 	wp_die();
 }
 
-add_action('wp_ajax_nopriv_comment_list', 'tw_ajax_comment_list');
-add_action('wp_ajax_comment_list', 'tw_ajax_comment_list');
+add_action('wp_ajax_nopriv_comment_list', 'tw_comment_load');
+add_action('wp_ajax_comment_list', 'tw_comment_load');
 
 
 /**
  * Post comment using AJAX
  */
-function wp_ajax_comment_create(): void
+function tw_comment_create(): void
 {
 	$result = [
 		'text'   => '',
@@ -139,8 +139,8 @@ function wp_ajax_comment_create(): void
 	wp_send_json($result);
 }
 
-add_action('wp_ajax_nopriv_comment_add', 'wp_ajax_comment_create');
-add_action('wp_ajax_comment_add', 'wp_ajax_comment_create');
+add_action('wp_ajax_nopriv_comment_add', 'tw_comment_create');
+add_action('wp_ajax_comment_add', 'tw_comment_create');
 
 
 /**

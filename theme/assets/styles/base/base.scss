@@ -66,35 +66,10 @@
 .contents {
 	@extend %contents;
 
-	.fixed:has(> &.contents_split),
 	.fixed:has(> &.contents_heading) {
 		display: flex;
 		flex-direction: column;
 		align-items: stretch;
-	}
-
-	&.contents_split {
-
-		&:has(.buttons) {
-			display: contents;
-
-			& > :not(.buttons) {
-				margin-right: inherit;
-				margin-left: inherit;
-				text-align: inherit;
-			}
-
-		}
-
-		& > .buttons {
-			order: 10;
-			margin-top: var(--gap-contents);
-		}
-
-		& > :has(+ .buttons) {
-			margin-bottom: var(--gap-contents);
-		}
-
 	}
 
 	&.contents_heading {
@@ -166,7 +141,7 @@
 .content {
 	@extend %content;
 
-	&.content_collapsed {
+	&.collapsed {
 		overflow: hidden;
 		-webkit-mask-image: linear-gradient(to top, rgba(0, 0, 0, 0), rgba(0, 0, 0, 1) 0.75em);
 	}
@@ -176,7 +151,7 @@
 		--height-content: 7.5em;
 	}
 
-	&.content_expanded {
+	&.expanded {
 		overflow: visible;
 		--height-content: none;
 	}
@@ -201,15 +176,19 @@
 		@extend %item;
 	}
 
-	@include media_min($desktop_small) {
+	&_1 {
+		--columns-count: 1;
+	}
 
-		&_1 {
-			--columns-count: 1;
-		}
+	@include media_min($tablet_small) {
 
 		&_2 {
 			--columns-count: 2;
 		}
+
+	}
+
+	@include media_min($desktop_small) {
 
 		&_3 {
 			--columns-count: 3;
@@ -229,6 +208,43 @@
 
 		&_6 {
 			--columns-count: 6;
+		}
+
+	}
+
+}
+
+.background {
+	display: block;
+	position: absolute;
+	overflow: hidden;
+	width: 100%;
+	height: 100%;
+	z-index: 0;
+	inset: 0;
+
+	&_mobile {
+		display: none;
+	}
+
+	img, video {
+		display: block;
+		position: absolute;
+		width: 100%;
+		height: 100%;
+		z-index: 1;
+		inset: 0;
+		object-fit: cover;
+	}
+
+	@include tablet_small {
+
+		&_desktop {
+			display: none;
+		}
+
+		&_mobile {
+			display: block;
 		}
 
 	}

@@ -3,7 +3,7 @@
 /**
  * Include the microdata
  */
-function tw_breadcrumbs_inject(): void
+function tw_microdata_print(): void
 {
 	$schemas = tw_app_get('microdata');
 
@@ -14,7 +14,7 @@ function tw_breadcrumbs_inject(): void
 	}
 }
 
-add_action('wp_footer', 'tw_breadcrumbs_inject', 20);
+add_action('wp_footer', 'tw_microdata_print', 20);
 
 
 /**

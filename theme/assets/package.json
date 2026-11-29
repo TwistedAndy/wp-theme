@@ -9,7 +9,6 @@
 		"woo": "gulp woo",
 		"theme": "gulp theme",
 		"blocks": "gulp blocks",
-		"preview": "gulp preview",
 		"plugins": "gulp plugins",
 		"scripts": "gulp scripts",
 		"imagemin": "imagemin images/* -o images",

@@ -47,7 +47,7 @@ if (!empty($block['contents']) and !empty($block['contents']['title'])) {
 		</div>
 	<?php } ?>
 
-	<?php echo tw_image($image_1, 'full', '<div class="background desktop">', '</div>', ['alt' => $title, 'loading' => 'lazy']); ?>
-	<?php echo tw_image($image_2, 'full', '<div class="background mobile">', '</div>', ['alt' => $title, 'loading' => false]); ?>
+	<?php echo tw_image($image_1, 'full', '<div class="background background_desktop">', '</div>', ['alt' => $title, 'loading' => 'lazy']); ?>
+	<?php echo tw_image($image_2, 'full', '<div class="background background_mobile">', '</div>', ['alt' => $title, 'loading' => false]); ?>
 
 </section>
