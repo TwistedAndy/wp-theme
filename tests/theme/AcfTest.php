@@ -337,6 +337,27 @@ class AcfTest extends WP_UnitTestCase {
 	}
 
 	/**
+	 * Test decoding Google Map sub-fields that ACF posted as JSON strings.
+	 */
+	public function test_decode_google_map_subfield(): void
+	{
+		$map = ['address' => 'Stockport', 'lat' => 53.4, 'lng' => -2.1, 'zoom' => 14];
+		$sub_fields = [
+			['key' => 'field_map', 'name' => 'map', 'type' => 'google_map'],
+			['key' => 'field_empty', 'name' => 'empty', 'type' => 'google_map']
+		];
+
+		$group = tw_acf_decode_data(['map' => json_encode($map), 'empty' => ''], ['type' => 'group', 'sub_fields' => $sub_fields]);
+		$repeater = tw_acf_decode_data([0 => ['map' => json_encode($map)]], ['type' => 'repeater', 'sub_fields' => $sub_fields]);
+		$stored = tw_acf_decode_data(['map' => $map], ['type' => 'group', 'sub_fields' => $sub_fields]);
+
+		$this->assertSame($map, $group['field_map']);
+		$this->assertSame('', $group['field_empty']);
+		$this->assertSame($map, $repeater[0]['field_map']);
+		$this->assertSame($map, $stored['field_map']);
+	}
+
+	/**
 	 * Test decoding Repeater fields with missing sub-fields.
 	 */
 	public function test_decode_repeater_missing_subfield(): void

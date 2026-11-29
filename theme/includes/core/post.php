@@ -133,7 +133,7 @@ function tw_post_data(string $type, string $key = 'ID', $fields = 'post_title', 
 
 
 /**
- * Get an array with post terms
+ * Get the term IDs of each post in a taxonomy, sorted by term ID
  *
  * @param string $taxonomy
  *
@@ -157,16 +157,14 @@ function tw_post_terms(string $taxonomy): array
 	$rows = $db->get_results($db->prepare("
 		SELECT tr.object_id, tt.term_id
 		FROM {$db->term_relationships} tr 
-		LEFT JOIN {$db->term_taxonomy} tt ON tr.term_taxonomy_id = tt.term_taxonomy_id 
-		WHERE tt.taxonomy = %s", $taxonomy), ARRAY_A);
+		JOIN {$db->term_taxonomy} tt ON tr.term_taxonomy_id = tt.term_taxonomy_id
+		WHERE tt.taxonomy = %s
+		ORDER BY tt.term_id", $taxonomy), ARRAY_A);
 
 	if ($rows) {
 		foreach ($rows as $row) {
 			if (empty($row['object_id']) or empty($row['term_id'])) {
 				continue;
-			}
-			if (!isset($terms[$row['object_id']])) {
-				$terms[(int) $row['object_id']] = [];
 			}
 			$terms[(int) $row['object_id']][] = (int) $row['term_id'];
 		}
@@ -279,7 +277,9 @@ function tw_post_term_thread(int $post_id, string $taxonomy, $single = true): ar
 
 
 /**
- * Get a list of terms attached to a post
+ * Get the IDs of the terms attached to a post, sorted by ID
+ *
+ * WordPress caches the terms of a post sorted by name. The sort gives the same order as tw_post_terms().
  */
 function tw_post_get_terms(int $post_id, string $taxonomy): array
 {
@@ -299,12 +299,14 @@ function tw_post_get_terms(int $post_id, string $taxonomy): array
 			}
 		}
 
+		sort($term_ids);
+
 		return $term_ids;
 	}
 
 	$term_map = tw_post_terms($taxonomy);
 
-	if (isset($term_map[$post_id]) and is_array($term_map[$post_id])) {
+	if (isset($term_map[$post_id])) {
 		$term_ids = $term_map[$post_id];
 	} else {
 		$term_ids = [];

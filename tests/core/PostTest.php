@@ -110,6 +110,30 @@ class PostTest extends WP_UnitTestCase {
 	}
 
 	/**
+	 * Test that the term IDs of a post are sorted by ID from the term map and from the WordPress cache.
+	 */
+	public function test_post_get_terms_order(): void
+	{
+		$post_id = self::factory()->post->create();
+		$first = self::factory()->term->create(['taxonomy' => 'category', 'name' => 'Zulu']);
+		$second = self::factory()->term->create(['taxonomy' => 'category', 'name' => 'Alpha']);
+
+		wp_set_object_terms($post_id, [$second, $first], 'category');
+
+		// The term map of tw_post_terms()
+		wp_cache_delete($post_id, 'category_relationships');
+
+		$this->assertSame([$first, $second], tw_post_terms('category')[$post_id]);
+		$this->assertSame([$first, $second], tw_post_get_terms($post_id, 'category'));
+
+		// The WordPress cache, which is sorted by name
+		wp_cache_delete($post_id, 'category_relationships');
+		get_the_terms($post_id, 'category');
+
+		$this->assertSame([$first, $second], tw_post_get_terms($post_id, 'category'));
+	}
+
+	/**
 	 * Test threading logic (ancestors + term).
 	 */
 	public function test_post_term_thread_logic(): void

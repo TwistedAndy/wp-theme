@@ -571,7 +571,7 @@ function tw_acf_encode_data(array $values, array $field): array
 		}
 
 		// Repeaters keep the rows by numeric keys or keys like row-0, and groups, clones and layouts keep the values by sub fields
-		$is_repeater = (($field['type'] ?? '') === 'repeater');
+		$is_repeater = (isset($field['type']) and $field['type'] === 'repeater');
 
 		$index = 0;
 
@@ -675,6 +675,11 @@ function tw_acf_decode_data(array $values, array $field): array
 						$value = '';
 					}
 
+					// ACF posts a map as a JSON string, and decodes it only for a top-level field
+					if (isset($sub_field['type']) and $sub_field['type'] === 'google_map' and is_string($value) and $value !== '') {
+						$value = json_decode($value, true);
+					}
+
 					$data[$i][$sub_field['key']] = $value;
 				}
 			}
@@ -690,6 +695,10 @@ function tw_acf_decode_data(array $values, array $field): array
 					}
 				} else {
 					$value = '';
+				}
+
+				if (isset($sub_field['type']) and $sub_field['type'] === 'google_map' and is_string($value) and $value !== '') {
+					$value = json_decode($value, true);
 				}
 
 				$data[$sub_field['key']] = $value;
