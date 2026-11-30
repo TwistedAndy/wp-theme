@@ -169,9 +169,17 @@ function tw_preview_action_scripts(): void
 						let result = value;
 
 						for (const match of value.matchAll(/url\(\s*['"]?([^'")]+)['"]?\s*\)/g)) {
-							const url = new URL(match[1], rule.parentStyleSheet?.href || contents.baseURI).href;
+							const link = new URL(match[1], rule.parentStyleSheet?.href || contents.baseURI);
 
-							images[url] = images[url] || fetch(url).then(function(response) {
+							// The browser blocks an HTTP request from an HTTPS page, so use the protocol of the page for this site
+							if (link.host === location.host) {
+								link.protocol = location.protocol;
+							}
+
+							const url = link.href;
+
+							// A request that does not end must not stop the preview
+							images[url] = images[url] || fetch(url, {signal: AbortSignal.timeout(5000)}).then(function(response) {
 								return response.blob();
 							}).then(readFile).catch(function() {
 								return '';
