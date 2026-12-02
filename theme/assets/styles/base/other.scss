@@ -114,45 +114,6 @@
 
 	}
 
-	.f-thumbs {
-		margin-top: 10px;
-		--f-thumb-border-radius: 0px;
-		--f-thumb-width: 16.666%;
-		--f-thumb-height: auto;
-
-		&.is-horizontal .f-thumbs__track {
-			width: calc(100% + var(--f-thumb-gap));
-			padding: 0;
-			--f-thumb-gap: 10px;
-		}
-
-		&__slide {
-			width: calc(var(--f-thumb-width) - var(--f-thumb-gap));
-
-			&__button {
-				width: 100%;
-				height: auto;
-				margin: 0;
-
-				&:before {
-					content: '';
-					display: block;
-					padding-bottom: 66.666%;
-				}
-
-			}
-
-			&__img {
-				width: 100%;
-				height: 100%;
-				padding: 0;
-				border-radius: var(--f-thumb-border-radius);
-			}
-
-		}
-
-	}
-
 	@include tablet_large {
 
 		.gallery {
