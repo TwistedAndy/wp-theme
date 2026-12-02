@@ -342,8 +342,9 @@ function tw_content_time(WP_Post $post, string $label = ' mins read'): string
  * Generate an embed code for YouTube, Vimeo, or native HTML5 video
  *
  * @param int|string|array $video Video URL, Attachment ID, or ACF File Array.
- * @param array            $args  Configuration options for the video playback. The 'params' array adds
- *                                query parameters to the YouTube or Vimeo player URL, and replaces the defaults.
+ * @param array            $args  Configuration options for the video playback:
+ *                                - 'params': query parameters for the YouTube or Vimeo player URL. They replace the defaults.
+ *                                - 'media': a media query. A native video loads only on the screens that match it.
  *
  * @return string                 The generated iframe or video HTML.
  */
@@ -401,6 +402,7 @@ function tw_content_video(int|string|array $video, array $args = []): string
 		'height'      => '',
 		'poster'      => '',
 		'params'      => [],
+		'media'       => '',
 	];
 
 	$args = array_merge($defaults, $args);
@@ -502,7 +504,14 @@ function tw_content_video(int|string|array $video, array $args = []): string
 			$mime = $mime_map[$ext] ?? 'video/mp4';
 		}
 
-		return sprintf('<video class="%s"%s%s%s %s preload="none"><source src="%s" type="%s"></video>', esc_attr($args['class']), $width, $height, $poster, implode(' ', $attrs), esc_url($url), esc_attr($mime));
+		// The browser does not download a source when its media query does not match the screen
+		if (!empty($args['media'])) {
+			$media = ' media="' . esc_attr($args['media']) . '"';
+		} else {
+			$media = '';
+		}
+
+		return sprintf('<video class="%s"%s%s%s %s preload="none"><source src="%s" type="%s"%s></video>', esc_attr($args['class']), $width, $height, $poster, implode(' ', $attrs), esc_url($url), esc_attr($mime), $media);
 	}
 
 	$iframe_style = !$args['controls'] ? ' style="pointer-events: none;"' : '';
