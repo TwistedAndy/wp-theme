@@ -516,5 +516,6 @@ function tw_content_video(int|string|array $video, array $args = []): string
 
 	$iframe_style = !$args['controls'] ? ' style="pointer-events: none;"' : '';
 
-	return sprintf('<iframe class="%s" src="%s"%s%s%s frameborder="0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>', esc_attr($args['class']), esc_url($iframe_url), $width, $height, $iframe_style);
+	// The browser does not load a lazy iframe while it is hidden
+	return sprintf('<iframe class="%s" src="%s"%s%s%s loading="lazy" frameborder="0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>', esc_attr($args['class']), esc_url($iframe_url), $width, $height, $iframe_style);
 }
