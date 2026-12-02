@@ -143,8 +143,8 @@ function tw_loader_handle(): void
 		if ($terms) {
 			foreach ($terms as $taxonomy => $term_ids) {
 				if ($tax_query) {
-					foreach ($tax_query as $index => $data) {
-						if (!empty($data['taxonomy']) and $data['taxonomy'] == $taxonomy) {
+					foreach ($tax_query as $index => $clause) {
+						if (!empty($clause['taxonomy']) and $clause['taxonomy'] == $taxonomy) {
 							unset($tax_query[$index]);
 						}
 					}
