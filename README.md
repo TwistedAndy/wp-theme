@@ -1,75 +1,67 @@
 # Twee 4.3
 
-**Twee** is a WordPress theme framework for large, fast sites. It is built around Advanced Custom Fields (ACF). It
-stores ACF data in fewer database rows, reads metadata in bulk and from the object cache, and loads only the styles
-that a page uses.
+**Twee** is a WordPress theme framework built around Advanced Custom Fields (ACF) for large, fast sites. It stores ACF data in fewer database rows, reads metadata in bulk from the object cache, and loads only the styles each page uses.
 
-The theme in the `theme` folder is a starting point. Copy it, rename it, and build the site on it. Its markup and styles
-follow the CSS_BOX approach of the [CSS_BOX Starter Kit](https://github.com/TwistedAndy/starter-kit), and its `AGENTS.md`
-holds the rules for markup, styles and scripts.
+The `theme/` folder is your starting point. Copy it, rename it, and build your site on it. Its HTML, styles, and scripts follow the CSS_BOX approach from the [CSS_BOX Starter Kit](https://github.com/TwistedAndy/starter-kit). Read [AGENTS.md](AGENTS.md) (and the [starter kit AGENTS.md](https://github.com/TwistedAndy/starter-kit/blob/master/AGENTS.md)) for the full rules.
 
 ## Features
 
-### Metadata storage for ACF
+### ACF metadata storage
 
-- A Repeater, Group, Flexible Content or Clone field is stored in one metadata row, not in a row for each subfield.
-- The value of such a field can be read as an array with `get_post_meta()`.
-- The field keys of a record are stored in one row, not in a row for each field.
-- All of this works through ACF filters, so the ACF API, ACF add-ons and revisions keep working.
+- Stores each Repeater, Group, Flexible Content, or Clone field in one metadata row instead of one row per subfield.
+- Lets you read these fields as arrays with `get_post_meta()`.
+- Stores all field keys for a record in one row instead of one row per field.
+- Works through standard ACF filters, so the ACF API, add-ons, and revisions work as usual.
 
-### Metadata, posts and terms
+### Metadata, posts, and terms
 
-- The metadata API is compatible with WordPress, but faster. It preloads metadata into memory and uses the WordPress
-  metadata cache.
-- An update writes to the database only when the value has changed.
-- Metadata for many records is read in one query, split into partitions, and searched with a binary search.
-- The post functions fetch the data of many posts at once, to avoid N+1 queries. They fetch the terms of posts and the
-  posts of terms in one request.
-- The term functions build and cache term trees, flatten them, and find the parents and children of a term.
+- Provides a WordPress-compatible metadata API that preloads metadata into memory and uses the WordPress object cache.
+- Writes to the database only when a value changes.
+- Reads metadata for many records in one query, splits it into partitions, and searches with binary search.
+- Loads post data, post terms, and term posts in bulk to prevent N+1 queries.
+- Builds and caches term trees, flattens them, and finds parent and child terms.
 
 ### Assets
 
-- Scripts and styles are registered in one place, with their dependencies.
-- Each box, a section with a class that ends in `_box`, has a stylesheet of its own. A page loads the stylesheet of a
-  box only when its HTML has that class.
-- The custom properties and the fonts are put inline into the head, so the page renders without waiting for them.
-- The version of a file follows its content, so you never bump it by hand.
+- Registers scripts and styles in one place with their dependencies.
+- Gives each block (an element with a `.<name>_box` class) its own stylesheet and loads it only on pages that use that class.
+- Inlines CSS custom properties and fonts in `<head>` so pages render without extra requests.
+- Versions files from their content automatically.
 
 ### Images
 
-- Hidden image sizes are made on the first request, so the uploads folder holds only the sizes that are used.
-- `srcset` and `sizes` are built from the layout.
-- SVG uploads get correct metadata.
-- WebP conversion is built in, and the popular image optimization plugins are supported.
+- Generates hidden image sizes on the first request so `uploads/` stores only sizes the site uses.
+- Builds `srcset` and `sizes` from the layout.
+- Generates valid metadata for SVG uploads.
+- Includes WebP conversion and supports popular image optimization plugins.
 
 ### Other tools
 
-- Blocks for pages, built with the ACF Flexible Content field, with previews in the admin.
+- Page blocks built with ACF Flexible Content and admin previews.
 - Pagination for custom queries.
 - Breadcrumbs with JSON-LD structured data.
-- A Load More button for lists of posts.
-- Accessibility fixes for menus.
+- A Load More button for post lists.
+- Accessibility improvements for menus.
 - A base class for widgets.
-- A logger that is compatible with WooCommerce.
-- Unit tests for the core libraries.
+- A WooCommerce-compatible logger.
+- Unit tests for core libraries.
 
 ## Requirements
 
-- WordPress, with PHP 8.0 or newer.
+- WordPress with PHP 8.0 or newer.
 - [Advanced Custom Fields Pro](https://www.advancedcustomfields.com/pro/).
-- [Advanced Custom Fields: Extended](https://wordpress.org/plugins/acf-extended/), for the previews of blocks in the admin.
-- [Node.js](https://nodejs.org/) 16 or newer, to build the assets.
-- An object cache, such as Redis, is recommended.
+- [Advanced Custom Fields: Extended](https://wordpress.org/plugins/acf-extended/) for block admin previews.
+- [Node.js](https://nodejs.org/) 16 or newer to build assets.
+- An object cache such as Redis (recommended).
 
 ## Installation
 
-1. Copy the `theme` folder into `wp-content/themes`, and rename it.
-2. Change the theme name in `style.css`, and add a `screenshot.jpg` to the theme folder.
-3. Install and activate ACF Pro, and ACF Extended if you want block previews.
+1. Copy `theme/` into `wp-content/themes/` and rename it.
+2. Update the theme name in `style.css` and add a `screenshot.jpg` to the theme folder.
+3. Install and activate ACF Pro (and ACF Extended if you want block previews).
 4. Activate the theme.
-5. Sync the field groups: WP Admin → ACF → Field Groups → Sync available → Sync. The groups are stored as JSON in
-   `includes/acf`. See [Synchronized JSON](https://www.advancedcustomfields.com/resources/synchronized-json/).
-6. Install the packages for the assets:
+5. Sync ACF field groups: WP Admin -> ACF -> Field Groups -> Sync available -> Sync. Groups live as JSON in `includes/acf/` (see [Synchronized JSON](https://www.advancedcustomfields.com/resources/synchronized-json/)).
+6. Install asset packages inside your theme's `assets/` folder:
 
    ```bash
    cd assets
@@ -78,28 +70,30 @@ holds the rules for markup, styles and scripts.
 
 ## Folders
 
-| Path | Holds |
+All paths below live inside `theme/`:
+
+| Path | Contents |
 | --- | --- |
-| `functions.php` | The configuration of the theme: assets, image sizes, menus, post types and taxonomies. |
-| `includes/core/` | The core libraries: app, asset, content, image, logger, meta, post, term and widget. |
-| `includes/theme/` | The features of the theme: ACF, blocks, breadcrumbs, gallery, the loader, pagination, previews and others. |
-| `includes/acf/` | The ACF field groups, as JSON. |
-| `includes/widgets/` | The widgets of the theme. |
-| `blocks/` | One template for each layout of the Flexible Content field, such as `media.php`. |
-| `parts/` | The parts that templates share: the header, the footer, buttons, contents and posts. |
-| `assets/styles/` | The styles: properties, base styles, elements and one file for each box in `blocks/`. |
-| `assets/scripts/` | The modules that every page loads. |
-| `assets/plugins/` | Libraries and the modules that only some pages load, each with an `index.php`. |
-| `assets/build/` | The built styles and scripts. Do not edit them by hand. |
-| `assets/preview/` | The previews of blocks, `<layout>.webp`, shown in the admin. |
+| `functions.php` | Theme configuration: assets, image sizes, menus, sidebars, widgets, post types, and taxonomies. |
+| `includes/core/` | Core libraries: app, asset, content, image, logger, meta, post, term, and widget. |
+| `includes/theme/` | Theme features: ACF, blocks, breadcrumbs, gallery, loader, pagination, previews, and custom hooks. |
+| `includes/acf/` | ACF field groups stored as JSON. |
+| `includes/widgets/` | Theme widget classes. |
+| `blocks/` | One PHP template per Flexible Content layout (such as `media.php`). |
+| `parts/` | Shared template parts: header, footer, buttons, contents, and posts. |
+| `assets/styles/` | CSS custom properties, base styles, placeholders, and one stylesheet per block in `blocks/`. |
+| `assets/scripts/` | Global JavaScript modules loaded on every page. |
+| `assets/plugins/` | Third-party libraries and page-specific modules, each with an `index.php`. |
+| `assets/build/` | Generated styles and scripts. Do not edit manually. |
+| `assets/preview/` | Block admin previews (`<layout>.webp`). |
 
 ## Configuration
 
-Everything is configured in `functions.php`.
+Configure the theme in `functions.php`.
 
 ### Scripts and styles
 
-`tw_asset_register()` registers one or more assets. An asset is a set of scripts, styles and the data they need:
+`tw_asset_register()` registers one or more assets (scripts, styles, and localized data):
 
 ```php
 tw_asset_register([
@@ -126,78 +120,68 @@ tw_asset_register([
 ]);
 ```
 
-The keys of an asset:
+Asset options:
 
-- `script` and `style` name a file, or a list of files, in `directory`.
-- `deps` lists the assets or WordPress scripts that load first.
-- `display` set to `true` loads the asset on every page. Any other asset is loaded with `tw_asset_enqueue('<name>')`.
-- `footer` loads the asset at the end of the page.
-- `localize` is an array, or a function that returns one. Its data is available to scripts as the object named in
-  `object`.
-- `inline` holds styles, or a function that returns them, that are put inline when the asset is loaded.
+- `script` and `style`: one file or a list of files in `directory`.
+- `deps`: assets or WordPress scripts that load first.
+- `display`: set `true` to load on every page; otherwise load with `tw_asset_enqueue('<name>')`.
+- `footer`: load the asset in the page footer.
+- `localize`: an array or callback exposed to scripts as `object`.
+- `inline`: CSS string or callback printed inline when the asset loads.
 
-The theme also registers by itself:
+Twee also registers automatically:
 
-- each folder in `assets/plugins`, as an asset of the same name. Its `index.php` returns the keys above;
-- each stylesheet in `assets/build/blocks`, as the asset `<name>_box`. It loads when a page has that class.
+- Each folder in `assets/plugins/` as an asset with the folder name (configured by its `index.php`).
+- Each stylesheet in `assets/build/blocks/` as `<name>_box` (loaded automatically when that class appears on a page).
 
 ### Image sizes
 
-`tw_image_sizes()` adds an image size, or changes an existing one. A size with `'hidden' => true` is not registered in
-WordPress. It is made and cached the first time `tw_image()`, `tw_image_link()` or `tw_image_attribute()` asks for it.
-Use it for a size that only a few sections need.
+`tw_image_sizes()` adds or updates image sizes. Sizes with `'hidden' => true` are not registered globally in WordPress; Twee generates and caches them on first request via `tw_image()`, `tw_image_link()`, or `tw_image_attribute()`. Use hidden sizes for layouts needed by only a few blocks.
 
-### Post types, taxonomies, menus and widgets
+### Post types, taxonomies, menus, and widgets
 
-- `tw_app_type()` and `tw_app_taxonomy()` register post types and taxonomies. They take the same arguments as
-  [register_post_type()](https://developer.wordpress.org/reference/functions/register_post_type/) and
-  [register_taxonomy()](https://developer.wordpress.org/reference/functions/register_taxonomy/), and register them at
-  the right time.
-- `tw_app_menus()` registers menus, and `tw_app_sidebar()` registers sidebars.
-- `tw_app_widget()` registers a widget by its class name. See `includes/widgets/Posts.php`.
+- `tw_app_type()` and `tw_app_taxonomy()` register post types and taxonomies using the same arguments as [register_post_type()](https://developer.wordpress.org/reference/functions/register_post_type/) and [register_taxonomy()](https://developer.wordpress.org/reference/functions/register_taxonomy/).
+- `tw_app_menus()` registers menus and `tw_app_sidebar()` registers sidebars.
+- `tw_app_widget()` registers a widget by class name (see `includes/widgets/Posts.php`).
 
 ## Blocks
 
-A page is built from blocks: the layouts of an ACF Flexible Content field.
+Pages consist of blocks built from an ACF Flexible Content field:
 
-- `tw_block_render($blocks)` renders the blocks. Each layout has its template, `blocks/<layout>.php`.
-- A template writes its section with `tw_block_attributes('<name>_box', $block)`. This adds the classes that the
-  settings of the block choose:
-  - the background: `is_light` or `is_dark`;
-  - the top spacing: `has_top`, and `--gap-scale-top` in the `style` attribute;
-  - the bottom spacing: `has_bottom`, and `--gap-scale-bottom` in the `style` attribute;
-  - the border: `has_border`.
-- `tw_block_contents()` renders the title, the text and the buttons of a block. `tw_block_buttons()` renders the
-  buttons alone.
-- A block marked as hidden is not shown on the site.
+- `tw_block_render($blocks)` renders each layout using `blocks/<layout>.php`.
+- `tw_block_attributes('<name>_box', $block)` outputs `<section>` attributes from block settings:
+  - Background: `is_light` or `is_dark`.
+  - Top spacing: `has_top` and inline `--gap-scale-top`.
+  - Bottom spacing: `has_bottom` and inline `--gap-scale-bottom`.
+  - Border: `has_border`.
+- `tw_block_contents()` renders a block's heading, text, and buttons. `tw_block_buttons()` renders buttons alone.
+- Blocks marked as hidden are skipped on the front end.
 
 ### Previews
 
-ACF Extended shows a preview image for each layout, `assets/preview/<layout>.webp`. To make a preview, put the block
-on a page of a local site, and click the camera icon (**Generate a preview**) on the layout in the editor. The browser
-makes a WebP image of the block, 1280 pixels wide, and the theme saves it in `assets/preview`.
+ACF Extended shows a preview image (`assets/preview/<layout>.webp`) for each layout. To generate one, place the block on a local page and click the camera icon (**Generate a preview**) on the layout in the editor. The browser creates a 1280px-wide WebP image and saves it in `assets/preview/`.
 
-## Building the assets
+## Building assets
 
-Run these in `theme/assets`:
+Run these commands inside `theme/assets/` (or `assets/` in your copied theme):
 
-| Command | Does |
+| Command | Action |
 | --- | --- |
-| `npm run watch` | Builds again on each change. |
-| `npm run build` | Builds all the styles and scripts. |
-| `npm run theme` | Builds the base styles, `build/base.css` and `build/other.css`. |
-| `npm run blocks` | Builds a stylesheet for each box in `build/blocks`. |
-| `npm run woo` | Builds the WooCommerce styles, `build/woo.css`. |
-| `npm run plugins` | Builds the styles in `plugins`. |
-| `npm run scripts` | Joins the modules in `scripts` into `build/scripts.js`. |
-| `npm run imagemin` | Compresses the images. It needs `imagemin-cli`, installed globally. |
-| `npm run svgo` | Minifies the SVG icons. It needs `svgo`, installed globally. |
+| `npm run watch` | Rebuild styles and scripts automatically on file changes. |
+| `npm run build` | Build all styles, scripts, and `build/properties.css`. |
+| `npm run theme` | Build `build/base.css` and `build/other.css`. |
+| `npm run blocks` | Build one stylesheet per block in `build/blocks/`. |
+| `npm run woo` | Build WooCommerce styles (`build/woo.css`). |
+| `npm run plugins` | Build `.scss` files inside `plugins/`. |
+| `npm run scripts` | Bundle `scripts/*.js` into `build/scripts.js`. |
+| `npm run imagemin` | Compress images in `images/`. Needs `imagemin-cli` installed globally. |
+| `npm run svgo` | Minify SVG icons in `images/`. Needs `svgo` installed globally. |
 
-The build of a box stylesheet adds the imports it needs by itself: the mixins, and the elements that it extends.
+Block stylesheet builds add required mixin and placeholder imports automatically.
 
 ## Scripts
 
-Behavior is written in modules with `Twee.addModule()`. The loader is the plugin `assets/plugins/app`:
+Register JavaScript behavior with `Twee.addModule()` (loader lives in `assets/plugins/app/`):
 
 ```js
 Twee.addModule('faq', '.faq_box', function($, wrapper) {
@@ -209,39 +193,35 @@ Twee.addModule('faq', '.faq_box', function($, wrapper) {
 });
 ```
 
-A module runs once for each element that matches its selector, including the elements that a script adds later with
-`Twee.runModules()`. The `AGENTS.md` of the starter kit describes the rules in full.
+Each module runs once per matching element, including markup added later with `Twee.runModules()`. See [AGENTS.md](AGENTS.md) and the [starter kit AGENTS.md](https://github.com/TwistedAndy/starter-kit/blob/master/AGENTS.md) for the complete rules.
 
 ## Libraries
 
-The functions are grouped by subject in `includes/core` and `includes/theme`. The most used ones:
+Functions are grouped by topic in `includes/core/` and `includes/theme/`. Key libraries:
 
-- **Asset**: registers and loads assets, resolves their dependencies, and puts styles inline. `tw_asset_enqueue()`
-  loads an asset on the page.
-- **Content**: works with titles, text, links and dates.
+- **Asset**: registers and enqueues assets, resolves dependencies, and prints inline styles (`tw_asset_enqueue()`).
+- **Content**: formats titles, text, links, and dates.
 - **Image**:
-  - `tw_image()` returns an image tag with its wrappers and `srcset`. It supports hidden sizes, and is much faster than
-    the WordPress functions.
-  - `tw_image_link()` returns only the link of an image.
-  - `tw_image_attribute()` returns an image as a custom property, such as a background or a mask.
-- **ACF**: stores Repeater, Group and Flexible Content fields in one row each, and the field keys in one row.
+  - `tw_image()` prints responsive `<img>` markup with `srcset`, supporting hidden sizes faster than core WordPress helpers.
+  - `tw_image_link()` returns an image URL.
+  - `tw_image_attribute()` returns an image as an inline custom property (such as `--mask-image`).
+- **ACF**: stores Repeater, Group, and Flexible Content fields in one row each, and field keys in one row.
 - **ACFE**: customizes ACF and integrates ACF Extended.
-- **Block**: renders the blocks of the Flexible Content field and their common fields.
-- **Meta**: reads, updates and deletes metadata through the cache, and maps the metadata of many records at once.
-- **Post**: maps post data, the terms of posts and the threads of terms.
-- **Term**: builds and flattens term trees, and finds parent and child terms, the posts of terms and term links.
+- **Block**: renders Flexible Content blocks and their common fields.
+- **Meta**: reads, updates, and deletes metadata through the cache and loads metadata in bulk.
+- **Post**: loads post data, post terms, and term threads in bulk.
+- **Term**: builds and flattens term trees, and resolves parent and child terms, term posts, and term links.
 
 ## Tests
 
-The tests use the WordPress test library, and run against a database that they wipe. Set its connection in
-`tests/config.php` or `phpunit.xml.dist`. Then install the packages and run the tests in this folder:
+Tests use the WordPress test library and wipe the configured test database on each run. Set database credentials in `tests/config.php` or `phpunit.xml.dist`, then run from the repository root:
 
 ```bash
 composer install
 composer test
 ```
 
-`composer test` loads the `pcov` extension for the coverage report. Without it, run `vendor/bin/phpunit --no-coverage`.
+`composer test` requires the `pcov` extension for code coverage. Without `pcov`, run `vendor/bin/phpunit --no-coverage`.
 
 ## About
 
