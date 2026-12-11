@@ -1,8 +1,8 @@
-Twee.addModule('bigger', 'html', function($, container) {
+Twee.addModule('picture', 'html', function($, container) {
 
 	// Images and videos by the file extension, YouTube and Vimeo videos by the address
 	const files = /\.(jpe?g|png|gif|webp|avif|mp4|webm|mov)$/i,
-		videos = /youtube\.com\/(watch|shorts|embed)|youtu\.be\/|vimeo\.com\/(video\/)?\d/i;
+		videos = /youtube(-nocookie)?\.com\/(watch|shorts|embed)|youtu\.be\/|vimeo\.com\/(video\/)?\d/i;
 
 	let bigger;
 
@@ -16,22 +16,24 @@ Twee.addModule('bigger', 'html', function($, container) {
 		return link.getClientRects().length > 0;
 	}
 
-	// The media links of the section of the clicked link, one per address
+	// The media items of the section of the clicked link, one per address
 	function getItems(current) {
 
-		let section = $(current).closest('section, header, footer, aside');
+		// YouTube videos play from youtube-nocookie.com, which the cookie banner does not block
+		const youtube = /^(https?:\/\/)([\w-]+\.)?(youtube\.com|youtu\.be)\//i;
 
-		if (section.length === 0) {
-			return [current];
-		}
-
-		let links = $('a[href]', section).get().filter((link) => link === current || (isMedia(link) && isVisible(link))),
+		let section = $(current).closest('section, header, footer, aside'),
+			links = section.length ? $('a[href]', section).get().filter((link) => link === current || (isMedia(link) && isVisible(link))) : [current],
 			items = new Map();
 
 		// The clicked link takes the place of other links to the same address
 		links.forEach((link) => {
 			if (link === current || !items.has(link.href)) {
-				items.set(link.href, link);
+				items.set(link.href, {
+					element: link,
+					link: link.href.replace(youtube, '$1www.youtube-nocookie.com/'),
+					...link.dataset
+				});
 			}
 		});
 
