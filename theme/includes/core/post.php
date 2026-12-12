@@ -699,6 +699,7 @@ function tw_post_clear_cache(int $post_id, WP_Post $post): void
 
 add_action('save_post', 'tw_post_clear_cache', 10, 2);
 add_action('delete_post', 'tw_post_clear_cache', 10, 2);
+add_action('attachment_updated', 'tw_post_clear_cache', 10, 2);
 
 
 /**
