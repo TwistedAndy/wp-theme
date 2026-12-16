@@ -584,15 +584,40 @@ function tw_image_srcset(int $image, array $attributes): array
 	}
 
 	if (empty($attributes['srcset']) or !is_array($attributes['srcset'])) {
-		$srcset = ['thumbnail', 'medium', 'large', 'full'];
+		if (!empty($attributes['width']) and !empty($attributes['height'])) {
+			$ratio = $attributes['width'] / $attributes['height'];
+		} else {
+			$ratio = 0;
+		}
 
-		if ($width_list) {
-			foreach ($width_list as $image_width) {
-				foreach ($sizes as $key => $array) {
-					if (!empty($array['width']) and $array['width'] >= $image_width) {
-						$srcset[] = $key;
-						break;
-					}
+		// The sizes of this image with its aspect ratio, by width
+		$candidates = [];
+
+		foreach (array_keys($sizes) as $key) {
+			$data = tw_image_size($key, $image);
+			$width = (int) round($data['width']);
+
+			if ($width < 1 or $data['height'] < 1 or isset($candidates[$width])) {
+				continue;
+			}
+
+			if ($ratio > 0 and abs($data['width'] / $data['height'] / $ratio - 1) > 0.02) {
+				continue;
+			}
+
+			$candidates[$width] = $key;
+		}
+
+		ksort($candidates);
+
+		$srcset = [];
+
+		// For each width, use the smallest size that fits it
+		foreach ($width_list as $image_width) {
+			foreach ($candidates as $width => $key) {
+				if ($width >= $image_width) {
+					$srcset[] = $key;
+					break;
 				}
 			}
 		}
@@ -651,7 +676,13 @@ function tw_image_srcset(int $image, array $attributes): array
 			return $attributes;
 		}
 
-		$attributes['srcset'] = implode(', ', array_map(fn($link, $width) => $link . ' ' . $width . 'w', $links, array_keys($links)));
+		$srcset = [];
+
+		foreach ($links as $width => $link) {
+			$srcset[] = $link . ' ' . $width . 'w';
+		}
+
+		$attributes['srcset'] = implode(', ', $srcset);
 	}
 
 	return $attributes;
