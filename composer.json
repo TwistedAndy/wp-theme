@@ -9,7 +9,13 @@
 		"yoast/phpunit-polyfills": "^4.0"
 	},
 	"scripts": {
-		"test": "@php -d extension=pcov -d pcov.enabled=1 -d pcov.directory=. -d opcache.jit=disable -d opcache.enable_cli=1 vendor/phpunit/phpunit/phpunit"
+		"test": "@php -d extension=pcov -d pcov.enabled=1 -d pcov.directory=. -d opcache.jit=disable -d opcache.enable_cli=1 vendor/phpunit/phpunit/phpunit",
+		"zip": "@php docs/release.php zip",
+		"release": "@php docs/release.php publish"
+	},
+	"scripts-descriptions": {
+		"zip": "Builds build/twee-{version}.zip from the theme directory, with the uncommitted changes.",
+		"release": "Publishes the ZIP as GitHub release {version} with notes from the commits."
 	},
 	"psr-4": {
 		"PluginTests\\": "tests/"

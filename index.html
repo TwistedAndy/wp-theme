@@ -1,0 +1,1554 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Twee - a WordPress theme framework built around ACF</title>
+	<meta name="description" content="The guide to Twee, a fast WordPress theme framework: installation, ACF Pro and ACF Extended, blocks, styles, scripts and the core libraries.">
+	<link rel="icon" href="docs/assets/favicon.svg" type="image/svg+xml">
+	<link rel="stylesheet" href="docs/guide.css">
+</head>
+<body>
+	<header class="header_box">
+		<a class="logo" href="#top" aria-label="Twee"><img src="docs/assets/logo.svg" alt="Twee" width="92" height="30"></a>
+		<nav class="navigation" aria-label="Sections">
+			<ul class="menu">
+				<li><a href="#introduction">Guide</a></li>
+				<li><a href="#acf-pro">Plugins</a></li>
+				<li><a href="#how-blocks-work">Blocks</a></li>
+				<li><a href="#storage-format">ACF storage</a></li>
+				<li><a href="#app">Libraries</a></li>
+			</ul>
+		</nav>
+		<div class="meta">
+			<span class="version">v4.4</span>
+			<a class="link" href="https://github.com/TwistedAndy/wp-theme" aria-label="TwistedAndy/wp-theme on GitHub"><span>TwistedAndy/wp-theme</span></a>
+		</div>
+	</header>
+
+	<section class="hero_box is_dark" id="top">
+		<div class="fixed">
+			<div class="contents">
+				<h1><img src="docs/assets/logo.svg" alt="Twee" width="413" height="135"></h1>
+				<div class="content">
+					<p>A WordPress theme framework built around Advanced Custom Fields. It has a block builder with live previews in WP Admin, and it keeps large sites fast.</p>
+				</div>
+				<div class="buttons">
+					<a class="button" href="#installation">Get started</a>
+					<a class="button button_outline" href="https://github.com/TwistedAndy/wp-theme">View on GitHub</a>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<section class="cards_box is_dark has_no_top">
+		<div class="fixed">
+			<ul class="items items_4">
+				<li class="item"><h3>Visual page builder</h3><p class="text">WP Admin shows each block as it looks on the site.</p></li>
+				<li class="item"><h3>Compact ACF storage</h3><p class="text">A Repeater, Group or Flexible Content field is one row.</p></li>
+				<li class="item"><h3>Data in bulk</h3><p class="text">Posts, terms and metadata without N+1 queries.</p></li>
+				<li class="item"><h3>Images on demand</h3><p class="text">Image files made on first use, with automatic srcset.</p></li>
+			</ul>
+		</div>
+	</section>
+
+	<div class="wrapper_box">
+		<div class="fixed">
+			<aside class="sidebar" aria-label="Table of contents">
+				<nav class="navigation"><ul class="menu"><li class="submenu"><span class="label">Getting started</span><ul class="sub-menu"><li><a href="#introduction">Introduction</a></li><li><a href="#why-twee">Why Twee</a></li><li><a href="#performance">Performance</a></li><li><a href="#requirements">Requirements</a></li><li><a href="#installation">Installation</a></li><li><a href="#folders">Folders</a></li></ul></li><li class="submenu"><span class="label">Plugins</span><ul class="sub-menu"><li><a href="#acf-pro">ACF Pro</a></li><li><a href="#acf-extended">ACF Extended</a></li><li><a href="#twee-cache">Twee Cache</a></li><li><a href="#gravity-forms">Gravity Forms</a></li></ul></li><li class="submenu"><span class="label">Configuration</span><ul class="sub-menu"><li><a href="#constants">Constants</a></li><li><a href="#assets">Assets</a></li><li><a href="#image-sizes">Image sizes</a></li><li><a href="#theme-features">Theme features</a></li><li><a href="#menus">Menus</a></li><li><a href="#post-types">Post types</a></li><li><a href="#taxonomies">Taxonomies</a></li><li><a href="#sidebars-and-widgets">Sidebars and widgets</a></li></ul></li><li class="submenu"><span class="label">Blocks</span><ul class="sub-menu"><li><a href="#how-blocks-work">How blocks work</a></li><li><a href="#common-fields">Common fields</a></li><li><a href="#create-a-block">Create a block</a></li><li><a href="#block-sets">Block sets</a></li><li><a href="#post-lists">Post lists</a></li><li><a href="#previews">Previews</a></li></ul></li><li class="submenu"><span class="label">Styles</span><ul class="sub-menu"><li><a href="#css-box">CSS_BOX</a></li><li><a href="#custom-properties">Custom properties</a></li><li><a href="#breakpoints-and-units">Breakpoints and units</a></li></ul></li><li class="submenu"><span class="label">Scripts</span><ul class="sub-menu"><li><a href="#modules">Modules</a></li><li><a href="#plugins">Plugins</a></li><li><a href="#carousels">Carousels</a></li><li><a href="#popup-images-and-videos">Popup images and videos</a></li></ul></li><li class="submenu"><span class="label">ACF data storage</span><ul class="sub-menu"><li><a href="#storage-format">Storage format</a></li><li><a href="#read-the-data">Read the data</a></li><li><a href="#convert-the-data">Convert the data</a></li></ul></li><li class="submenu"><span class="label">Core libraries</span><ul class="sub-menu"><li><a href="#app">App</a></li><li><a href="#asset-loader">Asset loader</a></li><li><a href="#content">Content</a></li><li><a href="#images">Images</a></li><li><a href="#metadata">Metadata</a></li><li><a href="#posts">Posts</a></li><li><a href="#terms">Terms</a></li><li><a href="#logger">Logger</a></li><li><a href="#widgets">Widgets</a></li></ul></li><li class="submenu"><span class="label">Theme libraries</span><ul class="sub-menu"><li><a href="#breadcrumbs">Breadcrumbs</a></li><li><a href="#pagination">Pagination</a></li><li><a href="#loader">Loader</a></li><li><a href="#structured-data">Structured data</a></li><li><a href="#site-hooks">Site hooks</a></li></ul></li><li class="submenu"><span class="label">Build</span><ul class="sub-menu"><li><a href="#build-the-assets">Build the assets</a></li><li><a href="#woocommerce">WooCommerce</a></li></ul></li></ul></nav>
+			</aside>
+			<main class="container">
+
+<section class="section" id="introduction">
+<div class="contents"><span class="caption">Getting started</span><h2><a href="#introduction">Introduction</a></h2><div class="content"><p>Twee is a WordPress theme framework for large, fast sites. It uses Advanced Custom Fields (ACF) for the content.</p></div></div>
+<div class="content">
+<p>A Twee site is a copy of the <code>theme/</code> folder. You rename the copy, configure it in <code>functions.php</code>, and build each page from blocks.</p>
+<h3 id="introduction-how-a-page-is-built">How a page is built</h3>
+<ol><li>WordPress loads <code>functions.php</code>. This file loads the libraries from <code>includes/</code> and registers the assets, image sizes, menus and post types.</li><li>The page template, such as <code>page.php</code>, reads the <code>blocks</code> field of the page.</li><li><code>tw_block_render()</code> includes one template from <code>blocks/</code> for each block.</li><li>Twee finds the <code>_box</code> classes in the HTML, and it adds the block stylesheets to <code>&lt;head&gt;</code>.</li></ol>
+</div>
+</section>
+
+<section class="section" id="why-twee">
+<div class="contents"><span class="caption">Getting started</span><h2><a href="#why-twee">Why Twee</a></h2></div>
+<div class="content">
+<h3 id="why-twee-1-a-block-builder-with-live-previews">1. A block builder with live previews</h3>
+<p>This is the primary feature of Twee. An editor builds a page from blocks in WP Admin, and sees the result while they work.</p>
+<figure class="image"><a href="docs/assets/pic_builder_blocks.webp"><img src="docs/assets/pic_builder_blocks.webp" alt="The page editor in WP Admin with a rendered Hero block and a rendered Products block" width="1204" height="961" loading="lazy"></a><figcaption>The page editor shows the Hero block and the Products block as they look on the site.</figcaption></figure>
+<ul><li><strong>Rendered blocks.</strong> WP Admin shows each block as it looks on the site, with the styles and scripts of the theme. The editor does not see a long list of fields.</li><li><strong>Live update.</strong> A click on a block opens its fields in a modal window. After a change, Twee renders the block again.</li><li><strong>A block selector with images.</strong> Each layout has a preview image. Thus, an editor selects a block by its look, not by its name.</li><li><strong>Preview images with one click.</strong> The camera icon of a block makes its preview image in the browser, and saves it in the theme. You do not make screenshots by hand. Refer to <a href="#previews">Previews</a>.</li><li><strong>Copy and reuse.</strong> An editor copies a block to a different page. A <a href="#block-sets">Block set</a> shows the same blocks on many pages.</li></ul>
+<figure class="image"><a href="docs/assets/pic_builder_selector.webp"><img src="docs/assets/pic_builder_selector.webp" alt="The Add Block window with a preview image for each layout" width="1156" height="816" loading="lazy"></a><figcaption>The block selector shows a preview image for each layout.</figcaption></figure>
+<figure class="image"><a href="docs/assets/pic_builder_edit.webp"><img src="docs/assets/pic_builder_edit.webp" alt="The edit window of the Media block with its fields" width="874" height="768" loading="lazy"></a><figcaption>A click on a block opens its fields in a modal window.</figcaption></figure>
+<p>The builder uses the Flexible Content field of ACF Pro with ACF Extended. A block is a PHP template and an SCSS file. Thus, a developer has full control of the HTML, and a page has no markup or scripts of a page builder plugin. Refer to <a href="#create-a-block">Create a block</a>.</p>
+<h3 id="why-twee-2-performance">2. Performance</h3>
+<p>A usual ACF theme becomes slow when the site grows. Twee removes the causes:</p>
+<div class="table"><table><thead><tr><th>Problem</th><th>Answer in Twee</th></tr></thead><tbody><tr><td>ACF stores each subfield of each row in two metadata rows. A page with many blocks adds hundreds of rows, and the <code>postmeta</code> table grows fast.</td><td>Twee stores a Repeater, Group or Flexible Content field in one row. Refer to <a href="#storage-format">Storage format</a>.</td></tr><tr><td>A list of posts makes a query for each post: its metadata, its terms and its image.</td><td>The metadata, post and term libraries read the data of all records in one query. They keep it in the object cache, and the metadata is in batches of 1,024 records.</td></tr><tr><td>An import writes each value and each term again, also when nothing changed.</td><td><code>tw_meta_update()</code> and <code>tw_post_set_terms()</code> write only the differences. Refer to <a href="#posts-write-the-terms-of-a-post">Write the terms of a post</a>.</td></tr><tr><td>A change clears the full cache.</td><td>Twee clears only the cache groups that the change affects. <a href="#twee-cache">Twee Cache</a> deletes one group and keeps the others.</td></tr></tbody></table></div>
+<p>Refer to <a href="#performance">Performance</a> for the measurements.</p>
+<h3 id="why-twee-3-images">3. Images</h3>
+<div class="table"><table><thead><tr><th>Problem</th><th>Answer in Twee</th></tr></thead><tbody><tr><td>WordPress makes each image size for each upload. Most of these files are never used.</td><td>A hidden image size gets its file on the first request. Refer to <a href="#image-sizes">Image sizes</a>.</td></tr><tr><td>The <code>srcset</code> and <code>sizes</code> attributes of an image do not agree with its real width in the layout.</td><td><code>tw_image()</code> calculates the two attributes from the width of the image at each breakpoint. Refer to <a href="#images">Images</a>.</td></tr></tbody></table></div>
+<h3 id="why-twee-4-assets">4. Assets</h3>
+<div class="table"><table><thead><tr><th>Problem</th><th>Answer in Twee</th></tr></thead><tbody><tr><td>One large stylesheet has the styles of all blocks, and each page loads it.</td><td>Each block has its own stylesheet. A page loads only the stylesheets of its blocks.</td></tr><tr><td>Each page loads the scripts of all libraries.</td><td>A library is a <a href="#plugins">plugin</a> that loads only where a template asks for it.</td></tr><tr><td>The custom properties and the fonts need more requests before the page shows.</td><td>Twee puts them inline in <code>&lt;head&gt;</code>.</td></tr></tbody></table></div>
+<h3 id="why-twee-5-code-structure">5. Code structure</h3>
+<ul><li><code>functions.php</code> holds only the configuration: assets, image sizes, menus, post types and taxonomies.</li><li>Each feature has its own file in <code>includes/</code>, and Twee loads the files automatically.</li><li>The HTML and the styles obey the <a href="#css-box">CSS_BOX</a> rules, so each block is independent.</li></ul>
+</div>
+</section>
+
+<section class="section" id="performance">
+<div class="contents"><span class="caption">Getting started</span><h2><a href="#performance">Performance</a></h2><div class="content"><p>The bulk functions of Twee read the data of all records in one query, and they keep the result in the object cache. Metadata is kept in batches of 1,024 records, so a read of one value loads only one batch. This table compares them with the usual WordPress functions for the same task.</p></div></div>
+<div class="content">
+<div class="table"><table><thead><tr><th>Operation</th><th>WordPress, no cache</th><th>WordPress, cached</th><th>Twee, no cache</th><th>Twee, cached</th></tr></thead><tbody><tr><td>The price of each product: <code>get_post_meta()</code> in a loop, or <code>tw_meta()</code></td><td>1,030 ms, 4,894 queries</td><td>192 ms</td><td>60 ms, 1 query</td><td>9.6 ms</td></tr><tr><td>The same with <code>update_meta_cache()</code> before the loop</td><td>442 ms, 1 query</td><td>56 ms</td></tr><tr><td>The terms of each product: <code>get_the_terms()</code> in a loop, or <code>tw_post_terms()</code></td><td>2,795 ms, 10,235 queries</td><td>896 ms</td><td>46 ms, 1 query</td><td>2.1 ms</td></tr><tr><td>The title of each product: <code>get_posts()</code>, or <code>tw_post_data()</code></td><td>329 ms, 2 queries</td><td>80 ms</td><td>49 ms, 1 query</td><td>1.0 ms</td></tr><tr><td>The names of 967 terms: <code>get_terms()</code>, or <code>tw_term_data()</code></td><td>87 ms, 2 queries</td><td>4.8 ms</td><td>3.2 ms, 1 query</td><td>0.5 ms</td></tr></tbody></table></div>
+<ul><li>The database is a WooCommerce shop with 4,894 products, 64,872 variations, 1.3 million metadata rows and 137,277 term relations.</li><li>The computer is a local development computer with PHP 8.5, MariaDB, Redis and Twee Cache. Each run is one WP-CLI process.</li><li>"No cache" is a run after the cache entries of the operation were deleted. The number is the slower of two runs.</li><li>"Cached" is a run with a filled object cache. The number is the median of three runs.</li><li>The memory use is also different. For the prices, WordPress used 38 MB with a filled cache, because it loads all metadata of each product. Twee used 9 MB.</li></ul>
+<p>The WordPress functions load full objects and all metadata of each record, also from the cache. The Twee functions load only the values that the template needs.</p>
+<h3 id="performance-write-operations">Write operations</h3>
+<p>An import or a sync writes the same data again for most records. This table shows writes for 1,000 products of the same database, with a filled object cache:</p>
+<div class="table"><table><thead><tr><th>Operation</th><th>WordPress</th><th>Twee</th></tr></thead><tbody><tr><td>Save the same price: <code>update_post_meta()</code>, or <code>tw_meta_update()</code></td><td>145 ms, 3 queries</td><td>40 ms, 0 queries</td></tr><tr><td>Save the same terms: <code>wp_set_object_terms()</code>, or <code>tw_post_set_terms()</code></td><td>3,034 ms, 28,804 queries</td><td>1 ms, 0 queries</td></tr><tr><td>Add one term to each product</td><td>2,451 ms, 7,000 queries</td><td>1,514 ms, 1,003 queries</td></tr></tbody></table></div>
+<p>Refer to <a href="#metadata-write-metadata">Write metadata</a> and <a href="#posts-write-the-terms-of-a-post">Write the terms of a post</a>.</p>
+<h3 id="performance-more-performance-features">More performance features</h3>
+<div class="table"><table><thead><tr><th>Feature</th><th>Library</th></tr></thead><tbody><tr><td>A Repeater, Group or Flexible Content field is one metadata row.</td><td><a href="#storage-format">ACF data storage</a></td></tr><tr><td>The field keys of a record are in one row, not one row for each field.</td><td><a href="#storage-format">ACF data storage</a></td></tr><tr><td>A page loads only the stylesheets of its blocks. The first four load in <code>&lt;head&gt;</code>, and the others load after them.</td><td><a href="#asset-loader">Asset loader</a></td></tr><tr><td>The custom properties and the fonts are inline in <code>&lt;head&gt;</code>, so they need no request.</td><td><a href="#asset-loader">Asset loader</a></td></tr><tr><td>A script or a library loads only on the pages that ask for it.</td><td><a href="#plugins">Plugins</a></td></tr><tr><td>A hidden image size gets its file on the first request.</td><td><a href="#image-sizes">Image sizes</a></td></tr><tr><td><code>srcset</code> and <code>sizes</code> agree with the layout, so the browser downloads the smallest sharp file.</td><td><a href="#images">Images</a></td></tr><tr><td>The URL of a term comes from cached data, without a <code>WP_Term</code> object.</td><td><a href="#terms">Terms</a></td></tr><tr><td>The term tree of a taxonomy is built one time and cached.</td><td><a href="#terms">Terms</a></td></tr></tbody></table></div>
+</div>
+</section>
+
+<section class="section" id="requirements">
+<div class="contents"><span class="caption">Getting started</span><h2><a href="#requirements">Requirements</a></h2></div>
+<div class="content">
+<div class="table"><table><thead><tr><th>Software</th><th>Version</th><th>Notes</th></tr></thead><tbody><tr><td>PHP</td><td>8.0 or newer</td></tr><tr><td>WordPress</td><td>A current release</td></tr><tr><td><a href="https://www.advancedcustomfields.com/pro/">ACF Pro</a></td><td>A current release</td><td>Twee needs the Flexible Content, Repeater, Group and Clone fields.</td></tr><tr><td><a href="https://wordpress.org/plugins/acf-extended/">ACF Extended</a></td><td>The free plugin</td><td>It shows the block previews in the editor.</td></tr><tr><td><a href="https://nodejs.org/">Node.js</a></td><td>20 or newer</td><td>It builds the styles and the scripts.</td></tr><tr><td>Object cache</td><td>Redis, Memcached or APCu</td><td>Recommended, with <a href="#twee-cache">Twee Cache</a>.</td></tr></tbody></table></div>
+</div>
+</section>
+
+<section class="section" id="installation">
+<div class="contents"><span class="caption">Getting started</span><h2><a href="#installation">Installation</a></h2></div>
+<div class="content">
+<ol><li>Download Twee from the <a href="https://github.com/TwistedAndy/wp-theme">repository</a>, or clone it.</li><li>Copy only the <code>theme</code> folder into <code>wp-content/themes/</code>.</li><li>Rename the folder to the name of your site, such as <code>acme</code>.</li><li><p>Change the theme header in <code>style.css</code>:</p><div class="code"><div class="heading"><span class="label">CSS</span><button class="button" type="button" data-copy aria-label="Copy the CSS code">Copy</button></div><pre><code class="language-css">/*
+Theme Name: Acme
+Author: Your Name
+Version: 1.0
+Description: The Acme theme
+Domain Path: /languages
+Text Domain: twee
+*/</code></pre></div></li><li>Add a <code>screenshot.png</code> file (1200 x 900 px) to the theme folder.</li><li>Install and activate ACF Pro and ACF Extended. Refer to <a href="#acf-pro">ACF Pro</a> and <a href="#acf-extended">ACF Extended</a>.</li><li>Activate the theme in <strong>Appearance → Themes</strong>.</li><li>Open <strong>ACF → Field Groups → Sync available</strong>, select all groups, and apply <strong>Sync changes</strong>.</li><li><p>Install the build tools:</p><div class="code"><div class="heading"><span class="label">Shell</span><button class="button" type="button" data-copy aria-label="Copy the Shell code">Copy</button></div><pre><code class="language-bash">cd wp-content/themes/acme/assets
+npm install
+npm run build</code></pre></div></li><li>Create a page, add blocks in the <strong>Content Blocks</strong> box, and publish the page.</li></ol>
+<p class="note">Note: The ZIP file of a <a href="https://github.com/TwistedAndy/wp-theme/releases/latest">release</a> holds only this folder, with the <code>twee</code> name.</p>
+<p class="note">Note: Keep the <code>twee</code> text domain. The libraries in <code>includes/core/</code> use it for their text.</p>
+</div>
+</section>
+
+<section class="section" id="folders">
+<div class="contents"><span class="caption">Getting started</span><h2><a href="#folders">Folders</a></h2><div class="content"><p>All paths are in the theme folder.</p></div></div>
+<div class="content">
+<div class="table"><table><thead><tr><th>Path</th><th>Contents</th></tr></thead><tbody><tr><td><code>functions.php</code></td><td>The configuration: assets, image sizes, menus, sidebars, widgets, post types and taxonomies.</td></tr><tr><td><code>includes/core/</code></td><td>The framework libraries. Do not change them in a site.</td></tr><tr><td><code>includes/theme/</code></td><td>The theme libraries: ACF storage, blocks, breadcrumbs, loader, pagination and others.</td></tr><tr><td><code>includes/theme/custom.php</code></td><td>The hooks and filters of your site.</td></tr><tr><td><code>includes/widgets/</code></td><td>The widget classes.</td></tr><tr><td><code>includes/woo/</code></td><td>The WooCommerce libraries. A shop adds this folder.</td></tr><tr><td><code>includes/acf/</code></td><td>The ACF field groups as JSON files. ACF writes them.</td></tr><tr><td><code>blocks/</code></td><td>One PHP template for each Flexible Content layout.</td></tr><tr><td><code>parts/</code></td><td>Shared templates, such as a post card.</td></tr><tr><td><code>assets/styles/</code></td><td>The SCSS sources: custom properties, base styles, elements and blocks.</td></tr><tr><td><code>assets/scripts/</code></td><td>The JavaScript modules that load on every page.</td></tr><tr><td><code>assets/plugins/</code></td><td>The libraries and the modules that load on demand.</td></tr><tr><td><code>assets/build/</code></td><td>The generated styles and scripts. Do not edit them.</td></tr><tr><td><code>assets/preview/</code></td><td>The preview images of the blocks.</td></tr></tbody></table></div>
+</div>
+</section>
+
+<section class="section" id="acf-pro">
+<div class="contents"><span class="caption">Plugins</span><h2><a href="#acf-pro">ACF Pro</a></h2><div class="content"><p>ACF Pro supplies the fields. Twee adds a faster storage format and a set of field groups.</p></div></div>
+<div class="content">
+<h3 id="acf-pro-install-the-plugin">Install the plugin</h3>
+<ol><li>Download ACF Pro from your account on advancedcustomfields.com.</li><li>Open <strong>Plugins → Add New → Upload Plugin</strong>, and install the ZIP file.</li><li>Activate the plugin.</li><li>Open <strong>ACF → Updates</strong>, and enter the license key.</li></ol>
+<h3 id="acf-pro-field-groups">Field groups</h3>
+<p>Twee keeps the field groups in <code>includes/acf/</code> as Local JSON. Thus, the field groups are in Git with the templates that use them.</p>
+<div class="table"><table><thead><tr><th>Field group</th><th>File</th><th>Use</th></tr></thead><tbody><tr><td>Content Blocks</td><td><code>group_61f667952e55c.json</code></td><td>The <code>blocks</code> Flexible Content field of pages and posts.</td></tr><tr><td>Common Fields</td><td><code>group_61f6630b70b82.json</code></td><td>The <code>contents</code>, <code>buttons</code> and <code>settings</code> fields. Block layouts clone them. The group stays inactive.</td></tr><tr><td>Theme Settings</td><td><code>group_66bdfd057fd5a.json</code></td><td>The social links and the code for <code>&lt;head&gt;</code> and <code>&lt;body&gt;</code> on the <strong>Theme Settings</strong> page.</td></tr></tbody></table></div>
+<p>When you save a field group, ACF writes its JSON file. Commit the file.</p>
+<p>When a JSON file is newer than the database, the field group shows on the <strong>Sync available</strong> tab. Do the sync after each <code>git pull</code> that changes <code>includes/acf/</code>.</p>
+<h3 id="acf-pro-theme-settings-page">Theme Settings page</h3>
+<p>Twee adds the <strong>Theme Settings</strong> <a href="https://www.advancedcustomfields.com/resources/options-page/">options page</a> with the <code>theme-settings</code> slug. To add a setting, add a field to the <strong>Theme Settings</strong> field group.</p>
+<p>ACF stores a field of this page in the <code>options_&lt;name&gt;</code> option, and Twee stores a Repeater there as an array. Thus, a template reads the value with <code>get_option()</code>, without ACF. This example is from <code>parts/footer.php</code>:</p>
+<div class="code"><div class="heading"><span class="label">PHP</span><button class="button" type="button" data-copy aria-label="Copy the PHP code">Copy</button></div><pre><code class="language-php">&lt;?php if ($items = get_option('options_socials', false) and is_array($items)) { ?&gt;
+	&lt;div class="socials"&gt;
+		&lt;?php foreach ($items as $item) { ?&gt;
+			&lt;a href="&lt;?php echo esc_url($item['link']); ?&gt;" class="social social_&lt;?php echo $item['icon']; ?&gt;" target="_blank" aria-label="&lt;?php echo ucfirst($item['icon']); ?&gt;"&gt;&lt;/a&gt;
+		&lt;?php } ?&gt;
+	&lt;/div&gt;
+&lt;?php } ?&gt;</code></pre></div>
+<p><code>includes/theme/custom.php</code> prints the code fields of the page in the same way:</p>
+<div class="code"><div class="heading"><span class="label">PHP</span><button class="button" type="button" data-copy aria-label="Copy the PHP code">Copy</button></div><pre><code class="language-php">add_action('wp_head', function() {
+	echo get_option('options_code_head', '');
+});</code></pre></div>
+<h3 id="acf-pro-other-changes">Other changes</h3>
+<ul><li>Each field has a <strong>Visibility</strong> setting: <strong>Visible</strong>, <strong>Hidden</strong>, <strong>Hidden in WP Admin</strong> or <strong>Hidden on Front</strong>.</li><li>The WYSIWYG field grows with its text, and it has a source editor and a table tool.</li><li>The Link field can find all public terms.</li><li>The Google Map field uses the key from a <code>google_api_key</code> field on the <strong>Theme Settings</strong> page, if that field exists.</li><li>ACF fields work on WooCommerce product variations and on orders.</li><li>On the front end, <code>get_field()</code> works when ACF is not active. It reads the values directly from the metadata.</li></ul>
+</div>
+</section>
+
+<section class="section" id="acf-extended">
+<div class="contents"><span class="caption">Plugins</span><h2><a href="#acf-extended">ACF Extended</a></h2><div class="content"><p>ACF Extended adds the block previews to the Flexible Content field. Twee uses only this part of the plugin.</p></div></div>
+<div class="content">
+<h3 id="acf-extended-install-the-plugin">Install the plugin</h3>
+<ol><li>Open <strong>Plugins → Add New</strong>.</li><li>Find <strong>Advanced Custom Fields: Extended</strong>, install it, and activate it.</li></ol>
+<p>The free plugin is enough. No more steps are necessary, because the field group JSON holds the settings.</p>
+<h3 id="acf-extended-settings-of-the-blocks-field">Settings of the blocks field</h3>
+<p>The <code>blocks</code> field in <strong>Content Blocks</strong> has these ACF Extended settings:</p>
+<div class="table"><table><thead><tr><th>Setting</th><th>Value</th><th>Result</th></tr></thead><tbody><tr><td>Advanced Flexible Content</td><td>On</td><td>The other settings become available.</td></tr><tr><td>Stylised Button</td><td>On</td><td>The <strong>Add Row</strong> button has a clear style.</td></tr><tr><td>Dynamic Render</td><td>On</td><td>The plugin calls Twee to render a layout.</td></tr><tr><td>Dynamic Preview</td><td>On</td><td>The editor shows the rendered block, not the fields.</td></tr><tr><td>Modal Edit</td><td>On, large</td><td>The fields of a block open in a modal window.</td></tr><tr><td>Additional actions</td><td>Copy</td><td>You can copy a block to a different page.</td></tr></tbody></table></div>
+<p>If you make a new Flexible Content field for blocks, set the same values.</p>
+<h3 id="acf-extended-how-the-preview-works">How the preview works</h3>
+<ul><li>The editor shows each block in a frame, with the styles and scripts of the theme.</li><li><code>parts/layout.php</code> is the HTML page of the frame.</li><li>The block selector shows <code>assets/preview/&lt;layout&gt;.webp</code> as the image of a layout. Refer to <a href="#previews">Previews</a>.</li></ul>
+<h3 id="acf-extended-disabled-modules">Disabled modules</h3>
+<p>Twee disables the modules that it does not use. These are the author box, block types, forms, options pages, post types, taxonomies, templates, the multilingual module and the performance module.</p>
+<p>Twee also removes the related field types, such as the ACF Extended button, forms and post types fields.</p>
+<p>To enable a module again, change <code>tw_acfe_init()</code> in <code>includes/theme/acfe.php</code>.</p>
+</div>
+</section>
+
+<section class="section" id="twee-cache">
+<div class="contents"><span class="caption">Plugins</span><h2><a href="#twee-cache">Twee Cache</a></h2><div class="content"><p><a href="https://github.com/TwistedAndy/twee-cache">Twee Cache</a> is the recommended object cache for a Twee site. It is a plugin from the same author, and it keeps the WordPress object cache in Redis, Memcached or APCu.</p></div></div>
+<div class="content">
+<h3 id="twee-cache-why-an-object-cache">Why an object cache</h3>
+<p>Twee keeps metadata, post data and term data in the WordPress object cache. Without a persistent object cache, this data lives for one request, and each page reads it from the database again. With Twee Cache, the subsequent requests read it from memory. Refer to <a href="#performance">Performance</a> for the difference.</p>
+<h3 id="twee-cache-why-twee-cache">Why Twee Cache</h3>
+<div class="table"><table><thead><tr><th>Feature</th><th>Result for a Twee site</th></tr></thead><tbody><tr><td>Each cache group is one Redis hash.</td><td>Twee keeps its data in groups, such as <code>twee_meta_post</code> and <code>twee_terms_&lt;taxonomy&gt;</code>. Twee Cache deletes one group with <code>wp_cache_flush_group()</code>, and the other data stays in the cache.</td></tr><tr><td>Bulk reads use one request for each group.</td><td>A page gets all its values from Redis in a small number of requests.</td></tr><tr><td>igbinary and zstd, LZ4 or LZF compression.</td><td>The large arrays of the bulk functions use less memory in Redis.</td></tr><tr><td>The request continues when the backend fails.</td><td>WordPress then reads the database, and the site stays online.</td></tr><tr><td>Statistics in the Admin Bar and in Query Monitor.</td><td>You see the hit ratio and the backend reads of each page.</td></tr></tbody></table></div>
+<p class="note">Note: When an object cache does not support <code>wp_cache_flush_group()</code>, Twee flushes the full cache each time it clears one of its groups.</p>
+<h3 id="twee-cache-install-twee-cache">Install Twee Cache</h3>
+<ol><li>Download <code>twee-cache-{version}.zip</code> from the <a href="https://github.com/TwistedAndy/twee-cache/releases/latest">latest release</a>.</li><li>Upload it in <strong>Plugins → Add New → Upload Plugin</strong>, and activate it.</li><li>In the Admin Bar, open the <strong>Object Cache</strong> menu.</li><li>Select <strong>Enable Redis</strong>, <strong>Enable Memcached</strong> or <strong>Enable APCu</strong>.</li></ol>
+<p>The plugin writes <code>wp-content/object-cache.php</code> and flushes the cache. Twee needs no configuration for it. To change the connection, open <strong>Settings → Cache Settings</strong>.</p>
+<p>If a different plugin installed <code>wp-content/object-cache.php</code>, the menu shows <strong>Disable Other Cache</strong>. Select it first.</p>
+<p>The <a href="https://github.com/TwistedAndy/twee-cache#readme">Twee Cache documentation</a> has the settings, the constants for <code>wp-config.php</code> and the requirements of each backend.</p>
+<p>A different object cache plugin also works, because Twee uses only the standard <code>wp_cache_*()</code> functions.</p>
+</div>
+</section>
+
+<section class="section" id="gravity-forms">
+<div class="contents"><span class="caption">Plugins</span><h2><a href="#gravity-forms">Gravity Forms</a></h2><div class="content"><p>Twee has its own styles for <a href="https://docs.gravityforms.com/">Gravity Forms</a>. <code>includes/theme/gravity.php</code> disables the default styles of the plugin, and loads the <code>gravity</code> asset from <code>assets/plugins/gravity/</code> on each page that shows a form.</p></div></div>
+<div class="content">
+<p>A block prints a form from a shortcode field. This is <code>blocks/form.php</code> of the UpWeb theme:</p>
+<div class="code"><div class="heading"><span class="label">PHP</span><button class="button" type="button" data-copy aria-label="Copy the PHP code">Copy</button></div><pre><code class="language-php">&lt;?php
+
+$class = ['form_box'];
+
+if (!empty($block['options']) and is_array($block['options'])) {
+	$options = $block['options'];
+} else {
+	$options = [];
+}
+
+if (in_array('compact', $options)) {
+	$class[] = 'is_compact';
+}
+
+?&gt;
+&lt;section &lt;?php echo tw_block_attributes($class, $block); ?&gt;&gt;
+	&lt;div class="fixed"&gt;
+		&lt;?php echo tw_block_contents($block); ?&gt;
+		&lt;div class="wrapper"&gt;
+			&lt;?php if (!empty($block['form'])) { ?&gt;
+				&lt;div class="form"&gt;
+					&lt;?php tw_asset_enqueue('gravity'); ?&gt;
+					&lt;?php echo do_shortcode($block['form']); ?&gt;
+				&lt;/div&gt;
+			&lt;?php } ?&gt;
+		&lt;/div&gt;
+	&lt;/div&gt;
+&lt;/section&gt;</code></pre></div>
+<p>The editor puts a shortcode such as <code>[gravityform id="1" title="false" ajax="true"]</code> in the <code>form</code> field.</p>
+<p>To change the form styles, edit <code>assets/plugins/gravity/</code> and run <code>npm run plugins</code>.</p>
+</div>
+</section>
+
+<section class="section" id="constants">
+<div class="contents"><span class="caption">Configuration</span><h2><a href="#constants">Constants</a></h2><div class="content"><p><code>functions.php</code> starts with the constants of the theme:</p></div></div>
+<div class="content">
+<div class="code"><div class="heading"><span class="label">PHP</span><button class="button" type="button" data-copy aria-label="Copy the PHP code">Copy</button></div><pre><code class="language-php">define('TW_THEME_GAP', 20);
+define('TW_THEME_WIDTH', 1420);</code></pre></div>
+<div class="table"><table><thead><tr><th>Constant</th><th>Use</th></tr></thead><tbody><tr><td><code>TW_THEME_WIDTH</code></td><td>The width of the content area in pixels. The image library uses it for the <code>sizes</code> attribute.</td></tr><tr><td><code>TW_THEME_GAP</code></td><td>The gap between grid columns in pixels.</td></tr><tr><td><code>TW_ROOT</code>, <code>TW_INC</code></td><td>The paths of the theme folder and of <code>includes/</code>.</td></tr><tr><td><code>TW_URL</code>, <code>TW_HOME</code></td><td>The URL of the theme folder and of the site.</td></tr></tbody></table></div>
+<p>Set <code>TW_THEME_WIDTH</code> and <code>TW_THEME_GAP</code> to the values of <code>--width-fixed</code> and <code>--gap-grid</code> in <code>assets/styles/includes/properties.scss</code>.</p>
+<p>Then the file loads the libraries:</p>
+<div class="code"><div class="heading"><span class="label">PHP</span><button class="button" type="button" data-copy aria-label="Copy the PHP code">Copy</button></div><pre><code class="language-php">include TW_INC . 'core/app.php';
+
+tw_app_include(TW_INC . 'core');
+tw_app_include(TW_INC . 'theme');
+tw_app_include(TW_INC . 'widgets');</code></pre></div>
+<p><code>tw_app_include()</code> loads each <code>.php</code> file of a folder in alphabetical order. A new file in the folder needs no <code>include</code> line.</p>
+</div>
+</section>
+
+<section class="section" id="assets">
+<div class="contents"><span class="caption">Configuration</span><h2><a href="#assets">Assets</a></h2><div class="content"><p><code>tw_asset_register()</code> registers scripts and styles. The key of each asset is its name.</p></div></div>
+<div class="content">
+<div class="code"><div class="heading"><span class="label">PHP</span><button class="button" type="button" data-copy aria-label="Copy the PHP code">Copy</button></div><pre><code class="language-php">tw_asset_register([
+	'base' =&gt; [
+		'style' =&gt; 'base.css',
+		'footer' =&gt; false,
+		'display' =&gt; true,
+		'directory' =&gt; 'build'
+	],
+	'scripts' =&gt; [
+		'script' =&gt; 'scripts.js',
+		'deps' =&gt; ['jquery', 'app'],
+		'footer' =&gt; true,
+		'display' =&gt; true,
+		'directory' =&gt; 'build',
+		'object' =&gt; 'tw_template',
+		'localize' =&gt; function() {
+			return [
+				'ajaxurl' =&gt; admin_url('admin-ajax.php'),
+				'nonce' =&gt; wp_create_nonce('ajax-nonce')
+			];
+		}
+	],
+	'woo' =&gt; [
+		'style' =&gt; 'woo.css',
+		'directory' =&gt; 'build',
+		'footer' =&gt; false,
+		'display' =&gt; function() {
+			return function_exists('is_cart') and (is_cart() or is_checkout());
+		}
+	]
+]);</code></pre></div>
+<div class="table"><table><thead><tr><th>Option</th><th>Default</th><th>Description</th></tr></thead><tbody><tr><td><code>style</code>, <code>script</code></td><td><code>''</code></td><td>One file name or a list of file names.</td></tr><tr><td><code>directory</code></td><td><code>''</code></td><td>The folder of the files in <code>assets/</code>, such as <code>build</code>.</td></tr><tr><td><code>deps</code></td><td><code>[]</code></td><td>The assets or WordPress handles that load first. Use <code>['style' =&gt; [], 'script' =&gt; []]</code> for separate lists.</td></tr><tr><td><code>display</code></td><td><code>false</code></td><td><code>true</code> loads the asset on every page. A callback decides for each page.</td></tr><tr><td><code>footer</code></td><td><code>true</code></td><td><code>true</code> loads the asset before <code>&lt;/body&gt;</code>, and <code>false</code> loads it in <code>&lt;head&gt;</code>.</td></tr><tr><td><code>module</code></td><td><code>false</code></td><td><code>true</code> loads the script as a JavaScript module.</td></tr><tr><td><code>object</code></td><td><code>''</code></td><td>The name of the JavaScript object with the <code>localize</code> data.</td></tr><tr><td><code>localize</code></td><td><code>[]</code></td><td>An array, or a callback that returns an array.</td></tr><tr><td><code>inline</code></td><td><code>''</code></td><td>CSS text, or a callback, that Twee prints with the asset.</td></tr><tr><td><code>version</code></td><td><code>null</code></td><td>The version in the URL. By default, Twee uses the time of the last file change.</td></tr></tbody></table></div>
+<p>An asset with <code>display</code> set to <code>false</code> loads only when a template asks for it:</p>
+<div class="code"><div class="heading"><span class="label">PHP</span><button class="button" type="button" data-copy aria-label="Copy the PHP code">Copy</button></div><pre><code class="language-php">tw_asset_enqueue('better');</code></pre></div>
+<p>Twee also registers two groups of assets automatically:</p>
+<ul><li>Each folder in <code>assets/plugins/</code> is an asset with the name of the folder. Its <code>index.php</code> returns the options.</li><li>Each file in <code>assets/build/blocks/</code> is an asset with the name <code>&lt;name&gt;_box</code>. It loads when the page has an element with that class.</li></ul>
+<p>The first four block stylesheets of a page load as usual. The others load asynchronously, so they do not delay the first render.</p>
+</div>
+</section>
+
+<section class="section" id="image-sizes">
+<div class="contents"><span class="caption">Configuration</span><h2><a href="#image-sizes">Image sizes</a></h2><div class="content"><p><code>tw_image_sizes()</code> adds image sizes and changes the WordPress sizes. This is the configuration of the Straps shop:</p></div></div>
+<div class="content">
+<div class="code"><div class="heading"><span class="label">PHP</span><button class="button" type="button" data-copy aria-label="Copy the PHP code">Copy</button></div><pre><code class="language-php">tw_image_sizes([
+	'thumbnail' =&gt; [
+		'width' =&gt; 400,
+		'height' =&gt; 0,
+		'thumb' =&gt; true,
+		'aspect' =&gt; false,
+		'crop' =&gt; false
+	],
+	'medium' =&gt; [
+		'width' =&gt; 0,
+		'height' =&gt; 0,
+		'crop' =&gt; false
+	],
+	'large' =&gt; [
+		'width' =&gt; 0,
+		'height' =&gt; 0,
+		'crop' =&gt; false
+	],
+	'hero' =&gt; [
+		'width' =&gt; 1920,
+		'height' =&gt; 0,
+		'crop' =&gt; false,
+		'hidden' =&gt; true
+	],
+	'card' =&gt; [
+		'width' =&gt; 600,
+		'height' =&gt; 600,
+		'crop' =&gt; true,
+		'hidden' =&gt; true
+	],
+	'media' =&gt; [
+		'width' =&gt; 710,
+		'height' =&gt; 0,
+		'crop' =&gt; false,
+		'hidden' =&gt; true
+	]
+]);</code></pre></div>
+<div class="table"><table><thead><tr><th>Option</th><th>Default</th><th>Description</th></tr></thead><tbody><tr><td><code>width</code>, <code>height</code></td><td><code>0</code></td><td>The size in pixels. <code>0</code> puts no limit on that side.</td></tr><tr><td><code>crop</code></td><td><code>true</code></td><td><code>true</code> crops from the center. <code>false</code> keeps the proportions. An array, such as <code>['center', 'top']</code>, sets the crop position, as in <a href="https://developer.wordpress.org/reference/functions/add_image_size/">add_image_size()</a>.</td></tr><tr><td><code>hidden</code></td><td><code>false</code></td><td><code>true</code> makes the size only when a template asks for it.</td></tr><tr><td><code>thumb</code></td><td><code>false</code></td><td><code>true</code> makes this size the post thumbnail size.</td></tr><tr><td><code>label</code></td><td></td><td>The name of the size in the media editor.</td></tr><tr><td><code>aspect</code></td><td><code>false</code></td><td><code>true</code> keeps the aspect ratio of the size when the source image is smaller than the size.</td></tr></tbody></table></div>
+<p><code>thumbnail</code>, <code>medium</code> and <code>large</code> are the WordPress sizes. Twee writes their values to <strong>Settings → Media</strong>. A size with <code>0</code> for the width and the height is disabled.</p>
+<h3 id="image-sizes-why-hidden-sizes">Why hidden sizes</h3>
+<p>WordPress makes a file of each registered size for each upload. A shop with 6 sizes and 20,000 images gets 120,000 more files. But a size such as <code>hero</code> is necessary for only a few images.</p>
+<p>A size with <code>'hidden' =&gt; true</code> is not registered in WordPress, so an upload does not make its file. When a template asks for the size, Twee makes the file one time and uses it again after that:</p>
+<div class="code"><div class="heading"><span class="label">PHP</span><button class="button" type="button" data-copy aria-label="Copy the PHP code">Copy</button></div><pre><code class="language-php">echo tw_image($block['image'], 'hero', '&lt;div class="background"&gt;', '&lt;/div&gt;');</code></pre></div>
+<p>This has three results:</p>
+<ul><li>The <code>uploads/</code> folder holds only the files that the site shows.</li><li>An upload is faster, because WordPress makes fewer files.</li><li>You can add or change a hidden size at any time. You do not regenerate the thumbnails.</li></ul>
+<p>Make each size hidden, unless WordPress or a plugin needs it by name. <code>tw_image()</code>, <code>tw_image_link()</code> and <code>tw_image_attribute()</code> accept hidden sizes.</p>
+</div>
+</section>
+
+<section class="section" id="theme-features">
+<div class="contents"><span class="caption">Configuration</span><h2><a href="#theme-features">Theme features</a></h2><div class="content"><p><code>tw_app_features()</code> declares the features of the theme. Twee calls <a href="https://developer.wordpress.org/reference/functions/add_theme_support/">add_theme_support()</a> for each of them on the <code>after_setup_theme</code> action.</p></div></div>
+<div class="content">
+<div class="code"><div class="heading"><span class="label">PHP</span><button class="button" type="button" data-copy aria-label="Copy the PHP code">Copy</button></div><pre><code class="language-php">tw_app_features([
+	'title-tag',
+	'post-thumbnails',
+	'woocommerce',
+	'html5' =&gt; [
+		'comment-list',
+		'comment-form',
+		'search-form',
+		'gallery',
+		'caption',
+		'style',
+		'script'
+	]
+]);</code></pre></div>
+<p>An item is a feature name, or a feature name with its arguments as the value.</p>
+<div class="table"><table><thead><tr><th>Feature</th><th>Result</th></tr></thead><tbody><tr><td><code>title-tag</code></td><td>WordPress prints the <code>&lt;title&gt;</code> element.</td></tr><tr><td><code>post-thumbnails</code></td><td>Posts have a featured image.</td></tr><tr><td><code>html5</code></td><td>WordPress prints HTML5 markup for the given parts.</td></tr><tr><td><code>woocommerce</code></td><td>The theme supports WooCommerce. Add it only in a shop.</td></tr></tbody></table></div>
+<p>The WordPress documentation has the <a href="https://developer.wordpress.org/reference/functions/add_theme_support/#parameters">full list of features</a> with their arguments.</p>
+<p>You can also declare one feature in a call:</p>
+<div class="code"><div class="heading"><span class="label">PHP</span><button class="button" type="button" data-copy aria-label="Copy the PHP code">Copy</button></div><pre><code class="language-php">tw_app_features('custom-logo', ['width' =&gt; 200, 'height' =&gt; 60]);</code></pre></div>
+</div>
+</section>
+
+<section class="section" id="menus">
+<div class="contents"><span class="caption">Configuration</span><h2><a href="#menus">Menus</a></h2><div class="content"><p><code>tw_app_menus()</code> registers the menu locations with <a href="https://developer.wordpress.org/reference/functions/register_nav_menus/">register_nav_menus()</a>. The key is the location, and the value is its name in <strong>Appearance → Menus</strong>.</p></div></div>
+<div class="content">
+<div class="code"><div class="heading"><span class="label">PHP</span><button class="button" type="button" data-copy aria-label="Copy the PHP code">Copy</button></div><pre><code class="language-php">tw_app_menus([
+	'main' =&gt; 'Main Menu',
+	'bottom' =&gt; 'Bottom Menu',
+	'legal' =&gt; 'Legal Menu'
+]);</code></pre></div>
+<p>Print a menu with <a href="https://developer.wordpress.org/reference/functions/wp_nav_menu/">wp_nav_menu()</a>. This is the main menu in <code>parts/header.php</code>:</p>
+<div class="code"><div class="heading"><span class="label">PHP</span><button class="button" type="button" data-copy aria-label="Copy the PHP code">Copy</button></div><pre><code class="language-php">&lt;nav role="navigation" class="navigation"&gt;
+	&lt;?php if (has_nav_menu('main')) { ?&gt;
+		&lt;?php wp_nav_menu([
+			'items_wrap' =&gt; '&lt;ul id="%1$s" class="%2$s" role="menubar" aria-label="Main Navigation"&gt;%3$s&lt;/ul&gt;',
+			'theme_location' =&gt; 'main',
+			'container' =&gt; '',
+			'container_class' =&gt; '',
+			'menu_class' =&gt; 'menu',
+			'menu_id' =&gt; 'main-menu'
+		]); ?&gt;
+	&lt;?php } ?&gt;
+&lt;/nav&gt;
+&lt;button class="menu_btn" aria-label="Toggle Menu" aria-expanded="true" aria-controls="main-menu"&gt;&lt;span&gt;&lt;/span&gt;&lt;/button&gt;</code></pre></div>
+<div class="table"><table><thead><tr><th>Argument</th><th>Description</th></tr></thead><tbody><tr><td><code>theme_location</code></td><td>The location from <code>tw_app_menus()</code>.</td></tr><tr><td><code>container</code></td><td>An empty string prints the <code>&lt;ul&gt;</code> element without a wrapper.</td></tr><tr><td><code>menu_class</code>, <code>menu_id</code></td><td>The class and the ID of the <code>&lt;ul&gt;</code> element. <code>aria-controls</code> of the menu button uses the ID.</td></tr><tr><td><code>items_wrap</code></td><td>The format of the <code>&lt;ul&gt;</code> element.</td></tr></tbody></table></div>
+<p>Twee changes the menu markup in <code>includes/theme/filters.php</code>:</p>
+<ul><li>The current item and its parents get the <code>active</code> class.</li><li>An item with a submenu gets the <code>submenu</code> class, and its <code>&lt;ul&gt;</code> gets the <code>sub-menu</code> class.</li><li>The items get the ARIA roles and attributes for keyboard use.</li></ul>
+<p>Keep this markup. <code>assets/styles/blocks/header.scss</code> and <code>assets/scripts/header.js</code> use it.</p>
+</div>
+</section>
+
+<section class="section" id="post-types">
+<div class="contents"><span class="caption">Configuration</span><h2><a href="#post-types">Post types</a></h2><div class="content"><p><code>tw_app_type($type, $args)</code> registers a post type. Twee calls <a href="https://developer.wordpress.org/reference/functions/register_post_type/">register_post_type()</a> with the same arguments on the <code>init</code> action. This is the <code>case</code> post type of the UpWeb theme:</p></div></div>
+<div class="content">
+<div class="code"><div class="heading"><span class="label">PHP</span><button class="button" type="button" data-copy aria-label="Copy the PHP code">Copy</button></div><pre><code class="language-php">tw_app_type('case', [
+	'labels' =&gt; [
+		'name' =&gt; 'Cases',
+		'singular_name' =&gt; 'Case',
+		'new_item' =&gt; 'New Case',
+		'add_new' =&gt; 'Add Case',
+		'add_new_item' =&gt; 'Add New',
+		'edit_item' =&gt; 'Edit Case',
+		'view_item' =&gt; 'View Case',
+		'all_items' =&gt; 'All Cases',
+		'search_items' =&gt; 'Search Cases',
+		'not_found' =&gt; 'Case not found',
+		'not_found_in_trash' =&gt; 'Case not found in trash'
+	],
+	'description' =&gt; 'Case Studies',
+	'public' =&gt; true,
+	'publicly_queryable' =&gt; true,
+	'show_ui' =&gt; true,
+	'show_in_menu' =&gt; true,
+	'show_in_nav_menus' =&gt; true,
+	'show_in_admin_bar' =&gt; true,
+	'menu_position' =&gt; 10,
+	'menu_icon' =&gt; 'dashicons-portfolio',
+	'hierarchical' =&gt; false,
+	'supports' =&gt; ['title', 'editor', 'excerpt', 'thumbnail', 'custom-fields'],
+	'has_archive' =&gt; false,
+	'rewrite' =&gt; ['slug' =&gt; 'case-studies', 'with_front' =&gt; false, 'hierarchical' =&gt; false],
+	'query_var' =&gt; true,
+	'taxonomies' =&gt; ['case_category']
+]);</code></pre></div>
+<div class="table"><table><thead><tr><th>Argument</th><th>Description</th></tr></thead><tbody><tr><td><code>labels</code></td><td>The text in WP Admin. Refer to <a href="https://developer.wordpress.org/reference/functions/get_post_type_labels/">get_post_type_labels()</a> for all keys.</td></tr><tr><td><code>public</code></td><td><code>true</code> shows the posts on the site and in WP Admin.</td></tr><tr><td><code>publicly_queryable</code></td><td><code>false</code> gives the posts no page of their own. Use it for data that only blocks show, such as reviews.</td></tr><tr><td><code>show_ui</code>, <code>show_in_menu</code></td><td>Show the post type in WP Admin and in its menu.</td></tr><tr><td><code>show_in_nav_menus</code></td><td>Lets an editor add the posts to a menu.</td></tr><tr><td><code>menu_position</code></td><td>The position in the WP Admin menu. <code>5</code> is below <strong>Posts</strong>, and <code>20</code> is below <strong>Pages</strong>.</td></tr><tr><td><code>menu_icon</code></td><td>A name from the <a href="https://developer.wordpress.org/resource/dashicons/">Dashicons</a> list.</td></tr><tr><td><code>hierarchical</code></td><td><code>true</code> lets a post have a parent, as pages do.</td></tr><tr><td><code>supports</code></td><td>The parts of the edit screen: <code>title</code>, <code>editor</code>, <code>excerpt</code>, <code>thumbnail</code>, <code>author</code>, <code>comments</code>, <code>custom-fields</code>, <code>page-attributes</code>.</td></tr><tr><td><code>has_archive</code></td><td><code>true</code>, or the slug of the archive page. <code>false</code> gives no archive.</td></tr><tr><td><code>rewrite</code></td><td>The URL of a post. <code>slug</code> is the first part of the URL. <code>with_front</code> adds the prefix of the permalink settings.</td></tr><tr><td><code>taxonomies</code></td><td>The taxonomies of the post type.</td></tr></tbody></table></div>
+<p>For <code>menu_icon</code>, select an icon from the <a href="https://developer.wordpress.org/resource/dashicons/">list of all Dashicons</a>. Select an icon in the list, and copy its name, such as <code>dashicons-portfolio</code>.</p>
+<p>A post type that holds only data has no pages. This is the <code>review</code> post type of the same theme:</p>
+<div class="code"><div class="heading"><span class="label">PHP</span><button class="button" type="button" data-copy aria-label="Copy the PHP code">Copy</button></div><pre><code class="language-php">tw_app_type('review', [
+	'labels' =&gt; [
+		'name' =&gt; 'Reviews',
+		'singular_name' =&gt; 'Review'
+	],
+	'public' =&gt; false,
+	'publicly_queryable' =&gt; false,
+	'show_ui' =&gt; true,
+	'show_in_menu' =&gt; true,
+	'menu_icon' =&gt; 'dashicons-format-chat',
+	'supports' =&gt; ['title', 'editor', 'excerpt', 'thumbnail', 'custom-fields'],
+	'has_archive' =&gt; false,
+	'rewrite' =&gt; false
+]);</code></pre></div>
+<p>After you add a post type:</p>
+<ol><li>Open <strong>Settings → Permalinks</strong> and save the page. WordPress then knows the new URLs.</li><li>To show blocks on its posts, add the post type to the location rules of the <strong>Content Blocks</strong> field group.</li><li>To list its posts in a block, refer to <a href="#post-lists">Post lists</a>.</li></ol>
+<p class="note">Note: The starter theme has the <code>block_set</code> post type for <a href="#block-sets">Block sets</a>. Keep it.</p>
+</div>
+</section>
+
+<section class="section" id="taxonomies">
+<div class="contents"><span class="caption">Configuration</span><h2><a href="#taxonomies">Taxonomies</a></h2><div class="content"><p><code>tw_app_taxonomy($name, $types, $args)</code> registers a taxonomy for one or more post types. Twee calls <a href="https://developer.wordpress.org/reference/functions/register_taxonomy/">register_taxonomy()</a> with the same arguments.</p></div></div>
+<div class="content">
+<div class="code"><div class="heading"><span class="label">PHP</span><button class="button" type="button" data-copy aria-label="Copy the PHP code">Copy</button></div><pre><code class="language-php">tw_app_taxonomy('service_category', ['service'], [
+	'label' =&gt; 'Service Categories',
+	'labels' =&gt; [
+		'name' =&gt; 'Service Categories',
+		'singular_name' =&gt; 'Service Category',
+		'search_items' =&gt; 'Search Category',
+		'all_items' =&gt; 'All Categories',
+		'parent_item' =&gt; 'Parent Category',
+		'parent_item_colon' =&gt; 'Parent:',
+		'edit_item' =&gt; 'Edit Category',
+		'update_item' =&gt; 'Update Category',
+		'add_new_item' =&gt; 'Add New',
+		'new_item_name' =&gt; 'Name',
+		'menu_name' =&gt; 'Categories'
+	],
+	'query_var' =&gt; true,
+	'public' =&gt; true,
+	'show_in_nav_menus' =&gt; true,
+	'show_ui' =&gt; true,
+	'show_tagcloud' =&gt; false,
+	'hierarchical' =&gt; true,
+	'rewrite' =&gt; ['slug' =&gt; 'services', 'with_front' =&gt; false, 'hierarchical' =&gt; true],
+	'show_admin_column' =&gt; true
+]);</code></pre></div>
+<div class="table"><table><thead><tr><th>Argument</th><th>Description</th></tr></thead><tbody><tr><td><code>labels</code></td><td>The text in WP Admin. Refer to <a href="https://developer.wordpress.org/reference/functions/get_taxonomy_labels/">get_taxonomy_labels()</a> for all keys.</td></tr><tr><td><code>public</code></td><td><code>true</code> gives each term a page on the site.</td></tr><tr><td><code>hierarchical</code></td><td><code>true</code> makes categories with parents. <code>false</code> makes tags.</td></tr><tr><td><code>show_admin_column</code></td><td>Shows the terms in the post list of WP Admin.</td></tr><tr><td><code>show_in_nav_menus</code></td><td>Lets an editor add the terms to a menu.</td></tr><tr><td><code>rewrite</code></td><td>The URL of a term. <code>hierarchical</code> puts the parent terms in the URL.</td></tr></tbody></table></div>
+<p>A taxonomy can also go to a post type of a plugin. The Straps shop adds collections to the WooCommerce products:</p>
+<div class="code"><div class="heading"><span class="label">PHP</span><button class="button" type="button" data-copy aria-label="Copy the PHP code">Copy</button></div><pre><code class="language-php">tw_app_taxonomy('product_collection', ['product'], [
+	'label' =&gt; 'Collections',
+	'public' =&gt; true,
+	'hierarchical' =&gt; true,
+	'show_admin_column' =&gt; true,
+	'rewrite' =&gt; ['slug' =&gt; 'collection', 'with_front' =&gt; true, 'hierarchical' =&gt; true]
+]);</code></pre></div>
+<h3 id="taxonomies-a-term-in-the-url-of-a-post">A term in the URL of a post</h3>
+<p>The <code>service</code> post type of the UpWeb theme has the <code>services/%service_category%</code> slug in its <code>rewrite</code> argument. A filter in <code>includes/theme/custom.php</code> puts the term slug into the URL. It uses two bulk functions, so a page with many links makes no query for each link:</p>
+<div class="code"><div class="heading"><span class="label">PHP</span><button class="button" type="button" data-copy aria-label="Copy the PHP code">Copy</button></div><pre><code class="language-php">add_filter('post_type_link', function($post_link, $post) {
+
+	$service_tag = '%service_category%';
+	$service_taxonomy = 'service_category';
+
+	if (!$post instanceof WP_Post or !str_contains($post_link, $service_tag)) {
+		return $post_link;
+	}
+
+	$term_map = tw_post_terms($service_taxonomy);
+
+	if (!empty($term_map[$post-&gt;ID])) {
+
+		$terms = $term_map[$post-&gt;ID];
+		$slug_map = tw_term_data('term_id', 'slug', $service_taxonomy);
+
+		foreach ($terms as $term) {
+			if (!empty($slug_map[$term])) {
+				return str_replace($service_tag, $slug_map[$term], $post_link);
+			}
+		}
+
+	}
+
+	return str_replace($service_tag, 'ecommerce', $post_link);
+
+}, 10, 2);</code></pre></div>
+</div>
+</section>
+
+<section class="section" id="sidebars-and-widgets">
+<div class="contents"><span class="caption">Configuration</span><h2><a href="#sidebars-and-widgets">Sidebars and widgets</a></h2><div class="content"><p><code>tw_app_sidebar()</code> registers a widget area. It accepts the arguments of <a href="https://developer.wordpress.org/reference/functions/register_sidebar/">register_sidebar()</a>. The Straps shop has an area for the footer and an area for the product filters:</p></div></div>
+<div class="content">
+<div class="code"><div class="heading"><span class="label">PHP</span><button class="button" type="button" data-copy aria-label="Copy the PHP code">Copy</button></div><pre><code class="language-php">tw_app_sidebar([
+	'name' =&gt; 'Footer',
+	'id' =&gt; 'footer',
+	'description' =&gt; '',
+	'before_widget' =&gt; '&lt;div class="item %2$s"&gt;',
+	'after_widget' =&gt; '&lt;/div&gt;',
+	'before_title' =&gt; '&lt;div class="heading"&gt;',
+	'after_title' =&gt; '&lt;/div&gt;'
+]);
+
+tw_app_sidebar([
+	'name' =&gt; 'Filters',
+	'id' =&gt; 'filters',
+	'description' =&gt; '',
+	'before_widget' =&gt; '&lt;div id="%1$s" class="widget_box %2$s"&gt;',
+	'after_widget' =&gt; '&lt;/div&gt;',
+	'before_title' =&gt; '&lt;div class="heading"&gt;',
+	'after_title' =&gt; '&lt;/div&gt;'
+]);</code></pre></div>
+<div class="table"><table><thead><tr><th>Argument</th><th>Description</th></tr></thead><tbody><tr><td><code>name</code></td><td>The name in <strong>Appearance → Widgets</strong>.</td></tr><tr><td><code>id</code></td><td>The ID for <code>dynamic_sidebar()</code>.</td></tr><tr><td><code>before_widget</code>, <code>after_widget</code></td><td>The HTML around each widget. <code>%1$s</code> is the widget ID, and <code>%2$s</code> is the widget class.</td></tr><tr><td><code>before_title</code>, <code>after_title</code></td><td>The HTML around the widget title.</td></tr></tbody></table></div>
+<p>Print the area in a template with <a href="https://developer.wordpress.org/reference/functions/dynamic_sidebar/">dynamic_sidebar()</a>:</p>
+<div class="code"><div class="heading"><span class="label">PHP</span><button class="button" type="button" data-copy aria-label="Copy the PHP code">Copy</button></div><pre><code class="language-php">&lt;?php if (is_active_sidebar('footer')) { ?&gt;
+	&lt;?php dynamic_sidebar('footer'); ?&gt;
+&lt;?php } ?&gt;</code></pre></div>
+<p><code>tw_app_widget()</code> registers a widget class from <code>includes/widgets/</code> by its class name:</p>
+<div class="code"><div class="heading"><span class="label">PHP</span><button class="button" type="button" data-copy aria-label="Copy the PHP code">Copy</button></div><pre><code class="language-php">tw_app_widget('Posts');</code></pre></div>
+<p>Refer to <a href="#widgets">Widgets</a> for the widget class.</p>
+</div>
+</section>
+
+<section class="section" id="how-blocks-work">
+<div class="contents"><span class="caption">Blocks</span><h2><a href="#how-blocks-work">How blocks work</a></h2><div class="content"><p>A block is one section of a page. It has three parts with the same name:</p></div></div>
+<div class="content">
+<div class="table"><table><thead><tr><th>Part</th><th>Location</th></tr></thead><tbody><tr><td>ACF layout</td><td>The <code>blocks</code> field in the <strong>Content Blocks</strong> field group</td></tr><tr><td>PHP template</td><td><code>blocks/&lt;layout&gt;.php</code></td></tr><tr><td>Stylesheet</td><td><code>assets/styles/blocks/&lt;name&gt;.scss</code></td></tr></tbody></table></div>
+<p>A page template reads the blocks and renders them:</p>
+<div class="code"><div class="heading"><span class="label">PHP</span><button class="button" type="button" data-copy aria-label="Copy the PHP code">Copy</button></div><pre><code class="language-php">$blocks = get_field('blocks', get_queried_object());
+
+get_header();
+
+echo tw_block_render($blocks);
+
+get_footer();</code></pre></div>
+<p><code>tw_block_render()</code> includes <code>blocks/&lt;layout&gt;.php</code> for each block. The template gets the values of the layout in the <code>$block</code> array.</p>
+<p>The starter theme has these blocks:</p>
+<div class="table"><table><thead><tr><th>Layout</th><th>Root class</th><th>Use</th></tr></thead><tbody><tr><td><code>heading</code></td><td><code>heading_box</code></td><td>A page heading or a section heading.</td></tr><tr><td><code>content</code></td><td><code>content_box</code></td><td>A text section.</td></tr><tr><td><code>media</code></td><td><code>media_box</code></td><td>An image or a video on one side, and text on the other side.</td></tr><tr><td><code>message</code></td><td><code>message_box</code></td><td>A centered message with an image.</td></tr><tr><td><code>faq</code></td><td><code>faq_box</code></td><td>Questions and answers, with structured data.</td></tr><tr><td><code>posts</code></td><td><code>posts_box</code></td><td>A list of posts.</td></tr><tr><td><code>set</code></td><td></td><td>The blocks of a Block Set.</td></tr></tbody></table></div>
+<p>When a page has no blocks, <code>page.php</code> makes a <code>heading</code> block and a <code>content</code> block from the title and the text of the page.</p>
+</div>
+</section>
+
+<section class="section" id="common-fields">
+<div class="contents"><span class="caption">Blocks</span><h2><a href="#common-fields">Common fields</a></h2><div class="content"><p>The <strong>Common Fields</strong> field group holds the fields that all blocks share. A layout clones them.</p></div></div>
+<div class="content">
+<div class="table"><table><thead><tr><th>Field</th><th>Subfields</th><th>Function</th></tr></thead><tbody><tr><td><code>contents</code></td><td><code>title</code>, <code>tag</code>, <code>layout</code>, <code>caption</code>, <code>text</code>, <code>buttons</code></td><td><code>tw_block_contents($block)</code></td></tr><tr><td><code>buttons</code></td><td>Rows of <code>type</code>, <code>icon</code>, <code>link</code></td><td><code>tw_block_buttons($buttons)</code></td></tr><tr><td><code>settings</code></td><td><code>background</code>, <code>options</code>, <code>top</code>, <code>bottom</code>, <code>block_id</code></td><td><code>tw_block_attributes($class, $block)</code></td></tr></tbody></table></div>
+<p><code>tw_block_attributes()</code> changes the settings into the attributes of the <code>&lt;section&gt;</code> element:</p>
+<div class="table"><table><thead><tr><th>Setting</th><th>Result</th></tr></thead><tbody><tr><td><code>background</code></td><td>The <code>is_light</code> or <code>is_dark</code> class.</td></tr><tr><td><code>top</code>, <code>bottom</code></td><td>The <code>has_top</code> or <code>has_bottom</code> class, and the <code>--gap-scale-top</code> or <code>--gap-scale-bottom</code> property. <code>0</code> is no gap, and <code>1</code> is the full gap.</td></tr><tr><td><code>options</code></td><td><code>border</code> adds the <code>has_border</code> class. <code>hidden</code> removes the block from the front end.</td></tr><tr><td><code>block_id</code></td><td>The <code>id</code> attribute, for anchor links.</td></tr></tbody></table></div>
+<div class="code"><div class="heading"><span class="label">HTML</span><button class="button" type="button" data-copy aria-label="Copy the HTML code">Copy</button></div><pre><code class="language-html">&lt;section class="faq_box is_light has_top has_border" id="faq" style="--gap-scale-top: 0.5"&gt;</code></pre></div>
+</div>
+</section>
+
+<section class="section" id="create-a-block">
+<div class="contents"><span class="caption">Blocks</span><h2><a href="#create-a-block">Create a block</a></h2><div class="content"><p>This example is the <code>contact</code> block of the Straps theme. It shows contact details and a form.</p></div></div>
+<div class="content">
+<h3 id="create-a-block-1-add-the-acf-layout">1. Add the ACF layout</h3>
+<ol><li>Open <strong>ACF → Field Groups → Content Blocks</strong>.</li><li>Add a layout to the <code>blocks</code> <a href="https://www.advancedcustomfields.com/resources/flexible-content/">Flexible Content</a> field. Set its name to <code>contact</code>.</li><li>Add a <a href="https://www.advancedcustomfields.com/resources/clone/">Clone</a> field. Select <code>contents</code> from <strong>Common Fields</strong>, and set <strong>Display</strong> to <strong>Seamless</strong>.</li><li><p>Add the fields of the block:</p><div class="table"><table><thead><tr><th>Field</th><th>Type</th><th>Use</th></tr></thead><tbody><tr><td><code>items</code></td><td>Repeater</td><td>The contact details.</td></tr><tr><td><code>items</code> → <code>icon</code></td><td>Select</td><td><code>address</code>, <code>hours</code>, <code>phone</code> or <code>email</code>.</td></tr><tr><td><code>items</code> → <code>label</code></td><td>Text</td><td>The name of the detail.</td></tr><tr><td><code>items</code> → <code>text</code></td><td>Text Area</td><td>The detail.</td></tr><tr><td><code>form</code></td><td>Text</td><td>The shortcode of the form.</td></tr></tbody></table></div></li><li>Add a Clone field. Select <code>settings</code> from <strong>Common Fields</strong>, and set <strong>Display</strong> to <strong>Seamless</strong>.</li><li>Save the field group, and commit <code>includes/acf/group_61f667952e55c.json</code>.</li></ol>
+<p>The layout name is the name of the template. Use a singular name for one item and a plural name for a collection, such as <code>product</code> and <code>products</code>.</p>
+<h3 id="create-a-block-2-create-the-template">2. Create the template</h3>
+<p>Create <code>blocks/contact.php</code>. The values of the layout are in <code>$block</code>:</p>
+<div class="code"><div class="heading"><span class="label">PHP</span><button class="button" type="button" data-copy aria-label="Copy the PHP code">Copy</button></div><pre><code class="language-php">&lt;section &lt;?php echo tw_block_attributes('contact_box', $block); ?&gt;&gt;
+	&lt;div class="fixed"&gt;
+		&lt;div class="wrapper"&gt;
+			&lt;?php echo tw_block_contents($block); ?&gt;
+			&lt;?php if (!empty($block['items'])) { ?&gt;
+				&lt;div class="contacts"&gt;
+					&lt;?php foreach ($block['items'] as $item) { ?&gt;
+						&lt;div class="contact"&gt;
+							&lt;?php if (!empty($item['icon']) and $item['icon'] != 'none') { ?&gt;
+								&lt;div class="icon icon_&lt;?php echo $item['icon']; ?&gt;"&gt;&lt;/div&gt;
+							&lt;?php } ?&gt;
+							&lt;div class="text"&gt;
+								&lt;?php if (!empty($item['label'])) { ?&gt;
+									&lt;em&gt;&lt;?php echo $item['label']; ?&gt;&lt;/em&gt;
+								&lt;?php } ?&gt;
+								&lt;?php echo $item['text'] ?? ''; ?&gt;
+							&lt;/div&gt;
+						&lt;/div&gt;
+					&lt;?php } ?&gt;
+				&lt;/div&gt;
+			&lt;?php } ?&gt;
+		&lt;/div&gt;
+		&lt;?php if (!empty($block['form'])) { ?&gt;
+			&lt;div class="form"&gt;
+				&lt;?php echo do_shortcode($block['form']); ?&gt;
+			&lt;/div&gt;
+		&lt;?php } ?&gt;
+	&lt;/div&gt;
+&lt;/section&gt;</code></pre></div>
+<p>Only two calls are necessary in each block:</p>
+<div class="table"><table><thead><tr><th>Call</th><th>Result</th></tr></thead><tbody><tr><td><code>tw_block_attributes('contact_box', $block)</code></td><td>The class, the ID and the gap styles of the section, from the <code>settings</code> field.</td></tr><tr><td><code>tw_block_contents($block)</code></td><td>The caption, the heading, the text and the buttons, from the <code>contents</code> field.</td></tr></tbody></table></div>
+<p>Obey these rules in a template:</p>
+<ul><li>Put one <code>&lt;name&gt;_box</code> class on the <code>&lt;section&gt;</code> element.</li><li>Examine each field with <code>!empty()</code> before you print it.</li><li>Print HTML only. Put functions and hooks in <code>includes/theme/</code>.</li></ul>
+<h3 id="create-a-block-3-add-the-styles">3. Add the styles</h3>
+<p>Create <code>assets/styles/blocks/contact.scss</code>. All rules are in the <code>.contact_box</code> class. This is a short version of the file:</p>
+<div class="code"><div class="heading"><span class="label">SCSS</span><button class="button" type="button" data-copy aria-label="Copy the SCSS code">Copy</button></div><pre><code class="language-scss">.contact_box {
+
+	.fixed {
+		display: flex;
+		align-items: flex-start;
+	}
+
+	.wrapper {
+		--width-contents: 420px;
+		flex-shrink: 0;
+		width: 40%;
+		padding-right: var(--gap-section-inner);
+	}
+
+	.contact {
+		display: flex;
+		align-items: center;
+		margin-bottom: var(--gap-content);
+		font-size: var(--size-small);
+	}
+
+	.icon {
+		flex: 0 0 auto;
+		width: 24px;
+		height: 24px;
+		margin-right: 12px;
+		background: currentColor;
+		mask: url(../images/ico_contacts_address.svg) 50% 50% / contain no-repeat;
+
+		&amp;_phone {
+			mask-image: url(../images/ico_contacts_phone.svg);
+		}
+
+		&amp;_email {
+			mask-image: url(../images/ico_contacts_email.svg);
+		}
+	}
+
+	.form {
+		flex-grow: 1;
+		min-width: 0;
+	}
+
+	@include tablet_large {
+		.fixed {
+			display: block;
+		}
+
+		.wrapper {
+			width: auto;
+			padding: 0 0 var(--gap-contents);
+		}
+	}
+}</code></pre></div>
+<p>Run <code>npm run blocks</code> in <code>assets/</code>. The build writes <code>assets/build/blocks/contact.css</code>. Twee loads this file on each page that has a <code>.contact_box</code> element. Refer to <a href="#css-box">CSS_BOX</a> for the style rules.</p>
+<h3 id="create-a-block-4-add-an-option">4. Add an option</h3>
+<p>Do not make a new block for a different color, gap or layout. Add a Checkbox field with the <code>options</code> name to the layout, and change a choice into a class. The <code>form</code> block of the UpWeb theme has a compact layout:</p>
+<div class="code"><div class="heading"><span class="label">PHP</span><button class="button" type="button" data-copy aria-label="Copy the PHP code">Copy</button></div><pre><code class="language-php">&lt;?php
+
+$class = ['form_box'];
+
+if (!empty($block['options']) and is_array($block['options'])) {
+	$options = $block['options'];
+} else {
+	$options = [];
+}
+
+if (in_array('compact', $options)) {
+	$class[] = 'is_compact';
+}
+
+?&gt;
+&lt;section &lt;?php echo tw_block_attributes($class, $block); ?&gt;&gt;</code></pre></div>
+<p>A modifier of the block (<code>is_compact</code>) goes on the <code>_box</code> element. A modifier of an inner element goes on that element, such as <code>items_3</code> for the column count:</p>
+<div class="code"><div class="heading"><span class="label">PHP</span><button class="button" type="button" data-copy aria-label="Copy the PHP code">Copy</button></div><pre><code class="language-php">$classes = ['items'];
+
+if (!empty($block['columns']) and is_numeric($block['columns'])) {
+	$classes[] = 'items_' . $block['columns'];
+}</code></pre></div>
+<h3 id="create-a-block-5-add-a-script">5. Add a script</h3>
+<p>Add a script only when the block has behavior. The <code>faq</code> block opens one answer at a time. This is <code>assets/scripts/faq.js</code>:</p>
+<div class="code"><div class="heading"><span class="label">JavaScript</span><button class="button" type="button" data-copy aria-label="Copy the JavaScript code">Copy</button></div><pre><code class="language-javascript">Twee.addModule('faq', '.faq_box', function($, wrapper) {
+
+	wrapper.on('click', '.heading', function() {
+		var item = $(this).closest('.item');
+		item.toggleClass('expanded').find('.content').slideToggle();
+		item.siblings().removeClass('expanded').find('.content').slideUp();
+	});
+
+	$('.item', wrapper).first().addClass('expanded').find('.content').show();
+
+});</code></pre></div>
+<p>Run <code>npm run scripts</code>. Refer to <a href="#modules">Modules</a>.</p>
+<h3 id="create-a-block-6-buttons-below-the-items">6. Buttons below the items</h3>
+<p><code>tw_block_contents()</code> prints the buttons of the <code>contents</code> field below the text. In a block with a list, the buttons frequently go below the list. Then remove them from <code>contents</code> first, and print them with <code>tw_block_buttons()</code>. This is from <code>blocks/cards.php</code>:</p>
+<div class="code"><div class="heading"><span class="label">PHP</span><button class="button" type="button" data-copy aria-label="Copy the PHP code">Copy</button></div><pre><code class="language-php">&lt;?php
+
+if (!empty($block['contents']) and !empty($block['contents']['buttons'])) {
+	$buttons = $block['contents']['buttons'];
+	unset($block['contents']['buttons']);
+} else {
+	$buttons = [];
+}
+
+?&gt;
+&lt;section &lt;?php echo tw_block_attributes('cards_box', $block); ?&gt;&gt;
+	&lt;div class="fixed"&gt;
+		&lt;?php echo tw_block_contents($block); ?&gt;
+		&lt;div class="items"&gt;
+			...
+		&lt;/div&gt;
+		&lt;?php echo tw_block_buttons($buttons); ?&gt;
+	&lt;/div&gt;
+&lt;/section&gt;</code></pre></div>
+<p>This step is optional. A block without a list does not need it.</p>
+<h3 id="create-a-block-7-add-the-preview">7. Add the preview</h3>
+<p>Refer to <a href="#previews">Previews</a>.</p>
+</div>
+</section>
+
+<section class="section" id="block-sets">
+<div class="contents"><span class="caption">Blocks</span><h2><a href="#block-sets">Block sets</a></h2><div class="content"><p>A Block Set is a post of the <code>block_set</code> type that holds blocks. Use it to show the same blocks on many pages, such as a call to action.</p></div></div>
+<div class="content">
+<ol><li>Open <strong>Block Sets → Add New</strong>, and add the blocks.</li><li>On a page, add the <strong>Block Set</strong> block, and select the set.</li></ol>
+<p>A template can also add a set. The UpWeb theme has a field with the <code>set_404</code> name on the <strong>Theme Settings</strong> page. <code>404.php</code> shows the selected sets, or a message block when no set is selected:</p>
+<div class="code"><div class="heading"><span class="label">PHP</span><button class="button" type="button" data-copy aria-label="Copy the PHP code">Copy</button></div><pre><code class="language-php">&lt;?php
+
+$blocks = [];
+
+$sets = get_option('options_set_404');
+
+if ($sets) {
+	$blocks[] = [
+		'acf_fc_layout' =&gt; 'set',
+		'set' =&gt; $sets
+	];
+} else {
+	$blocks[] = [
+		'acf_fc_layout' =&gt; 'message',
+		'image' =&gt; 'pic_locked.svg',
+		'contents' =&gt; [
+			'title' =&gt; __('Page not found', 'twee'),
+			'tag' =&gt; 'h2',
+			'text' =&gt; __('Sorry, but the page you were trying to view does not exist.', 'twee')
+		],
+		'settings' =&gt; [
+			'background' =&gt; 'default'
+		]
+	];
+}
+
+get_header();
+
+echo tw_block_render($blocks);
+
+get_footer();</code></pre></div>
+<p>This example also shows that a template can build a block as an array. The keys are the field names of the layout.</p>
+<p>In the same way, <code>single.php</code> of that theme adds the sets of the <code>set_&lt;post type&gt;</code> setting below each post of that type.</p>
+</div>
+</section>
+
+<section class="section" id="post-lists">
+<div class="contents"><span class="caption">Blocks</span><h2><a href="#post-lists">Post lists</a></h2><div class="content"><p>The <code>posts</code> block shows a list of posts. Its template only calls the shared <code>parts/posts.php</code> part:</p></div></div>
+<div class="content">
+<div class="code"><div class="heading"><span class="label">PHP</span><button class="button" type="button" data-copy aria-label="Copy the PHP code">Copy</button></div><pre><code class="language-php">echo tw_app_template('posts', [
+	'block' =&gt; $block ?? [],
+	'type' =&gt; 'post',
+	'template' =&gt; 'post',
+	'wrapper' =&gt; 'posts_box'
+]);</code></pre></div>
+<p>To make a list of a different post type, copy this template and change three values. For example, <code>blocks/cases.php</code> uses <code>'type' =&gt; 'case'</code>, <code>'template' =&gt; 'case'</code> and <code>'wrapper' =&gt; 'cases_box'</code>. Then create the <code>parts/case.php</code> card.</p>
+<p><code>parts/posts.php</code> builds the query with <code>tw_post_query($type, $block)</code>. The function reads these keys of the block:</p>
+<div class="table"><table><thead><tr><th>Key</th><th>Description</th></tr></thead><tbody><tr><td><code>number</code></td><td>The number of posts. The default is 6.</td></tr><tr><td><code>offset</code></td><td>The number of posts to skip.</td></tr><tr><td><code>order</code></td><td><code>date</code>, <code>title</code>, <code>views</code>, <code>related</code>, <code>custom</code>, or a different <code>orderby</code> value.</td></tr><tr><td><code>items</code></td><td>The post IDs for the <code>custom</code> order.</td></tr><tr><td><code>exclude</code></td><td>The post IDs to exclude.</td></tr><tr><td>A taxonomy name</td><td>The term IDs of that taxonomy, such as <code>'category' =&gt; [3, 7]</code>.</td></tr></tbody></table></div>
+<p>The <code>options</code> field of the block sets the type of the list:</p>
+<div class="table"><table><thead><tr><th>Option</th><th>Result</th></tr></thead><tbody><tr><td><code>current</code></td><td>The block shows the main query of the page, with pagination. Use it on archive pages.</td></tr><tr><td><code>loader</code></td><td>The block has a <strong>Load More</strong> button.</td></tr><tr><td><code>slider</code></td><td>The items are a carousel.</td></tr><tr><td><code>exclude</code></td><td>The block does not show the current post.</td></tr></tbody></table></div>
+<p>A card in <code>parts/</code> gets one post in <code>$item</code>:</p>
+<div class="code"><div class="heading"><span class="label">PHP</span><button class="button" type="button" data-copy aria-label="Copy the PHP code">Copy</button></div><pre><code class="language-php">&lt;?php
+
+if (empty($item) or !($item instanceof WP_Post)) {
+	return;
+}
+
+$link = get_permalink($item);
+
+?&gt;
+&lt;div class="item"&gt;
+	&lt;?php echo tw_image($item, 'thumbnail', '', '', [
+		'link' =&gt; $link,
+		'link_class' =&gt; 'image',
+		'sizes' =&gt; ['ts' =&gt; 50, 'ds' =&gt; 33.333, 'dt' =&gt; 3]
+	]); ?&gt;
+	&lt;a href="&lt;?php echo $link; ?&gt;" class="title"&gt;&lt;?php echo tw_content_title($item); ?&gt;&lt;/a&gt;
+	&lt;div class="text"&gt;&lt;?php echo tw_content_text($item, 160); ?&gt;&lt;/div&gt;
+&lt;/div&gt;</code></pre></div>
+</div>
+</section>
+
+<section class="section" id="previews">
+<div class="contents"><span class="caption">Blocks</span><h2><a href="#previews">Previews</a></h2><div class="content"><p>A preview is the image of a layout in the block selector.</p></div></div>
+<div class="content">
+<ol><li>Add the block to a page on your local site, and fill its fields.</li><li>Select the camera icon (<strong>Generate a preview</strong>) on the block in the editor.</li><li>Commit the new <code>assets/preview/&lt;layout&gt;.webp</code> file.</li></ol>
+<p>The browser makes the image. It is 1280 px wide and not more than 1280 px high.</p>
+</div>
+</section>
+
+<section class="section" id="css-box">
+<div class="contents"><span class="caption">Styles</span><h2><a href="#css-box">CSS_BOX</a></h2><div class="content"><p>The styles obey the <a href="https://github.com/TwistedAndy/starter-kit">CSS_BOX Starter Kit</a> rules. <code>AGENTS.md</code> in the repository gives the full rules. These are the primary rules:</p></div></div>
+<div class="content">
+<ul><li>A block has one root class with the <code>_box</code> suffix, such as <code>.faq_box</code>. One file in <code>assets/styles/blocks/</code> holds its styles.</li><li>Inner elements have short names without the block name: <code>.title</code>, <code>.items</code>, <code>.item</code>, <code>.image</code>, <code>.buttons</code>.</li><li>A block modifier starts with <code>is_</code> or <code>has_</code>, and it goes only on the <code>_box</code> element.</li><li>An element modifier has the <code>&lt;element&gt;_&lt;modifier&gt;</code> format, such as <code>.items_3</code> or <code>.button_outline</code>.</li><li>A state is one word on an inner element, such as <code>.active</code> or <code>.opened</code>.</li></ul>
+<div class="code"><div class="heading"><span class="label">HTML</span><button class="button" type="button" data-copy aria-label="Copy the HTML code">Copy</button></div><pre><code class="language-html">&lt;section class="cards_box is_dark"&gt;
+	&lt;div class="fixed"&gt;
+		&lt;div class="contents"&gt;
+			&lt;h2&gt;Services&lt;/h2&gt;
+		&lt;/div&gt;
+		&lt;div class="items items_3"&gt;
+			&lt;div class="item"&gt;
+				&lt;h3&gt;Design&lt;/h3&gt;
+				&lt;div class="text"&gt;We design the interface.&lt;/div&gt;
+			&lt;/div&gt;
+		&lt;/div&gt;
+		&lt;div class="buttons"&gt;
+			&lt;a class="button button_outline" href="/services/"&gt;All services&lt;/a&gt;
+		&lt;/div&gt;
+	&lt;/div&gt;
+&lt;/section&gt;</code></pre></div>
+<p>These global classes are ready to use: <code>.fixed</code>, <code>.contents</code>, <code>.content</code>, <code>.items</code>, <code>.item</code>, <code>.buttons</code>, <code>.button</code> and <code>.background</code>.</p>
+</div>
+</section>
+
+<section class="section" id="custom-properties">
+<div class="contents"><span class="caption">Styles</span><h2><a href="#custom-properties">Custom properties</a></h2><div class="content"><p><code>assets/styles/includes/properties.scss</code> holds the design values as CSS custom properties. Start a new site there.</p></div></div>
+<div class="content">
+<div class="code"><div class="heading"><span class="label">SCSS</span><button class="button" type="button" data-copy aria-label="Copy the SCSS code">Copy</button></div><pre><code class="language-scss">:root {
+	--font-main: 'Inter', sans-serif;
+	--font-heading: 'Inter', sans-serif;
+
+	--theme-text: #454548;
+	--theme-heading: #191F35;
+	--theme-primary: #284FD0;
+	--theme-primary-alt: #1B3CA6;
+
+	--gap-section: 80px;
+	--gap-grid: 20px;
+
+	--width-fixed: #{rem(1420)};
+
+	--radius-regular: 10px;
+}</code></pre></div>
+<div class="table"><table><thead><tr><th>Prefix</th><th>Use</th></tr></thead><tbody><tr><td><code>--font-*</code>, <code>--size-*</code>, <code>--line-*</code></td><td>Fonts, font sizes and line heights.</td></tr><tr><td><code>--theme-*</code></td><td>The color constants. Set them only in <code>:root</code>.</td></tr><tr><td><code>--color-*</code></td><td>The colors that a block or a color scheme can change.</td></tr><tr><td><code>--button-*</code>, <code>--field-*</code></td><td>The colors and borders of buttons and form fields.</td></tr><tr><td><code>--gap-*</code></td><td>Gaps, such as <code>--gap-section</code>, <code>--gap-grid</code> and <code>--gap-card</code>.</td></tr><tr><td><code>--height-*</code>, <code>--width-*</code></td><td>Sizes, such as <code>--height-header</code> and <code>--width-fixed</code>.</td></tr><tr><td><code>--columns-count</code></td><td>The number of columns of <code>.items</code>.</td></tr><tr><td><code>--radius-*</code>, <code>--shadow-*</code></td><td>Border radii and shadows.</td></tr></tbody></table></div>
+<p>A block changes the <code>--color-*</code> properties, not the <code>--theme-*</code> constants:</p>
+<div class="code"><div class="heading"><span class="label">SCSS</span><button class="button" type="button" data-copy aria-label="Copy the SCSS code">Copy</button></div><pre><code class="language-scss">.footer_box {
+	--color-section: var(--theme-heading);
+	--color-text: var(--theme-white);
+}</code></pre></div>
+<p>Twee prints <code>assets/build/properties.css</code> inline in <code>&lt;head&gt;</code>. Thus, the first render needs no stylesheet request for the properties.</p>
+</div>
+</section>
+
+<section class="section" id="breakpoints-and-units">
+<div class="contents"><span class="caption">Styles</span><h2><a href="#breakpoints-and-units">Breakpoints and units</a></h2><div class="content"><p>Use the mixins from <code>assets/styles/includes/mixins.scss</code>. Do not write a breakpoint in pixels.</p></div></div>
+<div class="content">
+<div class="table"><table><thead><tr><th>Mixin</th><th>Applies to</th></tr></thead><tbody><tr><td><code>desktop_large</code>, <code>desktop_small</code></td><td>Screens up to the <code>$desktop_large</code> or <code>$desktop_small</code> width.</td></tr><tr><td><code>tablet_large</code>, <code>tablet_small</code></td><td>Screens up to the <code>$tablet_large</code> or <code>$tablet_small</code> width.</td></tr><tr><td><code>phone_large</code>, <code>phone_small</code></td><td>Screens up to the <code>$phone_large</code> or <code>$phone_small</code> width.</td></tr><tr><td><code>media_max($breakpoint)</code></td><td>Screens up to a breakpoint variable.</td></tr><tr><td><code>media_min($breakpoint)</code></td><td>Screens wider than a breakpoint variable.</td></tr><tr><td><code>hover</code>, <code>hoverless</code></td><td>Devices with or without a pointer that can hover.</td></tr></tbody></table></div>
+<div class="code"><div class="heading"><span class="label">SCSS</span><button class="button" type="button" data-copy aria-label="Copy the SCSS code">Copy</button></div><pre><code class="language-scss">.cards_box {
+	--columns-count: 3;
+
+	@include desktop_small {
+		--columns-count: 2;
+	}
+
+	@include tablet_small {
+		--columns-count: 1;
+	}
+}</code></pre></div>
+<p>Use <code>rem()</code> for font sizes, line heights and the sizes of controls. Use <code>px</code> for all other lengths.</p>
+</div>
+</section>
+
+<section class="section" id="modules">
+<div class="contents"><span class="caption">Scripts</span><h2><a href="#modules">Modules</a></h2><div class="content"><p><code>Twee.addModule()</code> connects a function to a selector. Twee runs the function one time for each element that agrees with the selector.</p></div></div>
+<div class="content">
+<div class="code"><div class="heading"><span class="label">JavaScript</span><button class="button" type="button" data-copy aria-label="Copy the JavaScript code">Copy</button></div><pre><code class="language-javascript">Twee.addModule('tabs', '.tabs_box', function($, wrapper) {
+
+	var buttons = $('&gt; .fixed .tab', wrapper),
+		tabs = $('&gt; .sections &gt; .section', wrapper);
+
+	buttons.removeClass('active');
+	buttons.first().addClass('active');
+
+	buttons.click(function(e) {
+
+		var button = $(this),
+			tab = tabs.eq(button.index());
+
+		button.addClass('active').siblings().removeClass('active');
+		tab.addClass('active').siblings().removeClass('active');
+
+		e.stopPropagation();
+
+		return false;
+
+	});
+
+});</code></pre></div>
+<div class="table"><table><thead><tr><th>Parameter</th><th>Description</th></tr></thead><tbody><tr><td><code>key</code></td><td>The unique name of the module.</td></tr><tr><td><code>selector</code></td><td>A <code>_box</code> class, a shared selector, or <code>html</code>.</td></tr><tr><td><code>callback($, wrapper)</code></td><td>The function. <code>wrapper</code> is the jQuery object of the element.</td></tr><tr><td><code>deps</code></td><td>The modules or global variables that must exist first.</td></tr><tr><td><code>multiple</code></td><td><code>true</code> lets the module run again on the same element.</td></tr></tbody></table></div>
+<ul><li>Put a module that loads on every page in <code>assets/scripts/&lt;name&gt;.js</code>. <code>npm run scripts</code> puts these files into <code>assets/build/scripts.js</code>.</li><li>Search and bind events in <code>wrapper</code> only.</li><li>Read URLs and text from the <code>tw_template</code> object. The <code>localize</code> option in <code>functions.php</code> fills it.</li><li>After you add HTML to the page, call <code>Twee.runModules(wrapper)</code>.</li></ul>
+<p><code>Twee</code> also has these helpers: <code>debounce()</code>, <code>throttle()</code>, <code>lockScroll()</code>, <code>unlockScroll()</code>, <code>runOnce()</code>, <code>setCookie()</code> and <code>getCookie()</code>.</p>
+</div>
+</section>
+
+<section class="section" id="plugins">
+<div class="contents"><span class="caption">Scripts</span><h2><a href="#plugins">Plugins</a></h2><div class="content"><p>A plugin is a folder in <code>assets/plugins/</code> with the scripts and styles of one feature. Use a plugin for a library, or for a module that only some pages need. A global module in <code>assets/scripts/</code> loads on every page, but a plugin loads only where a template asks for it.</p></div></div>
+<div class="content">
+<p>Twee registers each folder that has an <code>index.php</code> file. The folder name is the name of the asset. No call in <code>functions.php</code> is necessary.</p>
+<h3 id="plugins-create-a-plugin">Create a plugin</h3>
+<p>This example is the <code>filters</code> plugin of the Straps shop. It has the script of the product filters, which only the catalog needs.</p>
+<ol><li>Create the <code>assets/plugins/filters/</code> folder.</li><li>Put the files of the plugin in the folder. A <code>.scss</code> file is permitted. <code>npm run plugins</code> builds a <code>.css</code> file adjacent to it.</li><li><p>Create <code>index.php</code> in the folder. It returns the options of the asset:</p><div class="code"><div class="heading"><span class="label">PHP</span><button class="button" type="button" data-copy aria-label="Copy the PHP code">Copy</button></div><pre><code class="language-php">&lt;?php
+
+return [
+	'script' =&gt; 'filters.js',
+	'deps' =&gt; ['jquery', 'app'],
+];</code></pre></div></li><li><p>Write the script as a module:</p><div class="code"><div class="heading"><span class="label">JavaScript</span><button class="button" type="button" data-copy aria-label="Copy the JavaScript code">Copy</button></div><pre><code class="language-javascript">Twee.addModule('plugin_filters', '.wrapper_box', function($, wrapper) {
+
+	var widgets = $('.widgets', wrapper);
+
+	// The code of the filters
+
+});</code></pre></div></li><li><p>Load the plugin in the template that needs it. This call is in <code>blocks/catalog.php</code>:</p><div class="code"><div class="heading"><span class="label">PHP</span><button class="button" type="button" data-copy aria-label="Copy the PHP code">Copy</button></div><pre><code class="language-php">tw_asset_enqueue('filters');</code></pre></div></li></ol>
+<p>The paths in <code>index.php</code> are relative to the plugin folder.</p>
+<div class="table"><table><thead><tr><th>Option</th><th>Description</th></tr></thead><tbody><tr><td><code>script</code></td><td>One script file, or an array of files. Twee loads them in the given sequence.</td></tr><tr><td><code>style</code></td><td>One stylesheet, or an array of stylesheets.</td></tr><tr><td><code>deps</code></td><td>The assets that load first. A name is a different plugin, such as <code>app</code>, or a WordPress handle, such as <code>jquery</code>.</td></tr><tr><td><code>footer</code></td><td><code>false</code> loads the files in <code>&lt;head&gt;</code>. The default is <code>true</code>.</td></tr><tr><td><code>object</code>, <code>localize</code></td><td>The name of a JavaScript object, and its values.</td></tr><tr><td><code>display</code></td><td><code>true</code> loads the plugin on every page. A function loads it when the function returns <code>true</code>.</td></tr></tbody></table></div>
+<p>Refer to <a href="#assets">Assets</a> for all options.</p>
+<h3 id="plugins-a-library-with-a-module">A library with a module</h3>
+<p>Put the files of a library in the folder as they are, and write your module in a separate file. Then an update of the library replaces only its files. This is <code>assets/plugins/bigger/index.php</code>:</p>
+<div class="code"><div class="heading"><span class="label">PHP</span><button class="button" type="button" data-copy aria-label="Copy the PHP code">Copy</button></div><pre><code class="language-php">&lt;?php
+
+return [
+	'script' =&gt; [
+		'bigger-picture.min.js',
+		'picture.js'
+	],
+	'style' =&gt; 'bigger-picture.css',
+	'deps' =&gt; ['app']
+];</code></pre></div>
+<h3 id="plugins-values-from-php">Values from PHP</h3>
+<p>A plugin gives values to its script with the <code>object</code> and <code>localize</code> options. This is the <code>product</code> plugin of the Straps shop:</p>
+<div class="code"><div class="heading"><span class="label">PHP</span><button class="button" type="button" data-copy aria-label="Copy the PHP code">Copy</button></div><pre><code class="language-php">&lt;?php
+
+return [
+	'script' =&gt; 'product.js',
+	'deps' =&gt; ['jquery', 'app'],
+	'object' =&gt; 'tw_product',
+	'localize' =&gt; [
+		'cart_url' =&gt; apply_filters('woocommerce_add_to_cart_redirect', get_permalink(get_option('woocommerce_cart_page_id'))),
+		'checkout_url' =&gt; get_permalink(get_option('woocommerce_checkout_page_id')),
+		'lang_proceed' =&gt; __('Proceed to Checkout', 'twee'),
+		'lang_added' =&gt; __('Added to Cart', 'twee')
+	]
+];</code></pre></div>
+<p>The script reads the values from the <code>tw_product</code> object, such as <code>tw_product.cart_url</code>. <code>blocks/product.php</code> loads the plugin with <code>tw_asset_enqueue('product');</code>.</p>
+<h3 id="plugins-change-a-plugin-in-functions-php">Change a plugin in functions.php</h3>
+<p><code>tw_asset_register()</code> can change the options of a plugin. Use the folder name as the key:</p>
+<ul><li>A value of <code>true</code> loads the plugin on every page.</li><li>A function loads the plugin when the function returns <code>true</code>.</li><li>An array replaces the same options of <code>index.php</code>.</li></ul>
+<p>The starter theme has these plugins:</p>
+<div class="table"><table><thead><tr><th>Plugin</th><th>Use</th></tr></thead><tbody><tr><td><code>app</code></td><td>The <code>Twee</code> module loader. It loads on every page.</td></tr><tr><td><code>better</code></td><td><a href="#carousels">Better Carousel</a>.</td></tr><tr><td><code>bigger</code></td><td><a href="#popup-images-and-videos">Bigger Picture</a>.</td></tr><tr><td><code>gravity</code></td><td>The styles for <a href="#gravity-forms">Gravity Forms</a>.</td></tr><tr><td><code>loader</code></td><td>The <a href="#loader">Loader</a> script.</td></tr><tr><td><code>screen</code>, <code>tinymce</code></td><td>The block preview tool and the editor tools in WP Admin.</td></tr></tbody></table></div>
+</div>
+</section>
+
+<section class="section" id="carousels">
+<div class="contents"><span class="caption">Scripts</span><h2><a href="#carousels">Carousels</a></h2><div class="content"><p>Twee includes <a href="https://github.com/TwistedAndy/better-carousel">Better Carousel</a>. Add the <code>carousel</code> class to <code>.items</code>, and load the <code>better</code> plugin:</p></div></div>
+<div class="content">
+<div class="code"><div class="heading"><span class="label">PHP</span><button class="button" type="button" data-copy aria-label="Copy the PHP code">Copy</button></div><pre><code class="language-php">&lt;?php tw_asset_enqueue('better'); ?&gt;
+
+&lt;div class="items items_3 carousel" data-carousel='{"loop": true, "autoplay": {"delay": 4000}}'&gt;
+	&lt;div class="item"&gt;...&lt;/div&gt;
+	&lt;div class="item"&gt;...&lt;/div&gt;
+	&lt;div class="item"&gt;...&lt;/div&gt;
+	&lt;div class="item"&gt;...&lt;/div&gt;
+&lt;/div&gt;</code></pre></div>
+<p>The CSS of the items sets the layout of the carousel. Thus, <code>items_3</code> shows three slides, and the breakpoints of the grid apply. The <code>data-carousel</code> attribute holds the options as JSON.</p>
+<p>The <a href="https://twistedandy.github.io/better-carousel/">Better Carousel documentation</a> has all options, methods and events, with examples.</p>
+</div>
+</section>
+
+<section class="section" id="popup-images-and-videos">
+<div class="contents"><span class="caption">Scripts</span><h2><a href="#popup-images-and-videos">Popup images and videos</a></h2><div class="content"><p>Twee includes <a href="https://github.com/TwistedAndy/bigger-picture">Bigger Picture</a>. Load the <code>bigger</code> plugin. Then each link to an image or a video in the section opens in a popup.</p></div></div>
+<div class="content">
+<div class="code"><div class="heading"><span class="label">PHP</span><button class="button" type="button" data-copy aria-label="Copy the PHP code">Copy</button></div><pre><code class="language-php">&lt;?php tw_asset_enqueue('bigger'); ?&gt;
+
+&lt;div class="media media_video"&gt;
+	&lt;?php echo tw_image($block['image'], 'medium', '', '', [
+		'link' =&gt; $block['video'],
+		'link_class' =&gt; 'image',
+		'after' =&gt; '&lt;span class="play"&gt;&lt;/span&gt;'
+	]); ?&gt;
+&lt;/div&gt;</code></pre></div>
+<p>The module opens links to images, video files, YouTube and Vimeo. The links of one section are one gallery. A link with the <code>download</code> attribute stays a normal link.</p>
+<p>The <a href="https://twistedandy.github.io/bigger-picture/">Bigger Picture documentation</a> has all options and examples.</p>
+</div>
+</section>
+
+<section class="section" id="storage-format">
+<div class="contents"><span class="caption">ACF data storage</span><h2><a href="#storage-format">Storage format</a></h2><div class="content"><p><code>includes/theme/acf.php</code> changes how ACF stores Repeater, Group, Flexible Content and Clone fields.</p></div></div>
+<div class="content">
+<p>By default, ACF stores each subfield of each row as one metadata row, and one more row for its field key. A page with many blocks can have hundreds of rows.</p>
+<p>For a Repeater with two rows, ACF stores these rows:</p>
+<div class="table"><table><thead><tr><th>meta_key</th><th>meta_value</th></tr></thead><tbody><tr><td><code>items</code></td><td><code>2</code></td></tr><tr><td><code>_items</code></td><td><code>field_64a1c0e5b2f31</code></td></tr><tr><td><code>items_0_title</code></td><td><code>First</code></td></tr><tr><td><code>_items_0_title</code></td><td><code>field_64a1c0e5b2f32</code></td></tr><tr><td><code>items_0_text</code></td><td><code>Text</code></td></tr><tr><td><code>_items_0_text</code></td><td><code>field_64a1c0e5b2f33</code></td></tr><tr><td><code>items_1_title</code></td><td><code>Second</code></td></tr><tr><td>...</td><td>(5 more rows)</td></tr></tbody></table></div>
+<p>Twee stores the same data in two rows:</p>
+<div class="table"><table><thead><tr><th>meta_key</th><th>meta_value</th></tr></thead><tbody><tr><td><code>items</code></td><td>A serialized array: <code>[['title' =&gt; 'First', 'text' =&gt; 'Text'], ['title' =&gt; 'Second', 'text' =&gt; 'More']]</code></td></tr><tr><td><code>_acf_map</code></td><td>A serialized array of all field keys of the record: <code>['items' =&gt; '64a1c0e5b2f31', ...]</code></td></tr></tbody></table></div>
+<p>This format has these results:</p>
+<ul><li>The metadata tables are much smaller, and the queries on them are faster.</li><li>A page loads its blocks from one row, without a query for each subfield.</li><li>The object cache holds less data.</li></ul>
+<p>The storage works for posts, terms, users, comments, options pages and WooCommerce orders. An options page keeps its map in the <code>options_acf_map</code> option.</p>
+</div>
+</section>
+
+<section class="section" id="read-the-data">
+<div class="contents"><span class="caption">ACF data storage</span><h2><a href="#read-the-data">Read the data</a></h2><div class="content"><p>The ACF functions work as before. <code>get_field()</code>, <code>have_rows()</code>, <code>update_field()</code>, the ACF add-ons and the revisions use the standard ACF filters.</p></div></div>
+<div class="content">
+<div class="code"><div class="heading"><span class="label">PHP</span><button class="button" type="button" data-copy aria-label="Copy the PHP code">Copy</button></div><pre><code class="language-php">$blocks = get_field('blocks', $post_id);</code></pre></div>
+<p>Because one row holds the full field, the WordPress functions and the Twee functions also return it as an array:</p>
+<div class="code"><div class="heading"><span class="label">PHP</span><button class="button" type="button" data-copy aria-label="Copy the PHP code">Copy</button></div><pre><code class="language-php">$items = get_post_meta($post_id, 'items', true);
+
+foreach ($items as $item) {
+	echo $item['title'];
+}
+
+$items = tw_meta_get('post', $post_id, 'items');</code></pre></div>
+<p>These functions do not format the values. An Image field gives the attachment ID, and a Post Object field gives the post ID. This is frequently the best input for the Twee functions:</p>
+<div class="code"><div class="heading"><span class="label">PHP</span><button class="button" type="button" data-copy aria-label="Copy the PHP code">Copy</button></div><pre><code class="language-php">echo tw_image($item['image'], 'medium');</code></pre></div>
+<p>A Flexible Content field is an array of layouts. Each layout has its name in <code>acf_fc_layout</code>:</p>
+<div class="code"><div class="heading"><span class="label">PHP</span><button class="button" type="button" data-copy aria-label="Copy the PHP code">Copy</button></div><pre><code class="language-php">[
+	[
+		'acf_fc_layout' =&gt; 'media',
+		'contents' =&gt; ['title' =&gt; 'About us', 'tag' =&gt; 'h2', 'text' =&gt; '...'],
+		'image' =&gt; 125,
+		'settings' =&gt; ['background' =&gt; 'light', 'top' =&gt; '1']
+	]
+]</code></pre></div>
+<p class="note">Note: A meta query cannot find a subfield value, because the subfields have no rows of their own. Keep a value that you query in a field at the top level.</p>
+</div>
+</section>
+
+<section class="section" id="convert-the-data">
+<div class="contents"><span class="caption">ACF data storage</span><h2><a href="#convert-the-data">Convert the data</a></h2><div class="content"><p>Twee reads the two formats. Thus, you can activate the theme on a site with ACF data in the default format.</p></div></div>
+<div class="content">
+<div class="table"><table><thead><tr><th>Function</th><th>Use</th></tr></thead><tbody><tr><td><code>tw_acf_compress_meta($type, $id)</code></td><td>Converts the fields of one record to the Twee format.</td></tr><tr><td><code>tw_acf_decompress_meta($type, $id)</code></td><td>Converts the fields of one record back to the default ACF format.</td></tr></tbody></table></div>
+<p><code>$type</code> is <code>post</code>, <code>term</code>, <code>user</code> or <code>comment</code>.</p>
+<p>Twee calls <code>tw_acf_compress_meta()</code> each time you save a post, a term, a user or a comment in WP Admin. Thus, the old records change to the new format as editors work with them.</p>
+<p class="note note_caution">CAUTION: Make a backup of the database before you convert many records in code. The conversion deletes the old metadata rows.</p>
+<p>Before you change to a theme without Twee, convert each record back with <code>tw_acf_decompress_meta()</code>.</p>
+</div>
+</section>
+
+<section class="section" id="app">
+<div class="contents"><span class="caption">Core libraries</span><h2><a href="#app">App</a></h2><div class="content"><p><code>app.php</code> loads files, renders templates, and keeps values for the time of the request.</p></div></div>
+<div class="content">
+<div class="table"><table><thead><tr><th>Function</th><th>Description</th></tr></thead><tbody><tr><td><code>tw_app_include($folder)</code></td><td>Loads the PHP files of a folder.</td></tr><tr><td><code>tw_app_template($name, $data, $folder)</code></td><td>Renders <code>parts/&lt;name&gt;.php</code> and returns the HTML.</td></tr><tr><td><code>tw_app_set($key, $value, $group)</code></td><td>Keeps a value in memory.</td></tr><tr><td><code>tw_app_get($key, $group, $default)</code></td><td>Gets a value from memory.</td></tr><tr><td><code>tw_app_clear($group)</code></td><td>Removes a group of values.</td></tr><tr><td><code>tw_app_database()</code></td><td>Returns the <code>wpdb</code> object.</td></tr><tr><td><code>tw_app_remove_filter($tag, $class, $method, $priority)</code></td><td>Removes a filter that an object method added.</td></tr></tbody></table></div>
+<p><code>tw_app_template()</code> changes the keys of the <code>$data</code> array into variables of the template:</p>
+<div class="code"><div class="heading"><span class="label">PHP</span><button class="button" type="button" data-copy aria-label="Copy the PHP code">Copy</button></div><pre><code class="language-php">echo tw_app_template('post', ['item' =&gt; $post, 'size' =&gt; 'medium']);
+
+echo tw_app_template('filters', ['terms' =&gt; $terms], 'parts/woo');</code></pre></div>
+<p>In <code>parts/post.php</code>, the values are <code>$item</code> and <code>$size</code>.</p>
+<p>The configuration functions are also in this library. Refer to <a href="#constants">Configuration</a>.</p>
+</div>
+</section>
+
+<section class="section" id="asset-loader">
+<div class="contents"><span class="caption">Core libraries</span><h2><a href="#asset-loader">Asset loader</a></h2><div class="content"><p><code>asset.php</code> registers, loads and prints the scripts and styles. Refer to <a href="#assets">Assets</a> for the options.</p></div></div>
+<div class="content">
+<div class="table"><table><thead><tr><th>Function</th><th>Description</th></tr></thead><tbody><tr><td><code>tw_asset_register($assets)</code></td><td>Registers assets.</td></tr><tr><td><code>tw_asset_enqueue($name)</code></td><td>Loads one asset or a list of assets on the current page.</td></tr><tr><td><code>tw_asset_placeholder()</code></td><td>Prints the mark in <code>&lt;head&gt;</code> where the block stylesheets go.</td></tr></tbody></table></div>
+<p>Twee collects the page HTML, finds the <code>_box</code> classes, and puts the stylesheets at the placeholder. Because of this, a template can call <code>tw_asset_enqueue()</code> at any time before the footer.</p>
+</div>
+</section>
+
+<section class="section" id="content">
+<div class="contents"><span class="caption">Core libraries</span><h2><a href="#content">Content</a></h2><div class="content"><p><code>content.php</code> prepares titles, text, links, dates and videos.</p></div></div>
+<div class="content">
+<div class="table"><table><thead><tr><th>Function</th><th>Description</th></tr></thead><tbody><tr><td><code>tw_content_title($object, $length)</code></td><td>The title of a post or a term, with an optional length limit.</td></tr><tr><td><code>tw_content_text($object, $length)</code></td><td>A short text from the excerpt or the content, without tags.</td></tr><tr><td><code>tw_content_strip($text, $length)</code></td><td>Cuts a text at a word boundary.</td></tr><tr><td><code>tw_content_link($link, $class)</code></td><td>The <code>&lt;a&gt;</code> element of an ACF Link field.</td></tr><tr><td><code>tw_content_heading()</code></td><td>The title of the current page, for archives, searches and single pages.</td></tr><tr><td><code>tw_content_phone($string)</code></td><td>A phone number for a <code>tel:</code> link.</td></tr><tr><td><code>tw_content_date($post, $format)</code></td><td>The date of a post.</td></tr><tr><td><code>tw_content_time($post)</code></td><td>The time to read a post.</td></tr><tr><td><code>tw_content_video($video, $args)</code></td><td>The embed code of a YouTube, Vimeo or HTML5 video.</td></tr></tbody></table></div>
+<div class="code"><div class="heading"><span class="label">PHP</span><button class="button" type="button" data-copy aria-label="Copy the PHP code">Copy</button></div><pre><code class="language-php">&lt;div class="date"&gt;&lt;?php echo tw_content_date($item, 'F j, Y'); ?&gt;&lt;/div&gt;
+
+&lt;a href="&lt;?php echo $link; ?&gt;" class="title"&gt;&lt;?php echo tw_content_title($item); ?&gt;&lt;/a&gt;
+
+&lt;?php if ($text = tw_content_text($item, 160)) { ?&gt;
+	&lt;div class="text"&gt;&lt;?php echo $text; ?&gt;&lt;/div&gt;
+&lt;?php } ?&gt;
+
+&lt;?php echo tw_content_link($link, 'button'); ?&gt;</code></pre></div>
+<p><code>tw_content_link()</code> accepts the array of an ACF Link field, with the <code>url</code>, <code>title</code> and <code>target</code> keys.</p>
+<p>The <code>heading</code> block of the UpWeb theme shows a video in the background:</p>
+<div class="code"><div class="heading"><span class="label">PHP</span><button class="button" type="button" data-copy aria-label="Copy the PHP code">Copy</button></div><pre><code class="language-php">$args = [];
+
+if ($image &gt; 0) {
+	$args['poster'] = $image;
+}
+
+$video = tw_content_video($block['video'], $args);</code></pre></div>
+<p><code>tw_content_video()</code> accepts a URL, an attachment ID or an ACF File array. A YouTube or Vimeo player loads when it comes into view.</p>
+</div>
+</section>
+
+<section class="section" id="images">
+<div class="contents"><span class="caption">Core libraries</span><h2><a href="#images">Images</a></h2><div class="content"><p><code>image.php</code> prints images and makes the image sizes. It has two primary features:</p></div></div>
+<div class="content">
+<ul><li><strong>Hidden sizes.</strong> A size with the <code>hidden</code> flag has no file until a template asks for it. Thus, you can have many sizes without many files. Refer to <a href="#image-sizes-why-hidden-sizes">Why hidden sizes</a>.</li><li><strong>Automatic <code>srcset</code> and <code>sizes</code>.</strong> You give the width of the image in the layout at each breakpoint. Twee selects the files for <code>srcset</code>, makes the missing ones, and writes the <code>sizes</code> attribute. The browser then downloads the smallest file that is sharp on its screen.</li></ul>
+<p>This call is for a product card in a grid of three columns. <code>card</code> is a hidden size of 600 x 600 px:</p>
+<div class="code"><div class="heading"><span class="label">PHP</span><button class="button" type="button" data-copy aria-label="Copy the PHP code">Copy</button></div><pre><code class="language-php">echo tw_image($image, 'card', '&lt;div class="image"&gt;', '&lt;/div&gt;', [
+	'sizes' =&gt; ['ts' =&gt; 50, 'ds' =&gt; 33.333, 'dt' =&gt; 3]
+]);</code></pre></div>
+<p>This is the result on the Straps site:</p>
+<div class="code"><div class="heading"><span class="label">HTML</span><button class="button" type="button" data-copy aria-label="Copy the HTML code">Copy</button></div><pre><code class="language-html">&lt;div class="image"&gt;
+	&lt;img src="/wp-content/uploads/cache/thumbs_600x600/136992_seiko-sarb-033-scaled.webp"
+		sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33.333vw, (max-width: 1419px) 33.33vw, (min-width: 1420px) 460px"
+		alt="black and silver round analog watch" loading="lazy" decoding="async" width="600" height="600"
+		srcset="/wp-content/uploads/2026/10/seiko-sarb-033-400x267.jpg 400w, /wp-content/uploads/2026/10/seiko-sarb-033-scaled.jpg 2560w, /wp-content/uploads/cache/thumbs_600x600/136992_seiko-sarb-033-scaled.webp 600w" /&gt;
+&lt;/div&gt;</code></pre></div>
+<p>Twee made the file of the hidden size in <code>uploads/cache/</code>, and it calculated the 460 px width from the page width and the three columns.</p>
+<div class="table"><table><thead><tr><th>Function</th><th>Description</th></tr></thead><tbody><tr><td><code>tw_image($image, $size, $before, $after, $attributes)</code></td><td>The <code>&lt;img&gt;</code> element, with <code>width</code>, <code>height</code>, <code>alt</code>, <code>srcset</code> and <code>sizes</code>.</td></tr><tr><td><code>tw_image_link($image, $size)</code></td><td>The URL of an image size.</td></tr><tr><td><code>tw_image_attribute($image, $size, $property)</code></td><td>A <code>style</code> attribute with the image URL in a custom property.</td></tr><tr><td><code>tw_image_sizes($sizes)</code></td><td>Registers image sizes, or returns them.</td></tr><tr><td><code>tw_image_resize($url, $size)</code></td><td>Makes a size of an image URL and returns the new URL.</td></tr><tr><td><code>tw_image_preview($video_url)</code></td><td>The poster image of a YouTube or Vimeo video.</td></tr><tr><td><code>tw_image_clear($image_id)</code></td><td>Deletes the generated sizes of an image.</td></tr></tbody></table></div>
+<p><code>$image</code> is an attachment ID, an ACF Image array, or a post. For a post, Twee uses the post thumbnail. <code>$size</code> is a size name or a <code>[width, height, crop]</code> array.</p>
+<div class="code"><div class="heading"><span class="label">PHP</span><button class="button" type="button" data-copy aria-label="Copy the PHP code">Copy</button></div><pre><code class="language-php">// blocks/media.php: an image in a wrapper
+echo tw_image($block['image'], 'medium', '&lt;div class="image"&gt;', '&lt;/div&gt;');
+
+// parts/post.php: the thumbnail of a post in a link
+echo tw_image($item, 'thumbnail', '', '', [
+	'link' =&gt; get_permalink($item),
+	'link_class' =&gt; 'image',
+	'sizes' =&gt; ['ts' =&gt; 50, 'ds' =&gt; 33.333, 'dt' =&gt; 3]
+]);
+
+// blocks/hero.php: a hidden size for the background
+echo tw_image($image, 'hero', '&lt;div class="background desktop"&gt;', '&lt;/div&gt;', [
+	'alt' =&gt; $title,
+	'sizes' =&gt; ['dt' =&gt; '100vw']
+]);
+
+// The URL of a size, for the poster of a video
+$poster = tw_image_link($image, 'hero');</code></pre></div>
+<div class="table"><table><thead><tr><th>Attribute</th><th>Description</th></tr></thead><tbody><tr><td><code>link</code>, <code>link_class</code>, <code>link_target</code>, <code>link_title</code></td><td>Puts the image in a link.</td></tr><tr><td><code>before</code>, <code>after</code></td><td>HTML before and after the image, in the link.</td></tr><tr><td><code>alt</code>, <code>class</code>, <code>style</code>, <code>width</code>, <code>height</code></td><td>The attributes of the <code>&lt;img&gt;</code> element.</td></tr><tr><td><code>loading</code>, <code>decoding</code></td><td>The default is lazy load. Use <code>eager</code> for the first image of a page.</td></tr><tr><td><code>sizes</code></td><td>The width of the image at each breakpoint. Twee makes <code>srcset</code> and <code>sizes</code> from it.</td></tr><tr><td><code>cards_width</code>, <code>cards_gap</code>, <code>cards_padding</code></td><td>The grid width, the grid gap and the card padding, if they are not the theme defaults.</td></tr></tbody></table></div>
+<p>The keys of <code>sizes</code> are breakpoints: <code>ps</code> (420 px), <code>pl</code> (480 px), <code>ts</code> (640 px), <code>tl</code> (768 px), <code>ds</code> (1024 px), <code>dl</code> and <code>dt</code> (the desktop). A value has one of these formats:</p>
+<div class="table"><table><thead><tr><th>Value</th><th>Description</th></tr></thead><tbody><tr><td>1 to 12</td><td>The number of columns in the grid.</td></tr><tr><td>13 to 100</td><td>The percentage of the screen width.</td></tr><tr><td>More than 100</td><td>The width in pixels.</td></tr><tr><td><code>'300px'</code>, <code>'50vw'</code>, <code>'50%'</code></td><td>A width with a unit.</td></tr></tbody></table></div>
+<div class="code"><div class="heading"><span class="label">PHP</span><button class="button" type="button" data-copy aria-label="Copy the PHP code">Copy</button></div><pre><code class="language-php">echo tw_image($item, 'thumbnail', '&lt;div class="image"&gt;', '&lt;/div&gt;', [
+	'sizes' =&gt; ['tl' =&gt; 100, 'dt' =&gt; 650]
+]);</code></pre></div>
+<p>This image of a case in the UpWeb theme is the full screen width up to 768 px. On wider screens, it is 650 px wide.</p>
+<p><code>tw_image_attribute()</code> is for icons and backgrounds:</p>
+<div class="code"><div class="heading"><span class="label">PHP</span><button class="button" type="button" data-copy aria-label="Copy the PHP code">Copy</button></div><pre><code class="language-php">&lt;div class="icon"&lt;?php echo tw_image_attribute($item['icon'], 'full'); ?&gt;&gt;&lt;/div&gt;
+
+&lt;div class="background"&lt;?php echo tw_image_attribute($block['image'], 'large', 'background-image'); ?&gt;&gt;&lt;/div&gt;</code></pre></div>
+<p>Twee also accepts SVG uploads, converts images with the popular optimization plugins, and makes a hidden size on the first request.</p>
+</div>
+</section>
+
+<section class="section" id="metadata">
+<div class="contents"><span class="caption">Core libraries</span><h2><a href="#metadata">Metadata</a></h2><div class="content"><p><code>meta.php</code> is a fast metadata API for posts, terms, users and comments.</p></div></div>
+<div class="content">
+<div class="table"><table><thead><tr><th>Function</th><th>Description</th></tr></thead><tbody><tr><td><code>tw_meta($type, $key)</code></td><td>All values of one key, as an <code>ID =&gt; value</code> array.</td></tr><tr><td><code>tw_meta_get($type, $id, $key)</code></td><td>One value of one record.</td></tr><tr><td><code>tw_meta_update($type, $id, $key, $value)</code></td><td>Changes a value, or adds it.</td></tr><tr><td><code>tw_meta_delete($type, $id, $key)</code></td><td>Deletes a value.</td></tr></tbody></table></div>
+<p><code>$type</code> is <code>post</code>, <code>term</code>, <code>user</code> or <code>comment</code>.</p>
+<p><code>tw_meta()</code> reads all values of a key with one query, and it keeps them in the object cache.</p>
+<p>The cache holds the values in batches of 1,024 records. Thus, one cache entry is never too large, and a change to one record writes only its batch again. <code>tw_meta_get()</code> finds the batch of a record with a binary search, and it loads only that batch.</p>
+<p>Use <code>tw_meta()</code> in a list:</p>
+<div class="code"><div class="heading"><span class="label">PHP</span><button class="button" type="button" data-copy aria-label="Copy the PHP code">Copy</button></div><pre><code class="language-php">// parts/card.php: the images and the icons of all terms
+$meta = [];
+$keys = ['image', 'icon', 'title', 'thumbnail_id'];
+
+foreach ($keys as $key) {
+	$metadata = tw_meta('term', $key);
+	if (!empty($metadata[$term-&gt;term_id])) {
+		$meta[$key] = $metadata[$term-&gt;term_id];
+	}
+}</code></pre></div>
+<p>A card can use this code in a list of 100 terms. The site makes one query for each key, not one for each term.</p>
+<p><code>tw_meta_get()</code> reads one value. <code>parts/header.php</code> uses it for the settings of the current page:</p>
+<div class="code"><div class="heading"><span class="label">PHP</span><button class="button" type="button" data-copy aria-label="Copy the PHP code">Copy</button></div><pre><code class="language-php">$object = get_queried_object();
+
+if ($object instanceof WP_Post) {
+	$is_transparent = (bool) tw_meta_get('post', $object-&gt;ID, 'is_transparent');
+} elseif ($object instanceof WP_Term) {
+	$is_transparent = (bool) tw_meta_get('term', $object-&gt;term_id, 'is_transparent');
+}
+
+$image = (int) tw_meta_get('post', $post-&gt;ID, '_thumbnail_id');</code></pre></div>
+<h3 id="metadata-write-metadata">Write metadata</h3>
+<p><code>tw_meta_update()</code> and <code>tw_meta_delete()</code> replace <code>update_metadata()</code> and <code>delete_metadata()</code>:</p>
+<div class="code"><div class="heading"><span class="label">PHP</span><button class="button" type="button" data-copy aria-label="Copy the PHP code">Copy</button></div><pre><code class="language-php">tw_meta_update('post', $post['ID'], 'video_link', sanitize_text_field(wp_unslash($attachment['video_link'])));</code></pre></div>
+<ul><li>The function compares the new value with the value in the cache. When they are the same, it makes no query.</li><li>It writes one row. It also removes duplicate rows of the same key.</li><li>It changes only the batch of the record in the cache of Twee, and it deletes the metadata cache of WordPress for that record. The other cached data stays.</li><li>It returns <code>true</code> only when the database changed.</li></ul>
+<p>Give the value without slashes. This is different from <code>update_metadata()</code>.</p>
+<p>Twee uses these functions to save the ACF fields. Thus, a save of a page writes only the fields that changed.</p>
+<p>Pass <code>true</code> as the third parameter of <code>tw_meta()</code> to unserialize arrays.</p>
+</div>
+</section>
+
+<section class="section" id="posts">
+<div class="contents"><span class="caption">Core libraries</span><h2><a href="#posts">Posts</a></h2><div class="content"><p><code>post.php</code> reads post data and post terms in bulk.</p></div></div>
+<div class="content">
+<div class="table"><table><thead><tr><th>Function</th><th>Description</th></tr></thead><tbody><tr><td><code>tw_post_data($type, $key, $fields)</code></td><td>The posts of a type as a <code>key =&gt; field</code> array.</td></tr><tr><td><code>tw_post_terms($taxonomy)</code></td><td>The term IDs of each post, as a <code>post ID =&gt; [term IDs]</code> array.</td></tr><tr><td><code>tw_post_get_terms($post_id, $taxonomy)</code></td><td>The term IDs of one post.</td></tr><tr><td><code>tw_post_set_terms($post_id, $term_ids, $taxonomy, $append)</code></td><td>Sets the terms of a post directly in the database.</td></tr><tr><td><code>tw_post_recount_terms($taxonomy, $term_ids)</code></td><td>Counts the published posts of the terms again.</td></tr><tr><td><code>tw_post_term_thread($post_id, $taxonomy)</code></td><td>The terms of a post with their ancestors.</td></tr><tr><td><code>tw_post_taxonomy($post)</code></td><td>The primary taxonomy of a post.</td></tr><tr><td><code>tw_post_query($type, $block)</code></td><td>The <code>WP_Query</code> arguments for a post list block.</td></tr></tbody></table></div>
+<div class="code"><div class="heading"><span class="label">PHP</span><button class="button" type="button" data-copy aria-label="Copy the PHP code">Copy</button></div><pre><code class="language-php">// ID =&gt; title of all products
+$product_map = tw_post_data('product', 'ID', 'post_title');
+
+// ID =&gt; parent ID of all attachments
+$parent_map = tw_post_data('attachment', 'ID', 'post_parent');
+
+// The IDs of all products
+$products = tw_post_data('product', 'ID', '');
+
+// post ID =&gt; [term IDs], for all posts of a taxonomy
+$term_map = tw_post_terms('service_category');</code></pre></div>
+<p>Refer to <a href="#taxonomies-a-term-in-the-url-of-a-post">A term in the URL of a post</a> for these functions in a filter.</p>
+<h3 id="posts-write-the-terms-of-a-post">Write the terms of a post</h3>
+<p><code>tw_post_set_terms()</code> replaces <code>wp_set_object_terms()</code> in an import, a sync or a bulk edit. The bulk edit of products in the Straps shop uses it:</p>
+<div class="code"><div class="heading"><span class="label">PHP</span><button class="button" type="button" data-copy aria-label="Copy the PHP code">Copy</button></div><pre><code class="language-php">if ($action == 'add') {
+	if ($terms) {
+		tw_post_set_terms($product_id, $terms, $key, true);
+	}
+} elseif ($action == 'replace') {
+	tw_post_set_terms($product_id, $terms, $key, false);
+}</code></pre></div>
+<div class="table"><table><thead><tr><th>Parameter</th><th>Description</th></tr></thead><tbody><tr><td><code>$post_id</code></td><td>The post.</td></tr><tr><td><code>$term_ids</code></td><td>The term IDs. The function ignores the terms of a different taxonomy.</td></tr><tr><td><code>$taxonomy</code></td><td>The taxonomy.</td></tr><tr><td><code>$append</code></td><td><code>true</code> adds the terms. <code>false</code> replaces the terms of the post.</td></tr></tbody></table></div>
+<p>The function returns <code>true</code> when the terms changed. It is fast for these reasons:</p>
+<ul><li>It reads the current terms from the cached map of <code>tw_post_terms()</code>, not from the database.</li><li>When the terms are the same, it stops. It makes no query.</li><li>It changes only the rows that are different, with one <code>DELETE</code> query and one <code>INSERT</code> query.</li><li>It does not count the posts of the terms after each post. With the Action Scheduler, one background task counts the full taxonomy two minutes later. Without it, the function counts only the changed terms.</li><li>It changes its cached map, so the next call does not read the database.</li><li>It calls the <code>set_object_terms</code> action, so plugins see the change.</li></ul>
+<p><code>tw_post_recount_terms($taxonomy, $term_ids, $defer)</code> counts the published posts of the terms. With no term IDs, it counts all terms of the taxonomy.</p>
+<p>Refer to <a href="#performance">Performance</a> for the difference from <code>wp_set_object_terms()</code>.</p>
+<h3 id="posts-automatic-cache-updates">Automatic cache updates</h3>
+<p>Twee listens to the WordPress actions, and clears only the cache groups that a change affects:</p>
+<div class="table"><table><thead><tr><th>Change</th><th>Cleared data</th></tr></thead><tbody><tr><td>A post is saved or deleted, or its status changes</td><td>The post data of that post type.</td></tr><tr><td>The terms of a post change</td><td>The term maps of that taxonomy.</td></tr><tr><td>A term is added, changed or deleted</td><td>The term data, links and trees of that taxonomy.</td></tr></tbody></table></div>
+<p>Thus, you do not clear a cache in your code.</p>
+</div>
+</section>
+
+<section class="section" id="terms">
+<div class="contents"><span class="caption">Core libraries</span><h2><a href="#terms">Terms</a></h2><div class="content"><p><code>term.php</code> reads terms in bulk and builds term trees.</p></div></div>
+<div class="content">
+<div class="table"><table><thead><tr><th>Function</th><th>Description</th></tr></thead><tbody><tr><td><code>tw_term_data($key, $field, $taxonomy)</code></td><td>The terms of a taxonomy as a <code>key =&gt; field</code> array.</td></tr><tr><td><code>tw_term_taxonomies($taxonomy)</code></td><td>The terms in groups by taxonomy.</td></tr><tr><td><code>tw_term_link($term_id, $taxonomy)</code></td><td>The URL of a term, without a <code>WP_Term</code> object.</td></tr><tr><td><code>tw_term_links($post, $taxonomy, $class)</code></td><td>The terms of a post as links.</td></tr><tr><td><code>tw_term_parents($taxonomy)</code></td><td>The parent of each term, as a <code>term ID =&gt; parent ID</code> array.</td></tr><tr><td><code>tw_term_ancestors($term_id, $taxonomy)</code></td><td>A term and all its parents.</td></tr><tr><td><code>tw_term_children($term_id, $taxonomy)</code></td><td>All terms below a term.</td></tr><tr><td><code>tw_term_order($field, $taxonomy)</code></td><td>The terms in the order of a metadata key.</td></tr><tr><td><code>tw_term_posts($taxonomy, $type, $status)</code></td><td>The post IDs of each term.</td></tr><tr><td><code>tw_term_tree($taxonomy, $flatten)</code></td><td>The term tree, or a flat list with the depth of each term.</td></tr></tbody></table></div>
+<div class="code"><div class="heading"><span class="label">PHP</span><button class="button" type="button" data-copy aria-label="Copy the PHP code">Copy</button></div><pre><code class="language-php">// term_id =&gt; slug
+$slug_map = tw_term_data('term_id', 'slug', 'service_category');
+
+// slug =&gt; parent ID
+$parent_map = tw_term_data('slug', 'parent', 'product_cat');
+
+// parent ID =&gt; [child term IDs]
+$children_map = tw_term_children(0, 'product_cat');
+
+// The category of a post as a link, in includes/widgets/Posts.php
+if ($links = tw_term_links($item-&gt;ID, 'category')) {
+	echo reset($links);
+}</code></pre></div>
+<p><code>tw_term_tree()</code> with <code>$flatten</code> set to <code>true</code> gives a list for a <code>&lt;select&gt;</code> element or a filter. Each element has the <code>id</code>, <code>name</code>, <code>parent</code> and <code>depth</code> keys:</p>
+<div class="code"><div class="heading"><span class="label">PHP</span><button class="button" type="button" data-copy aria-label="Copy the PHP code">Copy</button></div><pre><code class="language-php">$term_list = tw_term_tree('product_cat', true);
+
+foreach ($term_list as $term) {
+	echo '&lt;option value="' . $term['id'] . '"&gt;' . str_repeat('— ', $term['depth']) . esc_html($term['name']) . '&lt;/option&gt;';
+}</code></pre></div>
+<p>Twee clears these caches when a term or a post changes.</p>
+</div>
+</section>
+
+<section class="section" id="logger">
+<div class="contents"><span class="caption">Core libraries</span><h2><a href="#logger">Logger</a></h2><div class="content"><p><code>logger.php</code> writes log files to <code>uploads/cache/logs/</code>. A file holds the messages of one scope and one type.</p></div></div>
+<div class="content">
+<div class="table"><table><thead><tr><th>Function</th><th>Description</th></tr></thead><tbody><tr><td><code>tw_logger_info($message, $scope)</code></td><td>Writes a message.</td></tr><tr><td><code>tw_logger_error($message, $scope)</code></td><td>Writes an error.</td></tr><tr><td><code>tw_logger_read($type, $scope)</code></td><td>Returns the messages of a log file.</td></tr></tbody></table></div>
+<div class="code"><div class="heading"><span class="label">PHP</span><button class="button" type="button" data-copy aria-label="Copy the PHP code">Copy</button></div><pre><code class="language-php">// includes/theme/images.php
+tw_logger_error('Failed to compress an image. Error: ' . $exception-&gt;getMessage());
+
+// A log of its own for the product feed
+tw_logger_error('RESCHEDULING FEED SYNC EVENT', 'feed');</code></pre></div>
+<p>The first call writes to <code>twee_log_theme_error.log</code>, and the second call writes to <code>twee_log_feed_error.log</code>.</p>
+</div>
+</section>
+
+<section class="section" id="widgets">
+<div class="contents"><span class="caption">Core libraries</span><h2><a href="#widgets">Widgets</a></h2><div class="content"><p><code>widget.php</code> has the <code>\Twee\Widget</code> class, which extends <a href="https://developer.wordpress.org/reference/classes/wp_widget/">WP_Widget</a>. A widget declares its fields in the <code>$fields</code> array. The class makes the form in WP Admin and saves the values.</p></div></div>
+<div class="content">
+<p>This is <code>includes/widgets/Posts.php</code> of the starter theme, without its query code:</p>
+<div class="code"><div class="heading"><span class="label">PHP</span><button class="button" type="button" data-copy aria-label="Copy the PHP code">Copy</button></div><pre><code class="language-php">&lt;?php
+
+namespace Twee\widgets;
+
+class Posts extends \Twee\Widget {
+
+	public array $fields = [
+		'title' =&gt; [
+			'name' =&gt; 'Title',
+			'value' =&gt; 'Recent Posts',
+			'type' =&gt; 'text',
+			'filter' =&gt; 'widget_title'
+		],
+		'number' =&gt; [
+			'name' =&gt; 'Number',
+			'value' =&gt; 5,
+			'type' =&gt; 'number'
+		],
+		'sort' =&gt; [
+			'name' =&gt; 'Order',
+			'value' =&gt; 0,
+			'values' =&gt; [
+				0 =&gt; 'Date',
+				1 =&gt; 'Random'
+			],
+			'type' =&gt; 'select'
+		]
+	];
+
+	public function __construct()
+	{
+		parent::__construct(get_class($this), 'Custom Posts', ['description' =&gt; 'Widget with posts']);
+	}
+
+	public function widget($args, $instance): void
+	{
+		$instance = $this-&gt;fields_load($instance, false);
+
+		echo $args['before_widget'] ?? '';
+
+		if ($instance['title']) {
+			echo $args['before_title'] . $instance['title'] . $args['after_title'];
+		}
+
+		$items = get_posts([
+			'post_status' =&gt; 'publish',
+			'post_type' =&gt; 'post',
+			'numberposts' =&gt; $instance['number']
+		]);
+
+		foreach ($items as $item) {
+			echo tw_image($item, 'thumbnail', '', '', ['link' =&gt; 'url', 'link_class' =&gt; 'image']);
+		}
+
+		echo $args['after_widget'] ?? '';
+	}
+
+}</code></pre></div>
+<div class="table"><table><thead><tr><th>Key of a field</th><th>Description</th></tr></thead><tbody><tr><td><code>name</code></td><td>The label in the form.</td></tr><tr><td><code>value</code></td><td>The default value.</td></tr><tr><td><code>type</code></td><td><code>text</code>, <code>number</code>, <code>textarea</code>, <code>select</code>, <code>radio</code> or <code>checkbox</code>.</td></tr><tr><td><code>values</code></td><td>The choices of a <code>select</code> field.</td></tr><tr><td><code>filter</code></td><td>A WordPress filter for the value, such as <code>widget_title</code>.</td></tr></tbody></table></div>
+<p><code>fields_load()</code> returns the saved values with the defaults for the fields that have no value.</p>
+<p>Register the widget in <code>functions.php</code> with <code>tw_app_widget('Posts');</code>.</p>
+</div>
+</section>
+
+<section class="section" id="breadcrumbs">
+<div class="contents"><span class="caption">Theme libraries</span><h2><a href="#breadcrumbs">Breadcrumbs</a></h2><div class="content"><p><code>tw_breadcrumbs()</code> returns the breadcrumb navigation of the current page. The Straps theme prints it below the header, in <code>parts/header.php</code>:</p></div></div>
+<div class="content">
+<div class="code"><div class="heading"><span class="label">PHP</span><button class="button" type="button" data-copy aria-label="Copy the PHP code">Copy</button></div><pre><code class="language-php">&lt;?php echo tw_breadcrumbs(' &lt;b&gt;&lt;/b&gt; ', '&lt;nav class="breadcrumbs_box"&gt;&lt;div class="fixed"&gt;', '&lt;/div&gt;&lt;/nav&gt;'); ?&gt;</code></pre></div>
+<div class="table"><table><thead><tr><th>Parameter</th><th>Default</th><th>Description</th></tr></thead><tbody><tr><td><code>$separator</code></td><td><code>''</code></td><td>The HTML between the links.</td></tr><tr><td><code>$before</code>, <code>$after</code></td><td>A <code>&lt;nav class="breadcrumbs_box"&gt;</code> element with <code>.fixed</code></td><td>The HTML around the links.</td></tr><tr><td><code>$query</code></td><td>The main query</td><td>A different <code>WP_Query</code> object.</td></tr><tr><td><code>$current</code></td><td><code>true</code></td><td><code>false</code> removes the current page from the end.</td></tr></tbody></table></div>
+<p>The links come from the page type:</p>
+<ul><li>A post shows its post type and its terms with their parents. With Yoast SEO or Rank Math, Twee uses the primary term.</li><li>A term shows its parents.</li><li>A Link field with the <code>link_&lt;post type&gt;</code> name on the <strong>Theme Settings</strong> page adds a link before the posts and terms of that post type. Use it when a page with blocks is the archive of the post type.</li></ul>
+<p><code>tw_breadcrumbs_list()</code> returns the links as an array of <code>link</code> and <code>title</code>, for a custom layout.</p>
+<p>Twee also prints the <code>BreadcrumbList</code> schema of the page. Refer to <a href="#structured-data">Structured data</a>.</p>
+</div>
+</section>
+
+<section class="section" id="pagination">
+<div class="contents"><span class="caption">Theme libraries</span><h2><a href="#pagination">Pagination</a></h2><div class="content"><p><code>tw_pagination()</code> returns the page links of a query in a <code>.pagination_box</code> element.</p></div></div>
+<div class="content">
+<div class="code"><div class="heading"><span class="label">PHP</span><button class="button" type="button" data-copy aria-label="Copy the PHP code">Copy</button></div><pre><code class="language-php">echo tw_pagination();
+
+echo tw_pagination(['number' =&gt; 5, 'prev' =&gt; 'Previous', 'next' =&gt; 'Next'], $query);</code></pre></div>
+<div class="table"><table><thead><tr><th>Argument</th><th>Default</th><th>Description</th></tr></thead><tbody><tr><td><code>number</code></td><td><code>10</code></td><td>The number of page links.</td></tr><tr><td><code>prev</code>, <code>next</code></td><td><code>''</code></td><td>The text of the links to the previous page and the next page.</td></tr><tr><td><code>first</code>, <code>last</code></td><td><code>false</code></td><td>The text of the links to the first page and the last page.</td></tr><tr><td><code>type</code></td><td><code>posts</code></td><td><code>posts</code> or <code>comments</code>.</td></tr><tr><td><code>before</code>, <code>after</code></td><td></td><td>The HTML around the links.</td></tr></tbody></table></div>
+</div>
+</section>
+
+<section class="section" id="loader">
+<div class="contents"><span class="caption">Theme libraries</span><h2><a href="#loader">Loader</a></h2><div class="content"><p>The loader adds posts to a list without a page load. Print the button after the items of the list:</p></div></div>
+<div class="content">
+<div class="code"><div class="heading"><span class="label">PHP</span><button class="button" type="button" data-copy aria-label="Copy the PHP code">Copy</button></div><pre><code class="language-php">&lt;section class="posts_box"&gt;
+	&lt;div class="fixed"&gt;
+		&lt;div class="items items_3"&gt;
+			&lt;?php foreach ($query-&gt;posts as $item) { ?&gt;
+				&lt;?php echo tw_app_template('post', ['item' =&gt; $item]); ?&gt;
+			&lt;?php } ?&gt;
+		&lt;/div&gt;
+		&lt;?php tw_loader_button('.posts_box', 'post', $query); ?&gt;
+	&lt;/div&gt;
+&lt;/section&gt;</code></pre></div>
+<div class="table"><table><thead><tr><th>Parameter</th><th>Description</th></tr></thead><tbody><tr><td><code>$wrapper</code></td><td>The selector of the section with the <code>.items</code> element.</td></tr><tr><td><code>$template</code></td><td>The template in <code>parts/</code> that renders one post.</td></tr><tr><td><code>$query</code></td><td>The <code>WP_Query</code> object. The default is the main query.</td></tr><tr><td><code>$number</code></td><td>The number of posts for each request.</td></tr><tr><td><code>$data</code></td><td>More variables for the template.</td></tr></tbody></table></div>
+<p><code>tw_loader_pagination()</code> shows page links in place of the button. The loader then replaces the items with the selected page.</p>
+<p>Twee signs the query parameters. Thus, a visitor cannot change the query. The section gets the <code>loaded</code> event after each request.</p>
+</div>
+</section>
+
+<section class="section" id="structured-data">
+<div class="contents"><span class="caption">Theme libraries</span><h2><a href="#structured-data">Structured data</a></h2><div class="content"><p>Structured data tells a search engine what a page shows. Twee prints it in the <a href="https://json-ld.org/">JSON-LD</a> format, which Google recommends. Refer to the <a href="https://developers.google.com/search/docs/appearance/structured-data/intro-structured-data">Google documentation</a> for the supported types.</p></div></div>
+<div class="content">
+<h3 id="structured-data-breadcrumbs">Breadcrumbs</h3>
+<p>Twee prints the <a href="https://schema.org/BreadcrumbList">BreadcrumbList</a> schema in <code>&lt;head&gt;</code> on each page that has two or more breadcrumb links. No code is necessary. The schema uses the links of <code>tw_breadcrumbs_list()</code>, also when the page does not show the breadcrumbs.</p>
+<div class="code"><div class="heading"><span class="label">HTML</span><button class="button" type="button" data-copy aria-label="Copy the HTML code">Copy</button></div><pre><code class="language-html">&lt;script type="application/ld+json"&gt;
+{
+    "@context": "http://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+        {
+            "@type": "ListItem",
+            "position": 1,
+            "item": {
+                "@id": "https://example.com/",
+                "name": "Home"
+            }
+        },
+        {
+            "@type": "ListItem",
+            "position": 2,
+            "item": {
+                "@id": "https://example.com/services/",
+                "name": "Services"
+            }
+        }
+    ]
+}
+&lt;/script&gt;</code></pre></div>
+<h3 id="structured-data-schemas-of-a-block">Schemas of a block</h3>
+<p><code>tw_microdata_add($schema)</code> adds a schema from a block or a template. Twee collects the schemas and prints them before <code>&lt;/body&gt;</code>, each in its own <code>&lt;script type="application/ld+json"&gt;</code> element.</p>
+<p>The <code>faq</code> block collects its questions while it prints them, and then it adds the <a href="https://schema.org/FAQPage">FAQPage</a> schema:</p>
+<div class="code"><div class="heading"><span class="label">PHP</span><button class="button" type="button" data-copy aria-label="Copy the PHP code">Copy</button></div><pre><code class="language-php">&lt;?php
+
+$questions = [];
+
+?&gt;
+&lt;section &lt;?php echo tw_block_attributes('faq_box', $block); ?&gt;&gt;
+	&lt;div class="fixed"&gt;
+		&lt;?php echo tw_block_contents($block); ?&gt;
+		&lt;?php if (!empty($block['items'])) { ?&gt;
+			&lt;div class="items"&gt;
+				&lt;?php foreach ($block['items'] as $item) { ?&gt;
+					&lt;div class="item"&gt;
+						&lt;div class="heading"&gt;
+							&lt;h3&gt;&lt;?php echo $item['title']; ?&gt;&lt;/h3&gt;
+							&lt;button class="toggle" type="button" aria-label="&lt;?php esc_attr_e('Toggle Question', 'twee'); ?&gt;"&gt;&lt;/button&gt;
+						&lt;/div&gt;
+						&lt;div class="content"&gt;
+							&lt;?php echo $item['text']; ?&gt;
+						&lt;/div&gt;
+					&lt;/div&gt;
+					&lt;?php
+					$questions[] = [
+						'@type' =&gt; 'Question',
+						'name' =&gt; $item['title'],
+						'acceptedAnswer' =&gt; [
+							'@type' =&gt; 'Answer',
+							'text' =&gt; $item['text']
+						]
+					];
+					?&gt;
+				&lt;?php } ?&gt;
+			&lt;/div&gt;
+		&lt;?php } ?&gt;
+	&lt;/div&gt;
+&lt;/section&gt;
+&lt;?php
+
+if ($questions) {
+	tw_microdata_add([
+		'@context' =&gt; 'https://schema.org',
+		'@type' =&gt; 'FAQPage',
+		'mainEntity' =&gt; $questions
+	]);
+}</code></pre></div>
+<p>These rules apply:</p>
+<ul><li>A schema must have the <code>@type</code> key. Twee ignores a schema without it.</li><li>A page has one schema of each type. A second schema of the same type replaces the first.</li><li><code>FAQPage</code> is the exception, because a page can have only one. When a page has two FAQ blocks, Twee puts all their questions in one schema.</li><li>Twee prints the array as it is. Use the property names of <a href="https://schema.org/docs/schemas.html">schema.org</a>.</li></ul>
+<p>To examine the result, use the <a href="https://search.google.com/test/rich-results">Rich Results Test</a> of Google.</p>
+</div>
+</section>
+
+<section class="section" id="site-hooks">
+<div class="contents"><span class="caption">Theme libraries</span><h2><a href="#site-hooks">Site hooks</a></h2><div class="content"><p>Put the small hooks and filters of a site in <code>includes/theme/custom.php</code>. The UpWeb theme adds the excerpt to pages there, and prints the code from the <strong>Theme Settings</strong> page:</p></div></div>
+<div class="content">
+<div class="code"><div class="heading"><span class="label">PHP</span><button class="button" type="button" data-copy aria-label="Copy the PHP code">Copy</button></div><pre><code class="language-php">add_post_type_support('page', 'excerpt');
+
+add_action('wp_head', function() {
+	echo get_option('options_code_head', '');
+});
+
+add_action('wp_body_open', function() {
+	echo get_option('options_code_body_1', '');
+});</code></pre></div>
+<p>For a larger feature, create a new file with a one-word name in <code>includes/theme/</code>, and start each function with <code>tw_&lt;name&gt;_</code>. The UpWeb theme has <code>branding.php</code> and <code>seo.php</code>. Twee loads a new file automatically.</p>
+</div>
+</section>
+
+<section class="section" id="build-the-assets">
+<div class="contents"><span class="caption">Build</span><h2><a href="#build-the-assets">Build the assets</a></h2><div class="content"><p>Run the commands in the <code>assets/</code> folder of the theme.</p></div></div>
+<div class="content">
+<div class="table"><table><thead><tr><th>Command</th><th>Action</th></tr></thead><tbody><tr><td><code>npm run watch</code></td><td>Builds the styles and scripts again after each file change.</td></tr><tr><td><code>npm run build</code></td><td>Builds all styles and scripts, and <code>build/properties.css</code>.</td></tr><tr><td><code>npm run theme</code></td><td>Builds <code>build/base.css</code> and <code>build/other.css</code>.</td></tr><tr><td><code>npm run blocks</code></td><td>Builds one stylesheet for each block in <code>build/blocks/</code>.</td></tr><tr><td><code>npm run woo</code></td><td>Builds <code>build/woo.css</code>.</td></tr><tr><td><code>npm run plugins</code></td><td>Builds a <code>.css</code> file for each <code>.scss</code> file in <code>plugins/</code>.</td></tr><tr><td><code>npm run scripts</code></td><td>Puts <code>scripts/*.js</code> into <code>build/scripts.js</code>.</td></tr><tr><td><code>npm run svgo</code></td><td>Makes the SVG icons in <code>images/</code> smaller.</td></tr></tbody></table></div>
+<p>Commit the generated files in <code>assets/build/</code>. Then the server needs no build step.</p>
+</div>
+</section>
+
+<section class="section" id="woocommerce">
+<div class="contents"><span class="caption">Build</span><h2><a href="#woocommerce">WooCommerce</a></h2><div class="content"><p>A shop adds three parts to the theme:</p></div></div>
+<div class="content">
+<ul><li><code>includes/woo/</code> with the shop libraries, and a <code>tw_app_include(TW_INC . 'woo');</code> line in <code>functions.php</code>.</li><li><code>woocommerce/</code> with the template overrides.</li><li><code>assets/styles/woo.scss</code>, a <code>woo</code> asset in <code>functions.php</code>, and the <code>npm run woo</code> command.</li></ul>
+<p>Declare the WooCommerce support in <code>tw_app_features()</code>:</p>
+<div class="code"><div class="heading"><span class="label">PHP</span><button class="button" type="button" data-copy aria-label="Copy the PHP code">Copy</button></div><pre><code class="language-php">tw_app_features([
+	'title-tag',
+	'post-thumbnails',
+	'woocommerce'
+]);</code></pre></div>
+</div>
+</section>
+
+			</main>
+		</div>
+	</div>
+
+	<footer class="footer_box is_dark">
+		<div class="fixed">
+			<div class="content">
+				<p>Twee is MIT licensed. Made by Andrii Toniievych.</p>
+				<p>See also <a href="https://twistedandy.github.io/better-carousel/">Better Carousel</a>, <a href="https://twistedandy.github.io/bigger-picture/">Bigger Picture</a> and <a href="https://github.com/TwistedAndy/twee-cache">Twee Cache</a> from the same author.</p>
+			</div>
+		</div>
+	</footer>
+
+	<script src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/components/prism-core.min.js" integrity="sha384-zLRFO4dwowZvh8kzutOb5AWhH7f39HeJp+N7PtHF1SQtTBnifRx0AtmvTYs3F4YV" crossorigin="anonymous" defer data-manual></script>
+	<script src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/components/prism-markup.min.js" integrity="sha384-HkMr0bZB9kBW4iVtXn6nd35kO/L/dQtkkUBkL9swzTEDMdIe5ExJChVDSnC79aNA" crossorigin="anonymous" defer></script>
+	<script src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/components/prism-css.min.js" integrity="sha384-0mV13Neu0xhJFylI+HV43C+XiR13bGSeL7D0/7e6hK7sJgvyvK6HVjeQwmvXTstY" crossorigin="anonymous" defer></script>
+	<script src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/components/prism-clike.min.js" integrity="sha384-7LHwxHIDSHTBleLmgDWZbC/IMJsfYfFVOihKhvsrxYW4j47YQcRwZja4ToFE3bA8" crossorigin="anonymous" defer></script>
+	<script src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/components/prism-javascript.min.js" integrity="sha384-D44bgYYKvaiDh4cOGlj1dbSDpSctn2FSUj118HZGmZEShZcO2v//Q5vvhNy206pp" crossorigin="anonymous" defer></script>
+	<script src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/components/prism-markup-templating.min.js" integrity="sha384-LMCbF6eKAywctm2tlnguxYpyYDf0/Z3ecx60ugk8J/pydfawrC24sn2gumP8MWBN" crossorigin="anonymous" defer></script>
+	<script src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/components/prism-php.min.js" integrity="sha384-+grZ1BKjM0uVvu5qwWIjfNJct1eZpnnIv7QAo1Qva9uEWA584H7dSk7sZSgwbvT7" crossorigin="anonymous" defer></script>
+	<script src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/components/prism-scss.min.js" integrity="sha384-kRWiSF1UhVO7HGkpK3GX+OGmVHxBjCBwRxc9EIP3tqScIgDEAizIeCWds1M6ratq" crossorigin="anonymous" defer></script>
+	<script src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/components/prism-bash.min.js" integrity="sha384-9WmlN8ABpoFSSHvBGGjhvB3E/D8UkNB9HpLJjBQFC2VSQsM1odiQDv4NbEo+7l15" crossorigin="anonymous" defer></script>
+	<script src="docs/guide.js"></script>
+</body>
+</html>

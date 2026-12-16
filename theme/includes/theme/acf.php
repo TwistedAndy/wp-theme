@@ -10,7 +10,7 @@
  *
  * @author  Andrii Toniievych <toniyevych@gmail.com>
  * @package Twee
- * @version 4.3
+ * @version 4.4
  */
 
 /**

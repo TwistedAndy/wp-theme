@@ -1,7 +1,7 @@
 {
 	"name": "Twee",
-	"version": "1.0.0",
-	"description": "Theme Starter Kit",
+	"version": "4.4.0",
+	"description": "Twee theme assets",
 	"main": "gulpfile.js",
 	"scripts": {
 		"watch": "gulp default",
@@ -15,7 +15,7 @@
 		"svgo": "svgo --multipass --recursive -f images -o images"
 	},
 	"engines": {
-		"node": ">=16.0.0"
+		"node": ">=20.0.0"
 	},
 	"author": "Andrii Toniievych <toniyevych@gmail.com>",
 	"license": "MIT",

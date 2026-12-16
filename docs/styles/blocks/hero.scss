@@ -1,0 +1,43 @@
+.hero_box {
+	--color-section: var(--color-secondary-alt);
+	--gap-section-top: calc(1.5 * var(--gap-section));
+	--width-fixed: var(--width-fixed-small);
+	overflow: hidden;
+	background-image: url('assets/pattern_waves.png');
+	text-align: center;
+
+	&:before {
+		content: '';
+		position: absolute;
+		inset: 0;
+		background: linear-gradient(180deg, #{rgbo(--color-secondary, 90%)}, var(--color-secondary));
+	}
+
+	.contents {
+		max-width: none;
+	}
+
+	h1 {
+		max-width: 420px;
+		margin: 0 auto;
+
+		img {
+			display: block;
+			width: 100%;
+			height: auto;
+		}
+
+	}
+
+	.content {
+		max-width: var(--width-contents);
+		margin: 28px auto 18px;
+		font-size: var(--size-large);
+		line-height: 1.6;
+	}
+
+	@include tablet_large {
+		--gap-section-top: var(--gap-section);
+	}
+
+}

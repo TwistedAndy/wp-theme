@@ -1,0 +1,51 @@
+# Publish the guide page to GitHub Pages
+name: Pages
+
+on:
+  push:
+    branches: [master]
+    paths:
+      - 'index.html'
+      - 'docs/**'
+      - '.github/workflows/pages.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# keep one deployment at a time, a newer push replaces a waiting one
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      # publish only what the page loads, not the sources
+      - name: Collect the site
+        run: |
+          mkdir -p _site/docs
+          cp index.html _site/
+          cp -r docs/guide.js docs/guide.css docs/assets _site/docs/
+
+      - uses: actions/configure-pages@v6
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+  # a separate job: in the same job, the deploy step can start before the artifact is available
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

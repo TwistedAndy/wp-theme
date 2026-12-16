@@ -1,8 +1,7 @@
 node_modules
 package-lock.json
-theme/assets/plugins/fancyapps
-theme/assets/plugins/thumbs
 tests/build/
+build/
 vendor/
 
 .idea

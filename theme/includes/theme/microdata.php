@@ -1,4 +1,11 @@
 <?php
+/**
+ * Structured data in the JSON-LD format
+ *
+ * @author  Andrii Toniievych <toniyevych@gmail.com>
+ * @package Twee
+ * @version 4.4
+ */
 
 /**
  * Include the microdata

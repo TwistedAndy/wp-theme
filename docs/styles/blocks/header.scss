@@ -1,0 +1,165 @@
+// equal side columns keep the menu centered on the page
+.header_box {
+	--width-logo: 92px;
+	display: grid;
+	position: sticky;
+	top: 0;
+	align-items: center;
+	height: var(--height-header);
+	padding: 0 var(--gap-section-side);
+	border-bottom: 1px solid var(--color-border);
+	background: #{rgbo(--color-section, 88%)};
+	backdrop-filter: saturate(1.6) blur(12px);
+	z-index: 50;
+	grid-template-columns: 1fr auto 1fr;
+	gap: 28px;
+
+	.logo img {
+		display: block;
+		border-radius: 6px;
+		width: var(--width-logo);
+		// on narrow phones keep the logo readable, the menu moves off center instead
+		max-width: none;
+		height: auto;
+	}
+
+	.menu {
+		display: flex;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+		gap: 4px;
+
+		a {
+			display: block;
+			position: relative;
+			padding: 6px 14px;
+			border-radius: 8px;
+			color: var(--color-muted);
+			font-weight: 500;
+			text-decoration: none;
+			transition: color 0.2s, background-color 0.2s;
+
+			// The mark of the part of the page in view
+			&:after {
+				content: '';
+				position: absolute;
+				right: 14px;
+				bottom: 0;
+				left: 14px;
+				height: 2px;
+				border-radius: 1px;
+				background: var(--color-primary);
+				scale: 0 1;
+				transition: scale 0.2s;
+			}
+
+			@include hover {
+				&:hover {
+					background: #{rgbo(--color-primary, 8%)};
+					color: var(--color-heading);
+				}
+			}
+
+		}
+
+		.active a {
+			color: var(--color-primary);
+
+			&:after {
+				scale: 1 1;
+			}
+
+		}
+
+	}
+
+	.meta {
+		display: flex;
+		align-items: center;
+		justify-self: end;
+		gap: 16px;
+	}
+
+	.version {
+		padding: 2px 10px;
+		border: 1px solid var(--color-border);
+		border-radius: 20px;
+		color: var(--color-muted);
+		font-size: var(--size-tiny);
+		font-weight: 500;
+	}
+
+	.link {
+		--mask-image: url('assets/ico_github.svg');
+		display: flex;
+		align-items: center;
+		color: var(--color-heading);
+		font-size: var(--size-small);
+		font-weight: 500;
+		text-decoration: none;
+		gap: 8px;
+
+		&:before {
+			content: '';
+			width: var(--width-icon);
+			height: var(--height-icon);
+			background: currentColor;
+			mask: var(--mask-image) 50% 50% / contain no-repeat;
+		}
+
+		@include hover {
+			&:hover {
+				color: var(--color-primary-alt);
+			}
+		}
+
+	}
+
+	@include tablet_large {
+		--width-logo: 92px;
+		gap: 16px;
+
+		.menu {
+			font-size: var(--size-small);
+
+			a {
+				padding: 6px 10px;
+
+				&:after {
+					right: 10px;
+					left: 10px;
+				}
+
+			}
+
+		}
+
+		.link span {
+			display: none;
+		}
+
+	}
+
+	@include phone_large {
+		// The logo mark in place of the full logo, so that all links fit
+		--width-logo: 64px;
+		gap: 8px;
+
+		.menu a {
+			padding: 6px 8px;
+
+			&:after {
+				right: 8px;
+				left: 8px;
+			}
+
+		}
+
+		.version {
+			display: none;
+		}
+
+	}
+
+}
