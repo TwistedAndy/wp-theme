@@ -50,7 +50,7 @@ Writes for 1,000 products of the same database, with a filled object cache:
 
 | The block selector | The edit window of a block |
 | --- | --- |
-| ![The Add Block window with a preview image for each layout](docs/assets/pic_builder_selector.webp) | ![The edit window of the Media block](docs/assets/pic_builder_edit.webp) |
+| ![The Add Block window with a preview image for each layout](docs/assets/pic_builder_selector.webp) | ![The edit window of the Hero block](docs/assets/pic_builder_edit.webp) |
 
 ### ACF metadata storage
 
